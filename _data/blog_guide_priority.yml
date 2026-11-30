@@ -20,19 +20,19 @@
 # Category order stays in blog.html; Editor's Pick remains independent.
 # Category ranking refreshed 2026-11-22 using data through 2026-11-21.
 "면접준비":
-  - /posts/interview-answer-practice/
   - /posts/bucheon-video-interview-place-guide/
+  - /posts/interview-answer-practice/
   - /posts/sk-hynix-ask-video-interview/
-  - /posts/video-interview-setup/
   - /posts/interview-strengths-weaknesses-answer-guide/
-  - /posts/naver-webtoon-ai-animator-internship-interview-prep/
   - /posts/interview-questions-to-ask/
+  - /posts/naver-webtoon-ai-animator-internship-interview-prep/
   - /posts/hiring-manager-interview-red-flags-and-good-signals/
   - /posts/1-minute-self-introduction-guide/
+  - /posts/video-interview-setup/
   - /posts/interview-motivation-job-analysis-guide/
-  - /posts/cj-ai-competency-interview-practice/
-  - /posts/interview-30-minutes-before/
   - /posts/after-interview-thank-you-email-guide/
+  - /posts/interview-30-minutes-before/
+  - /posts/cj-ai-competency-interview-practice/
   - /posts/interview-experience-star-guide/
   - /posts/cabin-crew-interview-practice/
   - /posts/cabin-crew-english-interview-practice/
@@ -44,8 +44,8 @@
   - /posts/duolingo-english-test-space/
   - /posts/toefl-home-edition-space/
   - /posts/online-exam-home-setup/
-  - /posts/online-coding-test-place/
   - /posts/ai-competency-test-space/
+  - /posts/online-coding-test-place/
 "연습·리허설":
   - /posts/acting-practice-space/
   - /posts/pt-presentation-rehearsal/
@@ -55,16 +55,17 @@
   - /posts/one-person-study-room/
   - /posts/practice-speaking-space/
   - /posts/bucheon-tutoring-class-space/
-  - /posts/english-speaking-test-recording-practice/
+  - /posts/college-team-project-space/
   - /posts/private-space-for-study-groups/
+  - /posts/english-speaking-test-recording-practice/
   - /posts/group-study-3-hours/
   - /posts/regular-study-space-signals/
   - /posts/study-space-for-presentation-discussion-project/
-  - /posts/college-team-project-space/
 "미팅·상담":
   - /posts/short-term-office-rental/
   - /posts/cafe-video-meeting-space/
   - /posts/recurring-space-booking-for-freelance-counselors/
+  - /posts/boston-early-morning-video-meeting/
   - /posts/bucheon-meeting-room/
   - /posts/client-meeting-preparation-roadmap/
   - /posts/bucheon-small-group-space/
@@ -72,204 +73,200 @@
   - /posts/freelance-counselor-office/
   - /posts/solopreneur-client-meeting-space/
   - /posts/weekday-morning-workspace/
-  - /posts/boston-early-morning-video-meeting/
 "프라이빗시간":
-  - /posts/sinjungdong-evening-date/
-  - /posts/alone-time-is-recovery/
   - /posts/one-hour-before-appointment/
-  - /posts/chuseok-personal-time/
-  - /posts/summer-hotday-date-at-bareunjari/
-  - /posts/bucheon-rainy-day/
+  - /posts/sinjungdong-evening-date/
   - /posts/date-your-own-time/
+  - /posts/chuseok-personal-time/
+  - /posts/alone-time-is-recovery/
+  - /posts/bucheon-rainy-day/
+  - /posts/summer-hotday-date-at-bareunjari/
   - /posts/privacy-is-worth-paying-for/
 "시간·공간":
-  - /posts/bucheon-product-shooting-space/
   - /posts/all-night-private-workspace/
   - /posts/one-hour-to-let-go/
+  - /posts/bucheon-product-shooting-space/
   - /posts/living-day-by-day/
 
 # Full ranking by cumulative Google Search Console clicks
 # (ties broken by impressions), across every post site-wide, sourced from
 # Supabase public.gsc_page_daily over a rolling 90-day window
-# (2026-08-25 ~ present as of the last refresh). Used only by index.html's
+# (2026-09-01 ~ present as of the last refresh). Used only by index.html's
 # single combined "실전 가이드" grid on the homepage.
 # Auto-generated weekly by scripts/automation/refresh_guide_ranking.py.
-# Last refreshed: 2026-11-23
+# Last refreshed: 2026-11-30
 "_global_by_performance":
   - url: /posts/online-aptitude-test-space/
-    clicks: 133
-    impressions: 2693
+    clicks: 138
+    impressions: 2794
   - url: /posts/ai-competency-test-space/
-    clicks: 87
-    impressions: 3709
+    clicks: 85
+    impressions: 3795
   - url: /posts/study-space-guide/
-    clicks: 72
-    impressions: 1808
+    clicks: 83
+    impressions: 2000
   - url: /posts/online-exam-home-setup/
-    clicks: 69
-    impressions: 977
+    clicks: 70
+    impressions: 1063
   - url: /posts/online-coding-test-place/
-    clicks: 49
-    impressions: 468
-  - url: /posts/cafe-video-meeting-space/
-    clicks: 35
-    impressions: 493
-  - url: /posts/naver-webtoon-ai-animator-internship-interview-prep/
-    clicks: 33
-    impressions: 354
-  - url: /posts/duolingo-english-test-space/
-    clicks: 32
-    impressions: 550
+    clicks: 48
+    impressions: 471
   - url: /posts/interview-questions-to-ask/
-    clicks: 30
-    impressions: 726
+    clicks: 42
+    impressions: 853
+  - url: /posts/cafe-video-meeting-space/
+    clicks: 38
+    impressions: 532
   - url: /posts/interview-answer-practice/
-    clicks: 29
-    impressions: 1494
-  - url: /posts/one-person-study-room/
-    clicks: 28
-    impressions: 1328
+    clicks: 34
+    impressions: 1631
+  - url: /posts/duolingo-english-test-space/
+    clicks: 33
+    impressions: 612
+  - url: /posts/naver-webtoon-ai-animator-internship-interview-prep/
+    clicks: 30
+    impressions: 310
   - url: /posts/toefl-home-edition-space/
-    clicks: 25
-    impressions: 947
+    clicks: 29
+    impressions: 1057
+  - url: /posts/one-person-study-room/
+    clicks: 23
+    impressions: 1223
   - url: /posts/hiring-manager-interview-red-flags-and-good-signals/
     clicks: 20
-    impressions: 297
-  - url: /posts/cj-ai-competency-interview-practice/
-    clicks: 19
-    impressions: 538
-  - url: /posts/practice-speaking-space/
-    clicks: 19
-    impressions: 182
+    impressions: 322
   - url: /posts/sk-hynix-ask-video-interview/
+    clicks: 19
+    impressions: 473
+  - url: /posts/cj-ai-competency-interview-practice/
     clicks: 18
-    impressions: 459
-  - url: /posts/date-your-own-time/
-    clicks: 11
-    impressions: 206
+    impressions: 534
+  - url: /posts/practice-speaking-space/
+    clicks: 18
+    impressions: 177
   - url: /posts/recurring-space-booking-for-freelance-counselors/
     clicks: 10
-    impressions: 106
+    impressions: 108
+  - url: /posts/college-team-project-space/
+    clicks: 9
+    impressions: 218
+  - url: /posts/date-your-own-time/
+    clicks: 9
+    impressions: 154
   - url: /posts/bucheon-video-interview-place-guide/
     clicks: 9
-    impressions: 143
+    impressions: 125
   - url: /posts/1-minute-self-introduction-guide/
-    clicks: 7
-    impressions: 635
+    clicks: 8
+    impressions: 738
   - url: /posts/client-meeting-preparation-roadmap/
-    clicks: 7
-    impressions: 135
+    clicks: 8
+    impressions: 221
+  - url: /posts/interview-strengths-weaknesses-answer-guide/
+    clicks: 8
+    impressions: 197
   - url: /posts/sinjungdong-evening-date/
     clicks: 7
-    impressions: 127
-  - url: /posts/college-team-project-space/
+    impressions: 151
+  - url: /posts/alone-time-is-recovery/
     clicks: 6
-    impressions: 195
-  - url: /posts/interview-strengths-weaknesses-answer-guide/
+    impressions: 162
+  - url: /posts/experienced-hire-interview-experience-guide/
     clicks: 6
-    impressions: 120
+    impressions: 138
   - url: /posts/cabin-crew-english-interview-practice/
     clicks: 5
-    impressions: 166
-  - url: /posts/alone-time-is-recovery/
-    clicks: 5
-    impressions: 143
-  - url: /posts/experienced-hire-interview-experience-guide/
-    clicks: 5
-    impressions: 115
-  - url: /posts/summer-hotday-date-at-bareunjari/
-    clicks: 5
-    impressions: 62
+    impressions: 162
   - url: /posts/interview-motivation-job-analysis-guide/
     clicks: 4
-    impressions: 227
-  - url: /posts/one-hour-before-appointment/
+    impressions: 257
+  - url: /posts/summer-hotday-date-at-bareunjari/
     clicks: 4
-    impressions: 75
+    impressions: 69
+  - url: /posts/after-interview-thank-you-email-guide/
+    clicks: 3
+    impressions: 470
   - url: /posts/english-speaking-test-recording-practice/
     clicks: 3
-    impressions: 170
+    impressions: 161
   - url: /posts/audition-self-tape-checklist/
     clicks: 3
-    impressions: 72
-  - url: /posts/bucheon-tutoring-class-space/
+    impressions: 77
+  - url: /posts/one-hour-before-appointment/
+    clicks: 3
+    impressions: 74
+  - url: /posts/video-interview-setup/
     clicks: 2
-    impressions: 130
-  - url: /posts/interview-experience-star-guide/
-    clicks: 2
-    impressions: 120
+    impressions: 302
   - url: /posts/bucheon-small-group-space/
     clicks: 2
-    impressions: 65
-  - url: /posts/after-interview-thank-you-email-guide/
-    clicks: 1
-    impressions: 413
+    impressions: 64
   - url: /posts/boston-early-morning-video-meeting/
     clicks: 1
-    impressions: 384
-  - url: /posts/video-interview-setup/
-    clicks: 1
-    impressions: 226
+    impressions: 411
   - url: /posts/cabin-crew-interview-practice/
     clicks: 1
-    impressions: 176
+    impressions: 199
+  - url: /posts/interview-experience-star-guide/
+    clicks: 1
+    impressions: 131
+  - url: /posts/bucheon-tutoring-class-space/
+    clicks: 1
+    impressions: 130
   - url: /posts/interview-30-minutes-before/
     clicks: 1
-    impressions: 146
+    impressions: 128
   - url: /posts/bucheon-meeting-room/
     clicks: 1
     impressions: 75
   - url: /posts/short-term-office-rental/
     clicks: 1
-    impressions: 73
+    impressions: 74
+  - url: /posts/interview-preparation-roadmap/
+    clicks: 1
+    impressions: 58
   - url: /posts/group-study-3-hours/
     clicks: 1
-    impressions: 43
+    impressions: 57
+  - url: /posts/acting-practice-space/
+    clicks: 1
+    impressions: 47
   - url: /posts/bucheon-product-shooting-space/
     clicks: 1
-    impressions: 34
+    impressions: 40
   - url: /posts/weekday-morning-workspace/
     clicks: 1
     impressions: 12
-  - url: /posts/privacy-is-worth-paying-for/
-    clicks: 0
-    impressions: 101
   - url: /posts/pt-presentation-rehearsal/
     clicks: 0
-    impressions: 91
+    impressions: 122
+  - url: /posts/privacy-is-worth-paying-for/
+    clicks: 0
+    impressions: 106
   - url: /posts/one-hour-to-let-go/
     clicks: 0
-    impressions: 67
+    impressions: 68
   - url: /posts/study-space-for-presentation-discussion-project/
     clicks: 0
     impressions: 48
-  - url: /posts/acting-practice-space/
-    clicks: 0
-    impressions: 44
-  - url: /posts/solopreneur-client-meeting-space/
-    clicks: 0
-    impressions: 36
-  - url: /posts/interview-preparation-roadmap/
-    clicks: 0
-    impressions: 35
   - url: /posts/all-night-private-workspace/
     clicks: 0
-    impressions: 32
+    impressions: 40
+  - url: /posts/solopreneur-client-meeting-space/
+    clicks: 0
+    impressions: 29
   - url: /posts/chuseok-personal-time/
     clicks: 0
-    impressions: 27
-  - url: /posts/living-day-by-day/
-    clicks: 0
-    impressions: 27
+    impressions: 26
   - url: /posts/regular-study-space-signals/
     clicks: 0
     impressions: 17
+  - url: /posts/living-day-by-day/
+    clicks: 0
+    impressions: 14
   - url: /posts/focus-workspace-reset/
     clicks: 0
-    impressions: 15
-  - url: /posts/august-two-hour-focus-time/
-    clicks: 0
-    impressions: 2
+    impressions: 13
   - url: /posts/bareunjari-space/
     clicks: 0
     impressions: 1
