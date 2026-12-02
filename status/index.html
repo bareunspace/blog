@@ -36,49 +36,31 @@ sitemap: false
     @media(max-width:900px){.actions{grid-template-columns:minmax(0,1fr) auto}.qr{padding:8px}.qr span{display:none}.meta{grid-column:1/-1;text-align:center}}
     @media(max-width:700px){main{padding:14px}.board{border-radius:24px}.actions{grid-template-columns:1fr}.qr{display:none}.meta{grid-column:auto;text-align:center}.book{min-height:72px}}
 
-    /* Window signage v3: large type, fixed poster hierarchy, 9:16. */
+    /* Window signage v4: fixed, minimal storefront poster. */
     .display-only{display:none}
     html.display-mode{color-scheme:dark;background:#10392e}
     .display-mode body{--u:min(1vw,.5625vh);--u:min(1vw,.5625svh);margin:0;background:#10392e;color:#fff}
-    .display-mode main{width:100%;max-width:56.25vh;max-width:56.25svh;min-height:100vh;min-height:100svh;margin:0 auto;display:grid;grid-template-rows:auto minmax(min-content,1fr) auto auto auto;gap:calc(2.5 * var(--u));padding:calc(4.8 * var(--u))}
+    .display-mode main{width:100%;max-width:56.25vh;max-width:56.25svh;min-height:100vh;min-height:100svh;margin:0 auto;display:grid;grid-template-rows:auto minmax(min-content,1fr) auto auto;gap:calc(4.5 * var(--u));padding:calc(6 * var(--u)) calc(5 * var(--u))}
     .display-mode .display-only{display:block}
-    .display-mode .display-brand{grid-row:1;display:flex;align-items:center;justify-content:center;padding:calc(1.2 * var(--u)) 0}
-    .display-mode .display-brand-name{display:flex;align-items:center;justify-content:center;gap:calc(2.5 * var(--u));font-size:calc(11 * var(--u));font-weight:900;letter-spacing:-.07em;line-height:1;white-space:nowrap}
-    .display-mode .display-brand-mark{width:calc(10.7 * var(--u));height:calc(10.7 * var(--u));flex:none}
-    .display-mode .display-ad{grid-row:2;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:calc(2.9 * var(--u));padding:calc(2.2 * var(--u)) 0;min-width:0}
-    .display-mode .display-headline{margin:0;color:#fffdf5;font-size:calc(17.3 * var(--u));font-weight:900;line-height:1.01;letter-spacing:-.075em;white-space:nowrap}
-    .display-mode .display-headline span{display:block;color:#c5e5d4;font-size:calc(7.1 * var(--u));font-weight:750;line-height:1.2;letter-spacing:-.045em;margin-bottom:calc(1.1 * var(--u))}
-    .display-mode .display-slogan{margin:0;height:2.48em;display:flex;align-items:center;justify-content:center;font-size:calc(5.8 * var(--u));line-height:1.24;font-weight:750;letter-spacing:-.045em;white-space:pre-line;word-break:keep-all;color:#f9e7c5}
-    .display-mode .display-slogan.is-entering{animation:display-in .45s ease-out both}
-    @keyframes display-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-    .display-mode .display-uses{margin:0;font-size:calc(4.05 * var(--u));font-weight:700;line-height:1.25;letter-spacing:-.045em;color:#f7f9f4;white-space:nowrap}
-    .display-mode .display-price{grid-row:3;background:#f7f0df;color:#10392e;border-radius:calc(2.1 * var(--u));text-align:center;padding:calc(2.75 * var(--u)) calc(1.8 * var(--u))}
-    .display-mode .display-price-info{font-size:calc(4.45 * var(--u));font-weight:800;line-height:1.25;letter-spacing:-.04em;white-space:nowrap}
-    .display-mode .display-price strong{display:flex;align-items:baseline;justify-content:center;gap:calc(1.5 * var(--u));font-size:calc(15.6 * var(--u));line-height:1.08;letter-spacing:-.065em;white-space:nowrap;font-variant-numeric:tabular-nums}
-    .display-mode .display-price-unit{font-size:calc(5.4 * var(--u));font-weight:800;letter-spacing:-.06em}
-    .display-mode .display-price-currency{font-size:calc(6.5 * var(--u));font-weight:850;letter-spacing:-.04em}
-    .display-mode .board{grid-row:4;--status:#bff49b;background:transparent;color:#fff;box-shadow:none;border-radius:0;border:0;padding:calc(1.4 * var(--u)) 0;min-height:calc(16 * var(--u));display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:calc(1.3 * var(--u));row-gap:calc(.9 * var(--u));justify-content:center;align-content:center;align-items:center}
-    .display-mode .eyebrow,.display-mode .sub{display:none}
-    .display-mode .dot{width:calc(2.8 * var(--u));height:calc(2.8 * var(--u));margin:0;background:var(--status);box-shadow:none}
-    .display-mode h1{font-size:calc(6.1 * var(--u));line-height:1.12;color:var(--status);letter-spacing:-.045em;white-space:nowrap}
-    .display-mode .detail{grid-column:1/-1;margin:0;font-size:calc(3.65 * var(--u));font-weight:650;line-height:1.25;color:#f1f8f2;word-break:keep-all;max-width:calc(87 * var(--u))}
-    .display-mode .occupied .board{--status:#ffc4b9}
-    .display-mode .soon .board{--status:#ffe19b}
-    .display-mode .offline .board{--status:#dce6de}
-    .display-mode .soon .sub{display:block;grid-column:1/-1;margin:0;color:#f8e4b4;font-size:calc(2.7 * var(--u));line-height:1.2;word-break:keep-all}
-    .display-mode .actions{grid-row:5;display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(1.8 * var(--u)) calc(4.2 * var(--u));align-items:center;padding:calc(1.8 * var(--u)) 0 0;border-top:1px solid #75978a}
+    .display-mode .display-brand{grid-row:1;display:flex;align-items:center;justify-content:center;padding:calc(2.5 * var(--u)) 0}
+    .display-mode .display-brand-name{display:flex;align-items:center;justify-content:center;gap:calc(2.5 * var(--u));font-size:calc(12 * var(--u));font-weight:900;letter-spacing:-.07em;line-height:1.05;white-space:nowrap}
+    .display-mode .display-brand-mark{width:calc(11.5 * var(--u));height:calc(11.5 * var(--u));flex:none}
+    .display-mode .display-ad{grid-row:2;display:flex;justify-content:center;align-items:center;text-align:center;min-width:0;padding:calc(2 * var(--u)) 0}
+    .display-mode .display-headline{margin:0;color:#fffdf5;font-size:calc(19 * var(--u));font-weight:900;line-height:1.06;letter-spacing:-.07em;white-space:nowrap}
+    .display-mode .display-headline span{display:block;color:#c5e5d4;font-size:calc(13.6 * var(--u));font-weight:850;line-height:1.16;letter-spacing:-.065em;margin-bottom:calc(2.8 * var(--u))}
+    .display-mode .display-price{grid-row:3;background:#f7f0df;color:#10392e;border-radius:calc(2.1 * var(--u));text-align:center;padding:calc(5 * var(--u)) calc(1.8 * var(--u))}
+    .display-mode .display-price strong{display:flex;align-items:baseline;justify-content:center;gap:calc(1.6 * var(--u));font-size:calc(16.5 * var(--u));line-height:1.08;letter-spacing:-.065em;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .display-mode .display-price-unit{font-size:calc(5.7 * var(--u));font-weight:800;letter-spacing:-.06em}
+    .display-mode .display-price-currency{font-size:calc(6.8 * var(--u));font-weight:850;letter-spacing:-.04em}
+    .display-mode .board,.display-mode .meta{display:none}
+    .display-mode .actions{grid-row:4;display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(4.5 * var(--u));align-items:center;padding:calc(3 * var(--u)) 0 calc(2 * var(--u))}
     .display-mode .qr{display:flex;grid-column:1;grid-row:1;background:#fff;border-radius:calc(1.7 * var(--u));padding:calc(.8 * var(--u));justify-content:center;align-items:center}
     .display-mode .qr img,.display-mode .qr span{display:none}
-    .display-mode .display-qr{display:block;width:calc(34 * var(--u));height:calc(34 * var(--u));flex:none;shape-rendering:crispEdges}
-    .display-mode .book{grid-column:2;grid-row:1;background:transparent;color:#fff;min-height:0;padding:0;text-align:left;align-items:flex-start;justify-content:center;font-size:calc(4.1 * var(--u));line-height:1.25;border-radius:0}
+    .display-mode .display-qr{display:block;width:calc(37 * var(--u));height:calc(37 * var(--u));flex:none;shape-rendering:crispEdges}
+    .display-mode .book{grid-column:2;grid-row:1;background:transparent;color:#bff49b;min-height:0;padding:0;text-align:left;align-items:flex-start;justify-content:center;font-size:calc(7.5 * var(--u));line-height:1.2;letter-spacing:-.055em;border-radius:0;word-break:keep-all}
     .display-mode .book .standard-book-copy{display:none}
-    .display-mode .book .display-book-copy{display:block;color:#fff;font-weight:700}
-    .display-mode .display-book-copy strong{display:block;color:#bff49b;font-size:calc(7 * var(--u));letter-spacing:-.06em;line-height:1.12;white-space:nowrap;margin:calc(1.2 * var(--u)) 0 0}
-    .display-mode .meta{grid-column:1/-1;grid-row:2;display:flex;justify-content:center;align-items:center;min-width:0;padding:0;background:transparent;color:#e1ede4;border-radius:0}
-    .display-mode .clock,.display-mode .updated{display:none}
-    .display-mode .display-domain{font-size:calc(3 * var(--u));font-weight:700;letter-spacing:.04em}
+    .display-mode .book .display-book-copy{display:block;font-weight:900}
     .display-mode .book:focus-visible,.display-mode .qr:focus-visible{outline-color:#bff49b}
-    @media(prefers-reduced-motion:reduce){.display-mode .display-slogan.is-entering{animation:none}}
   </style>
 </head>
 <body>
@@ -94,22 +76,20 @@ sitemap: false
     <p class="sub" id="statusSub">예약자 정보는 표시하지 않습니다.</p>
   </section>
   <section class="display-only display-ad" aria-label="공간 이용 안내">
-    <p class="display-headline"><span>프라이빗</span>공간대여</p>
-    <p class="display-slogan" id="displaySlogan">나만의 공간,&#10;나만의 시간</p>
-    <p class="display-uses">면접 · 회의 · 상담 · 스터디 · 소모임</p>
+    <p class="display-headline"><span>프라이빗룸</span>공간대여</p>
   </section>
   <section class="display-only display-price" aria-label="공간 이용 요금">
-    <div class="display-price-info">1~8인 · 공간 전체 단독 이용</div>
     <strong><span class="display-price-unit">1시간</span><span>10,000<span class="display-price-currency">원</span></span></strong>
   </section>
   <section class="actions">
-    <a class="book" href="https://m.booking.naver.com/booking/10/bizes/1663159/items/7861240?area=ple&amp;lang=ko&amp;theme=place" target="_blank" rel="noopener noreferrer"><span class="standard-book-copy">네이버에서 빈 시간 확인 · 예약</span><span class="display-only display-book-copy">빈 시간 확인하고<strong>네이버 예약</strong></span></a>
+    <a class="book" href="https://m.booking.naver.com/booking/10/bizes/1663159/items/7861240?area=ple&amp;lang=ko&amp;theme=place" target="_blank" rel="noopener noreferrer"><span class="standard-book-copy">네이버에서 빈 시간 확인 · 예약</span><span class="display-only display-book-copy">네이버<br>예약</span></a>
     <a class="qr" href="https://m.booking.naver.com/booking/10/bizes/1663159/items/7861240?area=ple&amp;lang=ko&amp;theme=place" target="_blank" rel="noopener noreferrer" aria-label="네이버예약 QR코드 또는 예약 페이지 열기"><img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data=https%3A%2F%2Fm.booking.naver.com%2Fbooking%2F10%2Fbizes%2F1663159%2Fitems%2F7861240%3Farea%3Dple%26lang%3Dko%26theme%3Dplace" width="84" height="84" alt="네이버예약으로 연결되는 QR코드" loading="eager"><svg class="display-only display-qr" viewBox="0 0 49 49" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="49" height="49" fill="#fff"/><path fill="#000" d="M4 4h7v1h-7zM17 4h2v1h-2zM20 4h8v1h-8zM32 4h1v1h-1zM35 4h1v1h-1zM38 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM18 5h2v1h-2zM21 5h1v1h-1zM25 5h1v1h-1zM29 5h1v1h-1zM31 5h2v1h-2zM38 5h1v1h-1zM44 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h4v1h-4zM18 6h2v1h-2zM21 6h2v1h-2zM24 6h3v1h-3zM30 6h1v1h-1zM32 6h1v1h-1zM35 6h2v1h-2zM38 6h1v1h-1zM40 6h3v1h-3zM44 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h3v1h-3zM17 7h4v1h-4zM23 7h3v1h-3zM27 7h1v1h-1zM29 7h2v1h-2zM33 7h2v1h-2zM38 7h1v1h-1zM40 7h3v1h-3zM44 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h2v1h-2zM16 8h8v1h-8zM26 8h4v1h-4zM32 8h2v1h-2zM35 8h1v1h-1zM38 8h1v1h-1zM40 8h3v1h-3zM44 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM15 9h3v1h-3zM20 9h2v1h-2zM24 9h1v1h-1zM26 9h1v1h-1zM29 9h1v1h-1zM31 9h1v1h-1zM36 9h1v1h-1zM38 9h1v1h-1zM44 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM36 10h1v1h-1zM38 10h7v1h-7zM12 11h1v1h-1zM14 11h1v1h-1zM17 11h2v1h-2zM22 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM30 11h1v1h-1zM35 11h2v1h-2zM4 12h1v1h-1zM6 12h5v1h-5zM14 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM26 12h6v1h-6zM33 12h2v1h-2zM38 12h5v1h-5zM5 13h2v1h-2zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM18 13h2v1h-2zM22 13h2v1h-2zM25 13h1v1h-1zM27 13h1v1h-1zM29 13h1v1h-1zM32 13h7v1h-7zM40 13h1v1h-1zM42 13h3v1h-3zM5 14h4v1h-4zM10 14h2v1h-2zM14 14h1v1h-1zM16 14h1v1h-1zM19 14h2v1h-2zM25 14h1v1h-1zM28 14h1v1h-1zM31 14h3v1h-3zM36 14h1v1h-1zM39 14h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM11 15h1v1h-1zM14 15h2v1h-2zM18 15h1v1h-1zM20 15h1v1h-1zM23 15h1v1h-1zM25 15h3v1h-3zM30 15h1v1h-1zM32 15h1v1h-1zM35 15h3v1h-3zM40 15h2v1h-2zM5 16h1v1h-1zM8 16h1v1h-1zM10 16h2v1h-2zM15 16h1v1h-1zM17 16h6v1h-6zM24 16h1v1h-1zM27 16h4v1h-4zM33 16h3v1h-3zM41 16h2v1h-2zM44 16h1v1h-1zM4 17h2v1h-2zM11 17h1v1h-1zM14 17h6v1h-6zM25 17h2v1h-2zM30 17h1v1h-1zM32 17h1v1h-1zM35 17h8v1h-8zM44 17h1v1h-1zM5 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM19 18h1v1h-1zM22 18h1v1h-1zM24 18h2v1h-2zM27 18h2v1h-2zM31 18h2v1h-2zM34 18h1v1h-1zM36 18h2v1h-2zM39 18h1v1h-1zM41 18h2v1h-2zM4 19h2v1h-2zM13 19h3v1h-3zM17 19h2v1h-2zM20 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM30 19h2v1h-2zM36 19h1v1h-1zM38 19h2v1h-2zM41 19h1v1h-1zM5 20h6v1h-6zM12 20h7v1h-7zM20 20h2v1h-2zM26 20h2v1h-2zM29 20h9v1h-9zM39 20h1v1h-1zM42 20h3v1h-3zM4 21h6v1h-6zM11 21h1v1h-1zM15 21h1v1h-1zM17 21h4v1h-4zM22 21h3v1h-3zM27 21h2v1h-2zM30 21h1v1h-1zM33 21h1v1h-1zM35 21h1v1h-1zM38 21h4v1h-4zM43 21h2v1h-2zM4 22h1v1h-1zM6 22h2v1h-2zM10 22h2v1h-2zM14 22h4v1h-4zM20 22h1v1h-1zM22 22h1v1h-1zM26 22h1v1h-1zM30 22h2v1h-2zM37 22h2v1h-2zM40 22h1v1h-1zM43 22h1v1h-1zM4 23h3v1h-3zM8 23h1v1h-1zM12 23h5v1h-5zM18 23h1v1h-1zM23 23h2v1h-2zM28 23h1v1h-1zM30 23h2v1h-2zM38 23h1v1h-1zM40 23h2v1h-2zM5 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM24 24h3v1h-3zM28 24h1v1h-1zM31 24h1v1h-1zM33 24h1v1h-1zM35 24h1v1h-1zM39 24h1v1h-1zM42 24h1v1h-1zM44 24h1v1h-1zM7 25h1v1h-1zM9 25h1v1h-1zM13 25h8v1h-8zM23 25h1v1h-1zM25 25h1v1h-1zM27 25h3v1h-3zM32 25h2v1h-2zM35 25h6v1h-6zM42 25h3v1h-3zM5 26h2v1h-2zM8 26h1v1h-1zM10 26h3v1h-3zM14 26h1v1h-1zM18 26h5v1h-5zM24 26h2v1h-2zM31 26h3v1h-3zM38 26h1v1h-1zM41 26h2v1h-2zM4 27h1v1h-1zM6 27h2v1h-2zM9 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM25 27h4v1h-4zM30 27h1v1h-1zM32 27h1v1h-1zM34 27h3v1h-3zM38 27h4v1h-4zM44 27h1v1h-1zM4 28h2v1h-2zM10 28h1v1h-1zM12 28h5v1h-5zM19 28h3v1h-3zM24 28h1v1h-1zM26 28h1v1h-1zM28 28h3v1h-3zM33 28h1v1h-1zM35 28h1v1h-1zM37 28h1v1h-1zM39 28h1v1h-1zM42 28h1v1h-1zM44 28h1v1h-1zM4 29h3v1h-3zM8 29h1v1h-1zM11 29h1v1h-1zM19 29h11v1h-11zM32 29h1v1h-1zM34 29h2v1h-2zM38 29h4v1h-4zM44 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM10 30h3v1h-3zM14 30h1v1h-1zM16 30h1v1h-1zM19 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM29 30h1v1h-1zM31 30h2v1h-2zM34 30h1v1h-1zM36 30h5v1h-5zM43 30h1v1h-1zM5 31h4v1h-4zM11 31h5v1h-5zM18 31h3v1h-3zM24 31h2v1h-2zM27 31h1v1h-1zM32 31h1v1h-1zM35 31h3v1h-3zM39 31h1v1h-1zM41 31h1v1h-1zM44 31h1v1h-1zM5 32h1v1h-1zM8 32h3v1h-3zM12 32h3v1h-3zM16 32h1v1h-1zM19 32h1v1h-1zM21 32h2v1h-2zM29 32h2v1h-2zM33 32h3v1h-3zM41 32h2v1h-2zM4 33h1v1h-1zM9 33h1v1h-1zM11 33h1v1h-1zM14 33h4v1h-4zM19 33h1v1h-1zM21 33h2v1h-2zM24 33h1v1h-1zM26 33h1v1h-1zM28 33h1v1h-1zM32 33h1v1h-1zM35 33h6v1h-6zM43 33h2v1h-2zM4 34h1v1h-1zM6 34h1v1h-1zM10 34h1v1h-1zM13 34h1v1h-1zM15 34h1v1h-1zM18 34h2v1h-2zM21 34h1v1h-1zM23 34h1v1h-1zM25 34h2v1h-2zM29 34h1v1h-1zM31 34h1v1h-1zM33 34h2v1h-2zM36 34h4v1h-4zM42 34h1v1h-1zM4 35h1v1h-1zM7 35h2v1h-2zM11 35h5v1h-5zM17 35h1v1h-1zM22 35h4v1h-4zM28 35h1v1h-1zM31 35h2v1h-2zM34 35h1v1h-1zM36 35h4v1h-4zM41 35h1v1h-1zM44 35h1v1h-1zM4 36h1v1h-1zM7 36h4v1h-4zM12 36h2v1h-2zM15 36h1v1h-1zM18 36h1v1h-1zM20 36h2v1h-2zM23 36h1v1h-1zM26 36h1v1h-1zM28 36h3v1h-3zM32 36h3v1h-3zM36 36h5v1h-5zM42 36h1v1h-1zM44 36h1v1h-1zM12 37h2v1h-2zM15 37h1v1h-1zM17 37h2v1h-2zM20 37h4v1h-4zM25 37h1v1h-1zM27 37h1v1h-1zM29 37h1v1h-1zM35 37h2v1h-2zM40 37h2v1h-2zM43 37h2v1h-2zM4 38h7v1h-7zM17 38h1v1h-1zM19 38h1v1h-1zM21 38h1v1h-1zM24 38h2v1h-2zM29 38h3v1h-3zM34 38h3v1h-3zM38 38h1v1h-1zM40 38h2v1h-2zM4 39h1v1h-1zM10 39h1v1h-1zM12 39h1v1h-1zM14 39h4v1h-4zM20 39h3v1h-3zM24 39h3v1h-3zM29 39h1v1h-1zM31 39h2v1h-2zM34 39h1v1h-1zM36 39h1v1h-1zM40 39h2v1h-2zM44 39h1v1h-1zM4 40h1v1h-1zM6 40h3v1h-3zM10 40h1v1h-1zM12 40h1v1h-1zM14 40h2v1h-2zM20 40h1v1h-1zM24 40h2v1h-2zM30 40h2v1h-2zM33 40h1v1h-1zM36 40h5v1h-5zM42 40h1v1h-1zM44 40h1v1h-1zM4 41h1v1h-1zM6 41h3v1h-3zM10 41h1v1h-1zM12 41h1v1h-1zM14 41h1v1h-1zM18 41h1v1h-1zM20 41h4v1h-4zM25 41h3v1h-3zM29 41h1v1h-1zM34 41h4v1h-4zM39 41h1v1h-1zM41 41h2v1h-2zM4 42h1v1h-1zM6 42h3v1h-3zM10 42h1v1h-1zM12 42h1v1h-1zM14 42h2v1h-2zM18 42h3v1h-3zM22 42h1v1h-1zM26 42h1v1h-1zM29 42h3v1h-3zM33 42h3v1h-3zM37 42h6v1h-6zM4 43h1v1h-1zM10 43h1v1h-1zM13 43h2v1h-2zM18 43h2v1h-2zM21 43h5v1h-5zM31 43h1v1h-1zM34 43h1v1h-1zM36 43h3v1h-3zM40 43h1v1h-1zM43 43h1v1h-1zM4 44h7v1h-7zM12 44h1v1h-1zM19 44h3v1h-3zM26 44h1v1h-1zM28 44h4v1h-4zM33 44h1v1h-1zM35 44h1v1h-1zM39 44h2v1h-2zM42 44h1v1h-1z"/></svg><span>QR 스캔하여 예약</span></a>
     <div class="meta"><div class="clock" id="clock">--:--</div><span class="display-only display-domain">bareunjari.com</span><div class="updated" id="updated">상태 갱신 중</div></div>
   </section>
 </main>
 <script>
 (function(){
+  if(document.documentElement.classList.contains("display-mode")) return;
   var endpoint='https://nhiyxgcrjdzdiquutxml.supabase.co/functions/v1/public-space-availability';
   var title=document.getElementById('statusTitle');
   var detail=document.getElementById('statusDetail');
@@ -171,20 +151,6 @@ sitemap: false
     }
   }
   function tick(){clock.textContent=timeFmt.format(new Date())}
-  // Only the advertising message rotates; booking and status stay in place.
-  if(document.documentElement.classList.contains('display-mode')){
-    var slogan=document.getElementById('displaySlogan');
-    var messages=['나만의 공간,\n나만의 시간','소리 내어 연습하고\n자유롭게 집중하고','우리끼리 편하게\n회의하고 공부하고','혼자 또는 함께,\n우리만의 공간'];
-    var index=0;
-    setInterval(function(){
-      if(document.hidden) return;
-      index=(index+1)%messages.length;
-      slogan.classList.remove('is-entering');
-      slogan.textContent=messages[index];
-      void slogan.offsetWidth;
-      slogan.classList.add('is-entering');
-    },6000);
-  }
   tick(); refresh();
   setInterval(tick,1000);
   setInterval(refresh,30000);
