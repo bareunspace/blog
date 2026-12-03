@@ -1,7 +1,188 @@
 version: 1
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 
 cases:
+
+  - id: kwwa-2026-third-new-hire-online-ai-interview
+    type: hiring
+    topic: interview
+    job: public-sector
+    company: "한국상하수도협회"
+    company_slug: kwwa
+    taxonomy:
+      industry_tags:
+        - public-sector
+        - infrastructure
+      region_tags:
+        - seoul
+        - yeongdeungpo
+    title: "2026년 제3차 신규직원(정규직) · 온라인 AI면접·대면면접"
+    summary: "서울 영등포구 소재 한국상하수도협회의 정규직 3명 채용입니다. 2027년 1월 18~20일 온라인 AI면접·결과집계, 1월 21일 대면면접이 공고에 명시되어 독립된 응시 환경 점검과 직무 답변 연습 수요에 연결됩니다. 영상녹화 여부는 미확인입니다."
+    published_at: 2026-11-30
+    verified_at: 2026-12-03
+    recruitment_status: recruiting
+    status_checked_at: 2026-12-03
+    application:
+      start: "2026-11-30"
+      end: "2026-12-15 12:00"
+      period_label: "2026-11-30 ~ 2026-12-15 12:00"
+      hiring_size: "정규직 7급 3명"
+      roles: "상하수도 AI 사업 기획·관리, 하수관로 상태판독 검증, 수도시설 기술진단"
+    selection:
+      process_label: "서류 → 필기전형 → 온라인 AI면접 → 대면면접 → 최종합격"
+      interview_focus: "독립 응시환경과 본인의 직무 경험 설명·모의 질문 답변을 준비. 장비·면접 방식은 공식 개별 안내 확인"
+      stages:
+        - "서류전형 결과 발표 · 2026-12-30 17:00"
+        - "필기시험 · 2027-01-09"
+        - "필기 합격 발표 · 2027-01-14 17:00"
+        - "온라인 AI면접 및 결과 집계 · 2027-01-18 ~ 2027-01-20"
+        - "대면면접 · 2027-01-21"
+        - "최종 합격 · 2027-02-05 17:00"
+    pattern:
+      label: "온라인 AI면접 이후 대면면접 실시"
+      insight: "AI면접은 온라인으로 진행되며 영상 녹화 및 말하기 응답 여부는 공식 공개 범위에서 미확인입니다."
+      practice_shift: "직무 경험을 실제 목소리로 답하고 녹화·전달력을 점검하되 실제 면접 문항을 추정하지 않기"
+    signals:
+      situation_interview: null
+      video_interview: null
+      ai_interview: true
+      task_interview: null
+      deep_interview: null
+      pt_interview: null
+      english_interview: null
+      physical_test: null
+    curation:
+      status: selected
+      fit_score: 4
+      why_selected: "공식 공고에 온라인 AI면접 일시와 영등포 소재 근무지가 명시됩니다. 다만 3명 채용으로 실제 이용 수요는 제한적일 수 있습니다."
+      reuse_targets:
+        - cases
+        - related-post
+    barunjari:
+      relevance: medium
+      hub: interview
+      practice_types:
+        - ai-assessment-environment
+        - speaking
+        - recording
+        - follow-up-response
+      practice_points:
+        - "실제 공식 안내에 따라 노트북·PC, 인터넷, 카메라·마이크 등 필요 장비 점검하기"
+        - "직무 경험과 지원 동기를 60~90초로 답변하고 녹음·녹화해 점검하기"
+        - "방해받지 않는 시간과 장소를 준비하고 공식 응시조건 확인하기"
+      excluded:
+        - "실제 기관의 출제 문제나 평가 알고리즘을 보유한다고 주장하는 표현"
+        - "확인되지 않은 면접 세부방식이나 합격 가능성 보장 및 기관과 제휴 암시"
+    notes:
+      - "공고 게시일 및 접수 개시 2026-11-30, 마감 2026-12-15 12:00"
+      - "온라인 AI면접의 영상·음성 녹화 여부, 장비 및 플랫폼과 대면면접 세부 형식은 미확인"
+      - "AI면접 예정 2027-01-18~20, 대면면접 2027-01-21"
+    source:
+      publisher: "한국상하수도협회 공식 채용 공고"
+      title: "2026년 제3차 신규직원(정규직) · 온라인 AI면접·대면면접"
+      url: "https://www.kwwa.or.kr/kr/board/notify_27/boardList.do"
+      published_at: 2026-11-30
+      checked_at: 2026-12-03
+    references:
+      - publisher: JOB-ALIO
+        title: "한국상하수도협회 공식 채용정보"
+        url: "https://job.alio.go.kr/recruitview.do?idx=307595"
+        checked_at: 2026-12-03
+    related:
+      url: /posts/ai-competency-test-space/
+      label: AI 역량검사 응시환경·영상 답변 연습 가이드 보기
+
+  - id: kwater-2026-fall-ai-experience-intern-video
+    type: hiring
+    topic: interview
+    job: public-sector
+    company: "한국수자원공사"
+    company_slug: kwater
+    taxonomy:
+      industry_tags:
+        - public-sector
+        - infrastructure
+      region_tags:
+        - incheon
+        - gyeonggi
+        - nationwide
+    title: "2026년 하반기 AI 체험형 인턴 150명 · 온라인 AI면접·녹화영상 평가"
+    summary: "2026년 9월 일반직 PT면접 채용과 별도인 한국수자원공사 AI 체험형 인턴 150명 채용입니다. 12월 10~11일 온라인 AI면접(50점)을 실시하고 같은 면접 때 녹화된 영상을 평가위원이 비대면 심사(50점)합니다. PC·노트북과 카메라·마이크가 필요하여 실제 독립 영상 응시 장소 수요에 직접 연결됩니다."
+    published_at: 2026-11-20
+    verified_at: 2026-12-03
+    recruitment_status: recruiting
+    status_checked_at: 2026-12-03
+    application:
+      start: "2026-11-27 14:00"
+      end: "2026-12-04 14:00"
+      period_label: "2026-11-27 14:00 ~ 2026-12-04 14:00"
+      hiring_size: "AI 체험형 인턴 150명"
+      roles: "AI·행정·기술 분야"
+    selection:
+      process_label: "서류 → 온라인 AI면접(50점) 및 동일 녹화 영상에 대한 평가위원 심사(50점) → 적부심사 → 최종합격"
+      interview_focus: "독립 응시환경과 본인의 직무 경험 설명·모의 질문 답변을 준비. 장비·면접 방식은 공식 개별 안내 확인"
+      stages:
+        - "공고 게시 · 2026-11-20"
+        - "접수 · 2026-11-27 14:00 ~ 2026-12-04 14:00"
+        - "서류 합격 및 면접 안내 · 2026-12-10"
+        - "온라인 AI면접 · 2026-12-10 ~ 2026-12-11 14:00 (약 40분 응시)"
+        - "자격요건 적부심사 · 2026-12-21"
+        - "최종 합격 발표 · 2026-12-23"
+    pattern:
+      label: "AI면접 녹화영상을 평가위원이 함께 심사"
+      insight: "AI면접 때 녹화된 동일 영상을 심사하며 영상·음성의 안정성이 직접 중요합니다."
+      practice_shift: "직무 경험을 실제 목소리로 답하고 녹화·전달력을 점검하되 실제 면접 문항을 추정하지 않기"
+    signals:
+      situation_interview: null
+      video_interview: true
+      ai_interview: true
+      task_interview: null
+      deep_interview: null
+      pt_interview: null
+      english_interview: null
+      physical_test: null
+    curation:
+      status: selected
+      fit_score: 5
+      why_selected: "150명 규모, 동일 녹화영상의 AI·평가위원 평가 및 개인 장비 이용이 공식 명시되어 부천 지역 프라이빗룸 활용과 직접 연계됩니다. 기존 일반직 PT면접과 다른 채용 공고입니다."
+      reuse_targets:
+        - cases
+        - related-post
+    barunjari:
+      relevance: high
+      hub: interview
+      practice_types:
+        - ai-assessment-environment
+        - speaking
+        - recording
+        - follow-up-response
+      practice_points:
+        - "실제 공식 안내에 따라 노트북·PC, 인터넷, 카메라·마이크 등 필요 장비 점검하기"
+        - "직무 경험과 지원 동기를 60~90초로 답변하고 녹음·녹화해 점검하기"
+        - "방해받지 않는 시간과 장소를 준비하고 공식 응시조건 확인하기"
+      excluded:
+        - "실제 기관의 출제 문제나 평가 알고리즘을 보유한다고 주장하는 표현"
+        - "확인되지 않은 면접 세부방식이나 합격 가능성 보장 및 기관과 제휴 암시"
+    notes:
+      - "2026-11-20은 공고 게시일이며 지원 시작은 2026-11-27 14:00"
+      - "동일 녹화 영상 평가이고 별도 촬영이 아님"
+      - "태블릿 및 모바일 웹브라우저 응시 불가"
+      - "이전에 사용자에게 안내했지만 GitHub 저장 누락이 있어 별도 채용으로 등록"
+    source:
+      publisher: "한국수자원공사 공식 채용 공고"
+      title: "2026년 하반기 AI 체험형 인턴 150명 · 온라인 AI면접·녹화영상 평가"
+      url: "https://kwater.recruit-zone.co.kr/recruits/6afd320d5d0a3cedd8c8fc0b"
+      published_at: 2026-11-20
+      checked_at: 2026-12-03
+    references:
+      - publisher: JOB-ALIO
+        title: "한국수자원공사 공식 채용정보"
+        url: "https://job.alio.go.kr/recruitview.do?idx=307285"
+        checked_at: 2026-12-03
+    related:
+      url: /posts/ai-competency-test-space/
+      label: AI 역량검사 응시환경·영상 답변 연습 가이드 보기
+
 
   - id: corning-precision-2026-dec-graduate-video-pt-english
     type: "hiring"
