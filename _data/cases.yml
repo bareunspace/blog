@@ -1,7 +1,75 @@
 version: 1
-updated_at: 2026-12-03
+updated_at: 2026-12-05
 
 cases:
+
+  - id: daangn-2027-product-builder-backend-live-coding
+    type: hiring
+    topic: interview
+    job: general-corporate
+    company: "당근"
+    company_slug: daangn
+    taxonomy:
+      industry_tags:
+        - it
+    title: "2027 프로덕트 빌더 인턴십 · 백엔드 화상 인터뷰와 라이브 코딩"
+    summary: "당근 커뮤니티 백엔드 인턴 전형은 2026년 12월 15~23일 화상 인터뷰에서 라이브 코딩을 진행합니다. 이후 2027년 1월 6~15일 대면 직무 인터뷰가 예정되어 있으며, 개인별 일정은 합격자에게 따로 안내됩니다."
+    published_at: 2026-11-16
+    verified_at: 2026-12-05
+    recruitment_status: recruiting
+    status_checked_at: 2026-12-05
+    application:
+      start: "2026-11-16"
+      end: "2026-12-06 23:59"
+      period_label: "2026-11-16 ~ 12-06 23:59 KST"
+      roles: "Software Engineer, Backend (채용전환형 인턴) · 커뮤니티"
+    selection:
+      process_label: "서류 → 화상 인터뷰(라이브 코딩 포함) → 대면 직무 인터뷰"
+      interview_focus: "화면을 공유하는 상황을 가정해 구현 중 판단 근거를 말하고, 경계값 테스트까지 소리 내어 연습"
+      interview_end: "2027-01-15"
+      stages:
+        - "화상 인터뷰(라이브 코딩 포함) · 2026-12-15 ~ 12-23"
+        - "대면 직무 인터뷰 · 2027-01-06 ~ 01-15"
+    pattern:
+      label: "화상에서 코드를 작성하며 생각을 설명하는 연습"
+      insight: "공식 공고에 라이브 코딩이 명시되어 있습니다. 사용 도구와 응시 장소 등 세부 조건은 개별 안내를 확인해야 합니다."
+      practice_shift: "입력·출력부터 확인하고, 구현 선택을 말로 설명한 뒤, 예시와 경계값을 직접 테스트하기"
+    signals:
+      video_interview: true
+      task_interview: true
+      deep_interview: true
+    curation:
+      status: selected
+      fit_score: 4
+      why_selected: "화상과 실시간 구현을 함께 연습하는 구체적인 사례로 기존 코딩 테스트 가이드와 연결됩니다."
+      reuse_targets:
+        - cases
+        - related-post
+    barunjari:
+      relevance: medium
+      hub: interview
+      practice_types:
+        - speaking
+        - technical-explanation
+      practice_points:
+        - "연습 문제의 입력·출력과 제약을 먼저 확인하고, 접근법과 구현 선택 이유를 짧게 설명해 보세요."
+        - "정상 예시와 경계값을 직접 실행하고, 반례가 나오면 수정 이유를 말해 보세요."
+        - "포트폴리오의 서비스 한 건을 골라 본인 역할, 기술 선택 이유, 실제 사용자 반응을 60초로 정리해 보세요."
+    notes:
+      - "장비·화면 공유·외부 도구·응시 장소 관련 조건은 개별 안내를 기준으로 확인합니다."
+    source:
+      publisher: "당근 공식 채용"
+      title: "Software Engineer, Backend (채용전환형 인턴) · 커뮤니티"
+      url: "https://careers.daangn.com/jobs/role/8201151003/"
+      checked_at: 2026-12-05
+    references:
+      - publisher: "당근 공식 채용"
+        title: "2027 프로덕트 빌더 인턴십 공식 일정"
+        url: "https://careers.daangn.com/2027-product-builder-internship/"
+        checked_at: 2026-12-05
+    related:
+      url: /posts/online-coding-test-place/
+      label: "온라인 코딩 테스트 연습 환경 체크리스트"
 
   - id: kwwa-2026-third-new-hire-online-ai-interview
     type: hiring
