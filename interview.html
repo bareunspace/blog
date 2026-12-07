@@ -212,6 +212,42 @@ script_version: 20260914-2
     .interview-journey-card-footer { padding-top:.7rem; }
     .interview-journey-card-footer a, .interview-journey-completed { font-size:.69rem; }
   }
+
+  /* Journey: retain all auth, progress and completion hooks. */
+  #prep-flow .interview-journey-summary {padding:1rem 1.15rem;border-radius:16px;background:#f8faf8}
+  #prep-flow .interview-journey-progress-row {gap:1rem}
+  #prep-flow .interview-journey-dots {flex:1;max-width:310px;gap:5px}
+  #prep-flow .interview-journey-dot {flex:1;width:auto;height:6px;border-radius:99px;box-shadow:none}
+  #prep-flow .interview-journey-grid {gap:12px;align-items:stretch}
+  #prep-flow .interview-journey-card {min-width:0;min-height:0;padding:16px;border-radius:16px;border-color:#dce5df;box-shadow:none}
+  #prep-flow .interview-journey-card.is-next {border-color:#2d6a4f;background:#f4f9f5;box-shadow:0 3px 12px rgba(45,106,79,.06)}
+  #prep-flow .interview-journey-card-head {margin-bottom:9px}
+  #prep-flow .interview-journey-number {display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#edf3ef;color:#386c52;font-size:.8rem;letter-spacing:0}
+  #prep-flow .interview-journey-status {background:transparent;color:#637269;min-height:0;padding:0;font-size:.73rem}
+  #prep-flow .interview-journey-card.is-next .interview-journey-status {color:#2d6a4f;font-weight:800}
+  #prep-flow .interview-journey-card.is-complete .interview-journey-status {color:#35664d}
+  #prep-flow .interview-journey-card h3 {font-size:1rem;line-height:1.45;word-break:keep-all}
+  #prep-flow .interview-journey-card > p {font-size:.84rem;line-height:1.6;word-break:keep-all}
+  #prep-flow .interview-journey-card-footer {padding-top:9px;flex-wrap:wrap;gap:4px}
+  #prep-flow .interview-journey-action {min-height:44px;color:#315f48;font-size:.82rem;line-height:1.4}
+  #prep-flow .interview-journey-action:focus-visible {outline:2px solid #2d6a4f;outline-offset:3px}
+  @media(max-width:760px){
+    #prep-flow .interview-journey-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    #prep-flow .interview-journey-card {padding:13px}
+  }
+  @media(max-width:520px){
+    #prep-flow .interview-journey-grid {grid-template-columns:1fr;gap:8px}
+    #prep-flow .interview-journey-card {display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:12px 14px}
+    #prep-flow .interview-journey-card-head,#prep-flow .interview-journey-card h3,#prep-flow .interview-journey-card > p {grid-column:1 / -1}
+    #prep-flow .interview-journey-card-head {margin-bottom:3px}
+    #prep-flow .interview-journey-card-footer {grid-column:1 / -1;justify-content:flex-end;margin-top:0;padding-top:0}
+    #prep-flow .interview-journey-action {min-height:44px;font-size:.84rem}
+    #prep-flow .interview-auth-panel {box-shadow:none}
+  }
+  @media(min-width:380px) and (max-width:520px){
+    #prep-flow .interview-auth-actions {flex-direction:row;flex-wrap:wrap}
+    #prep-flow .interview-auth-provider,#prep-flow .interview-auth-signout {flex:1 1 0;width:auto;min-width:0;padding:.65rem .45rem;font-size:.8rem}
+  }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0"></script>
 <script id="interviewAuthConfig" type="application/json">{"supabaseUrl":{{ site.supabase_url | jsonify }},"supabaseAnonKey":{{ site.supabase_anon_key | jsonify }},"siteUrl":{{ site.url | jsonify }},"redirectPath":{{ '/interview/' | relative_url | jsonify }}}</script>
