@@ -4,6 +4,26 @@ All notable changes to this project will be documented in this file.
 
 This project follows Semantic Versioning.
 
+## [1.2.0] - 2026-12-08
+### Added
+- Add an opt-in portrait digital signage mode to the space status page for the storefront window: brand wordmark, room rental price, live availability times and an embedded Naver booking QR.
+- Add a ring light and a private-use tile to the homepage amenities.
+- Add verified hiring cases for November–December 2026 (AI video/competency assessments, PT and live coding interviews), each with source caveats where details are uncertain.
+
+### Changed
+- Lead the homepage hero with study/group and meeting/consultation use, keeping interview and exam preparation; CTA ids are unchanged for before/after comparison.
+- Match search titles and meta descriptions to real queries on four low-CTR guides (AI competency test, TOEFL Home Edition, interview practice, interview strengths/weaknesses); on-page headlines are unchanged.
+- Rank blog guide categories by booking intent first, then search interest, and refresh category ordering from booking attempts and traffic.
+- Refine homepage visual hierarchy and booking flow; align 2/3/4-hour cards with 6-hour, 8-hour and custom options across home and booking pages.
+- Polish purpose hubs (interview journey, meeting, study, online exam) with consistent card proportions and simpler guide links.
+- Clarify search intent and booking bridges on the online aptitude and AI competency guides, and prioritise the tracked exam availability CTA.
+- Pause the homepage learning action for repeat interview/presentation demand.
+- Refresh the practical-guides ranking weekly from Search Console data.
+
+### Fixed
+- Remove amenities that are not available (screen connection, whiteboard, capsule coffee) from the homepage, contact page and a seasonal guide.
+- Include study and meeting category aliases when building blog guide lists.
+
 ## [1.1.8] - 2026-11-03
 ### Fixed
 - Use sanitized first/assist/last query paths as outbound attribution fallbacks when session storage is blocked.
