@@ -18,7 +18,7 @@ script_version: 20260719-1
   <section id="home">
     <span class="badge">네이버 예약 첫 예약 10% 할인 <span id="promoCountdown">(토요일 제외)</span></span>
     <h1 class="hero-title">나만의 시간을 예약하세요.</h1>
-    <p class="hero-subtitle">면접, 미팅·업무, 스터디·소모임부터 방해받지 않는 개인시간까지. 필요한 시간만 예약하는 프라이빗 공간입니다.</p>
+    <p class="hero-subtitle">면접, 시험·응시, 미팅·업무, 스터디·소모임부터 방해받지 않는 개인시간까지. 필요한 시간만 예약하는 프라이빗 공간입니다.</p>
     <p class="hero-desc">
       <strong>신중동역 1분, 최대 8명(권장 6명)이 단독으로 이용하는 프라이빗 공간.</strong>
       조용한 환경에서 몰입하고, 필요한 순간만 자유롭게 쓰는 공간입니다.
@@ -105,46 +105,30 @@ script_version: 20260719-1
           <div class="space-gallery-dots" id="spaceGalleryDots"></div>
         </div>
       </div>
-      <div class="space-gallery-context" aria-label="사진 아래 예약 안내">
-        <div class="space-gallery-context-copy"></div>
+      <div class="space-gallery-context home-reservation-quick" aria-label="사진 아래 예약 안내">
+        <div class="space-gallery-context-copy">
+          <strong>오늘 이용하고 싶으신가요?</strong>
+          <p>실시간 이용현황을 확인하고, 네이버 예약에서 원하는 시간을 선택하세요.</p>
+        </div>
         <div class="space-gallery-context-actions">
-          <a href="{{ '/booking/' | relative_url }}" class="btn-primary" data-cta="space_gallery_quick_booking">사진 확인 후 바로 예약하기</a>
+          <a href="{{ '/booking/' | relative_url }}" class="btn-primary" data-cta="space_gallery_quick_booking">실시간 예약 가능 시간 확인 →</a>
           <a href="#about" class="space-gallery-context-link" data-cta="space_gallery_pricing">요금 먼저 보기</a>
         </div>
       </div>
+      <div class="home-facilities" aria-labelledby="homeFacilitiesTitle">
+        <p class="section-label">Facilities</p>
+        <h2 class="section-title" id="homeFacilitiesTitle">필요한 준비는 이미 되어 있습니다.</h2>
+        <ul class="home-facilities-grid" aria-label="주요 시설과 편의사항">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="20" r="1"/></svg><span>유·무선 인터넷</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4M7 21h10"/></svg><span>화면 연결</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="13" rx="1"/><path d="M12 16v5M7 21l5-5 5 5"/></svg><span>화이트보드</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h13v8a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 8h2a3 3 0 0 1 0 6h-2M3 22h18"/></svg><span>캡슐커피</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="3" width="12" height="8" rx="3"/><path d="M12 11v10M12 14l-5 7M12 14l5 7"/></svg><span>삼각대·거울</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg><span>주차 2시간 무료</span></li>
+        </ul>
+        <p class="home-facilities-note">주차는 현장 등록 시 2시간 무료입니다. <a href="{{ '/contact.html' | relative_url }}" data-cta="home_facilities_help">시설·이용안내 더 보기 →</a></p>
+      </div>
       <div class="features-grid">
-        <article class="feature-card feature-card-primary">
-          <a href="{{ '/interview/' | relative_url }}" class="feature-card-hitarea" aria-label="면접 허브 바로가기"></a>
-          <div class="feature-icon"><svg aria-hidden="true"><use href="#i-briefcase"></use></svg></div>
-          <div class="feature-title-row">
-            <h3>면접</h3>
-            <a class="blog-guide-category-link" href="{{ '/interview/' | relative_url }}" aria-label="면접 허브 바로가기">→</a>
-            <span class="feature-priority" aria-label="추천 허브">추천</span>
-          </div>
-          <p>면접 연습과 화상면접 준비부터 실전 이용까지, 중요한 평가를 앞둔 준비를 안내합니다.</p>
-          <ul class="feature-quick-list" aria-label="면접 허브 포인트">
-            <li><a class="feature-chip-link" href="/posts/practice-speaking-space/">면접 연습</a></li>
-            <li><a class="feature-chip-link" href="/posts/video-interview-setup/">화상면접</a></li>
-            <li><a class="feature-chip-link" href="/posts/online-exam-home-setup/">온라인 시험</a></li>
-          </ul>
-        </article>
-
-        <article class="feature-card feature-card-primary">
-          <a href="{{ '/exam/' | relative_url }}" class="feature-card-hitarea" aria-label="시험·응시 허브 바로가기"></a>
-          <div class="feature-icon"><svg aria-hidden="true"><use href="#i-clipboard"></use></svg></div>
-          <div class="feature-title-row">
-            <h3>시험·응시</h3>
-            <a class="blog-guide-category-link" href="{{ '/exam/' | relative_url }}" aria-label="시험·응시 허브 바로가기">→</a>
-            <span class="feature-priority" aria-label="인기 급상승 허브">지금 인기</span>
-          </div>
-          <p>인적성검사, AI 역량검사, 코딩테스트처럼 독립된 응시 환경이 필요한 시험을 안내합니다.</p>
-          <ul class="feature-quick-list" aria-label="시험·응시 허브 포인트">
-            <li><a class="feature-chip-link" href="/posts/online-aptitude-test-space/">인적성검사</a></li>
-            <li><a class="feature-chip-link" href="/posts/ai-competency-test-space/">AI 역량검사</a></li>
-            <li><a class="feature-chip-link" href="/posts/online-coding-test-place/">코딩테스트</a></li>
-          </ul>
-        </article>
-
         <article class="feature-card feature-card-primary">
           <a href="{{ '/meeting/' | relative_url }}" class="feature-card-hitarea" aria-label="미팅·업무 허브 바로가기"></a>
           <div class="feature-icon"><svg aria-hidden="true"><use href="#i-briefcase"></use></svg></div>
@@ -168,11 +152,44 @@ script_version: 20260719-1
             <a class="blog-guide-category-link" href="{{ '/study/' | relative_url }}" aria-label="스터디·소모임 허브 바로가기">→</a>
             <span class="feature-priority" aria-label="추천 허브">추천</span>
           </div>
-          <p>대학생 팀플과 프로젝트, 그룹 스터디, 1인 집중 학습처럼 공부 방식에 맞는 공간 활용 가이드입니다.</p>
+          <p>과외·개인레슨, 대학생 팀플과 프로젝트, 그룹 스터디, 1인 집중 학습처럼 공부 방식에 맞는 공간 활용 가이드입니다.</p>
           <ul class="feature-quick-list" aria-label="스터디 허브 포인트">
+            <li><a class="feature-chip-link" href="/posts/bucheon-tutoring-class-space/">과외·개인레슨</a></li>
             <li><a class="feature-chip-link" href="/posts/college-team-project-space/">팀플·프로젝트</a></li>
             <li><a class="feature-chip-link" href="/posts/group-study-3-hours/">그룹 스터디</a></li>
             <li><a class="feature-chip-link" href="/posts/one-person-study-room/">1인 집중</a></li>
+          </ul>
+        </article>
+
+        <article class="feature-card feature-card-primary">
+          <a href="{{ '/exam/' | relative_url }}" class="feature-card-hitarea" aria-label="시험·응시 허브 바로가기"></a>
+          <div class="feature-icon"><svg aria-hidden="true"><use href="#i-clipboard"></use></svg></div>
+          <div class="feature-title-row">
+            <h3>시험·응시</h3>
+            <a class="blog-guide-category-link" href="{{ '/exam/' | relative_url }}" aria-label="시험·응시 허브 바로가기">→</a>
+            <span class="feature-priority" aria-label="인기 급상승 허브">지금 인기</span>
+          </div>
+          <p>인적성검사, AI 역량검사, 코딩테스트처럼 독립된 응시 환경이 필요한 시험을 안내합니다.</p>
+          <ul class="feature-quick-list" aria-label="시험·응시 허브 포인트">
+            <li><a class="feature-chip-link" href="/posts/online-aptitude-test-space/">인적성검사</a></li>
+            <li><a class="feature-chip-link" href="/posts/ai-competency-test-space/">AI 역량검사</a></li>
+            <li><a class="feature-chip-link" href="/posts/online-coding-test-place/">코딩테스트</a></li>
+          </ul>
+        </article>
+
+        <article class="feature-card feature-card-primary">
+          <a href="{{ '/interview/' | relative_url }}" class="feature-card-hitarea" aria-label="면접 허브 바로가기"></a>
+          <div class="feature-icon"><svg aria-hidden="true"><use href="#i-briefcase"></use></svg></div>
+          <div class="feature-title-row">
+            <h3>면접</h3>
+            <a class="blog-guide-category-link" href="{{ '/interview/' | relative_url }}" aria-label="면접 허브 바로가기">→</a>
+            <span class="feature-priority" aria-label="추천 허브">추천</span>
+          </div>
+          <p>면접 연습과 화상면접 준비부터 실전 이용까지, 중요한 평가를 앞둔 준비를 안내합니다.</p>
+          <ul class="feature-quick-list" aria-label="면접 허브 포인트">
+            <li><a class="feature-chip-link" href="/posts/practice-speaking-space/">면접 연습</a></li>
+            <li><a class="feature-chip-link" href="/posts/video-interview-setup/">화상면접</a></li>
+            <li><a class="feature-chip-link" href="/posts/online-exam-home-setup/">온라인 시험</a></li>
           </ul>
         </article>
 
@@ -206,6 +223,24 @@ script_version: 20260719-1
   {% assign long6 = ops.products.long_6h %}
   {% assign day8 = ops.products.day_8h %}
   <style>
+    /* Home-only conversion enhancements; preserve shared styles and booking flow. */
+    main#mainContent .home-reservation-quick{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1rem 1.1rem;border:1px solid #d2e0d7;border-radius:14px;background:#f8faf8;}
+    main#mainContent .home-reservation-quick .space-gallery-context-copy{display:block;flex:1 1 240px;min-width:0;}
+    main#mainContent .home-reservation-quick strong{display:block;font-size:1.05rem;color:#245f43;}
+    main#mainContent .home-reservation-quick p{font-size:.88rem;color:#59675d;margin:.3rem 0 0;line-height:1.65;}
+    main#mainContent .home-reservation-quick .space-gallery-context-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem;}
+    main#mainContent .home-facilities{margin:1.8rem 0;}
+    main#mainContent .home-facilities .section-title{font-size:clamp(1.25rem,2.5vw,1.65rem);}
+    main#mainContent .home-facilities-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.65rem;margin:1rem 0 .6rem;padding:0;list-style:none;}
+    main#mainContent .home-facilities-grid li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.55rem;min-height:88px;padding:.8rem .4rem;border:1px solid #dce6de;border-radius:12px;background:#fff;text-align:center;color:#2d4c3b;font-size:.85rem;font-weight:650;line-height:1.4;}
+    main#mainContent .home-facilities-grid svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+    main#mainContent .home-facilities-note{font-size:.82rem;color:#59675d;line-height:1.6;}
+    main#mainContent .home-facilities-note a{color:#245f43;font-weight:700;}
+    main#mainContent #home-reviews{padding-block:1.5rem;}
+    main#mainContent .home-review-panel{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;border:1px solid #d2e0d7;border-radius:14px;background:#fff;padding:1.25rem;}
+    main#mainContent .home-review-panel .section-title{font-size:clamp(1.25rem,2.5vw,1.65rem);margin-bottom:.35rem;}
+    main#mainContent .home-review-panel .section-desc{margin:0;}
+    @media(max-width:760px){main#mainContent .home-facilities-grid{grid-template-columns:repeat(3,minmax(0,1fr));}main#mainContent .home-reservation-quick .space-gallery-context-actions{width:100%;}main#mainContent .home-reservation-quick .btn-primary{max-width:100%;}main#mainContent .home-review-panel .btn-outline{max-width:100%;}}
     main#mainContent #about .pricing-cards{grid-template-columns:repeat(3,minmax(0,1fr));}
     @media(max-width:900px){main#mainContent #about .pricing-cards{grid-template-columns:repeat(2,minmax(0,1fr));}}
     @media(max-width:640px){main#mainContent #about .pricing-cards{grid-template-columns:1fr;}}
@@ -277,6 +312,20 @@ script_version: 20260719-1
   </section>
   {% endif %}
 
+  <!-- ── Visitor Reviews ── -->
+  <section id="home-reviews" aria-labelledby="homeReviewsTitle">
+    <div class="section-inner">
+      <div class="home-review-panel">
+        <div>
+          <p class="section-label">Reviews</p>
+          <h2 class="section-title" id="homeReviewsTitle">먼저 이용한 분들의 이야기</h2>
+          <p class="section-desc">네이버 플레이스에서 실제 방문자 리뷰를 확인해 보세요.</p>
+        </div>
+        <a class="btn-outline" href="https://m.place.naver.com/place/2041312316/home" target="_blank" rel="noopener noreferrer" data-cta="home_naver_visitor_reviews">네이버 방문자 리뷰 확인 →</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ── Practical Guides ── -->
   <section id="practical-guides" class="blog-guides-section">
     <div class="section-inner">
@@ -303,10 +352,23 @@ script_version: 20260719-1
         {% assign booking_ranked_posts = booking_ranked_posts | concat: booking_match %}
       {% endfor %}
       {% assign onsite_posts = roadmap_first | concat: booking_ranked_posts | concat: ranked_guide_posts | concat: onsite_posts | uniq %}
+      {% comment %}December homepage editorial priority; automatic GSC and booking-click rankings remain intact underneath and resume on the next monthly build.{% endcomment %}
+      {% assign home_guide_month = site.time | date: "%Y-%m" %}
+      {% if home_guide_month == "2026-12" %}
+        {% assign winter_guide_urls = "/posts/bucheon-tutoring-class-space/,/posts/group-study-3-hours/,/posts/freelance-counselor-office/,/posts/online-aptitude-test-space/,/posts/ai-competency-test-space/,/posts/one-person-study-room/,/posts/solopreneur-client-meeting-space/" | split: "," %}
+        {% assign winter_guide_posts = "" | split: "," %}
+        {% for winter_url in winter_guide_urls %}
+          {% assign winter_match = onsite_posts | where: "url", winter_url %}
+          {% assign winter_guide_posts = winter_guide_posts | concat: winter_match %}
+        {% endfor %}
+        {% assign onsite_posts = winter_guide_posts | concat: onsite_posts | uniq %}
+      {% endif %}
+      {% assign home_exam_urls = "/posts/online-aptitude-test-space/,/posts/online-coding-test-place/,/posts/ai-competency-test-space/,/posts/toefl-home-edition-space/,/posts/duolingo-english-test-space/,/posts/online-exam-home-setup/" | split: "," %}
       {% if onsite_posts.size > 0 %}
       <div class="blog-guide-filters" id="homeGuideFilters" aria-label="실전 가이드 카테고리 필터">
         <button type="button" class="blog-guide-filter is-active" data-category="all" aria-pressed="true">전체</button>
         <button type="button" class="blog-guide-filter" data-category="시간·공간" aria-pressed="false">시간·공간 저널</button>
+        <button type="button" class="blog-guide-filter" data-category="시험·응시" aria-pressed="false">시험·응시</button>
         <button type="button" class="blog-guide-filter" data-category="면접준비" aria-pressed="false">면접</button>
         <button type="button" class="blog-guide-filter" data-category="연습·리허설" aria-pressed="false">연습·리허설</button>
         <button type="button" class="blog-guide-filter" data-category="스터디룸" aria-pressed="false">스터디·소모임</button>
@@ -315,7 +377,23 @@ script_version: 20260719-1
       </div>
       <div class="blog-guide-grid" id="homeGuideGrid" aria-label="바른자리 실전 가이드 목록">
         {% for post in onsite_posts %}
-          {% include blog-guide-card.html post=post home_guide_item=true show_badge=true %}
+          {% assign original_guide_category = post.category | default: "시간 활용 가이드" %}
+          {% assign home_guide_category = original_guide_category %}
+          {% assign home_guide_badge = original_guide_category %}
+          {% if home_exam_urls contains post.url %}
+            {% assign home_guide_category = "시험·응시" %}
+            {% assign home_guide_badge = "시험·응시" %}
+          {% elsif original_guide_category == "미팅·업무" %}
+            {% assign home_guide_category = "미팅·상담" %}
+          {% elsif original_guide_category == "스터디·소모임" %}
+            {% assign home_guide_category = "스터디룸" %}
+          {% endif %}
+          {% capture home_guide_card %}{% include blog-guide-card.html post=post home_guide_item=true show_badge=true %}{% endcapture %}
+          {% capture original_guide_attr %}data-category="{{ original_guide_category }}"{% endcapture %}
+          {% capture home_guide_attr %}data-category="{{ home_guide_category }}"{% endcapture %}
+          {% capture original_guide_badge %}<span class="blog-card-image-badge">{{ original_guide_category }}</span>{% endcapture %}
+          {% capture updated_guide_badge %}<span class="blog-card-image-badge">{{ home_guide_badge }}</span>{% endcapture %}
+          {{ home_guide_card | replace_first: original_guide_attr, home_guide_attr | replace_first: original_guide_badge, updated_guide_badge }}
         {% endfor %}
       </div>
       <div class="blog-guide-more-wrap">
