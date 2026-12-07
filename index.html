@@ -119,6 +119,7 @@ script_version: 20260719-1
         <p class="section-label">Facilities</p>
         <h2 class="section-title" id="homeFacilitiesTitle">필요한 준비는 이미 되어 있습니다.</h2>
         <ul class="home-facilities-grid" aria-label="주요 시설과 편의사항">
+          <li class="home-facilities-private"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><rect x="8" y="10" width="8" height="7" rx="1.5"/><path d="M10 10V8a2 2 0 0 1 4 0v2"/></svg><span>공간 전체 단독 이용</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="20" r="1"/></svg><span>유·무선 인터넷</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="3" width="12" height="8" rx="3"/><path d="M12 11v10M12 14l-5 7M12 14l5 7"/></svg><span>삼각대·거울</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="6"/><circle cx="12" cy="8" r="3.5"/><path d="M12 14v7M8 22l4-3 4 3"/></svg><span>링라이트</span></li>
@@ -229,7 +230,7 @@ script_version: 20260719-1
     main#mainContent .home-reservation-quick .space-gallery-context-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem;}
     main#mainContent .home-facilities{margin:1.8rem 0;}
     main#mainContent .home-facilities .section-title{font-size:clamp(1.25rem,2.5vw,1.65rem);}
-    main#mainContent .home-facilities-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:1rem 0 .6rem;padding:0;list-style:none;}
+    main#mainContent .home-facilities-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.65rem;margin:1rem 0 .6rem;padding:0;list-style:none;}
     main#mainContent .home-facilities-grid li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.55rem;min-height:88px;padding:.8rem .4rem;border:1px solid #dce6de;border-radius:12px;background:#fff;text-align:center;color:#2d4c3b;font-size:.85rem;font-weight:650;line-height:1.4;}
     main#mainContent .home-facilities-grid svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
     main#mainContent .home-facilities-note{font-size:.82rem;color:#59675d;line-height:1.6;}
@@ -274,7 +275,7 @@ script_version: 20260719-1
     main#mainContent #space .home-reservation-quick .space-gallery-context-link{display:inline-flex;align-items:center;min-height:44px;padding:.25rem .35rem;font-size:.86rem;}
     main#mainContent #space .home-facilities{margin:2rem 0 1.8rem;padding:1.15rem 1.2rem;border:1px solid var(--home-line);border-radius:var(--home-radius);background:#fff;}
     main#mainContent #space .home-facilities .section-title{font-size:clamp(1.2rem,2.2vw,1.5rem);margin-bottom:.8rem;}
-    main#mainContent #space .home-facilities-grid{gap:.5rem;margin:.55rem 0 .6rem;grid-template-columns:repeat(4,minmax(0,1fr));}
+    main#mainContent #space .home-facilities-grid{gap:.5rem;margin:.55rem 0 .6rem;grid-template-columns:repeat(5,minmax(0,1fr));}
     main#mainContent #space .home-facilities-grid li{min-height:78px;border:0;background:#f3f7f3;border-radius:12px;gap:.35rem;padding:.7rem .25rem;font-size:.86rem;word-break:keep-all;}
     main#mainContent #space .home-facilities-grid svg{width:24px;height:24px;}
     main#mainContent #space .home-facilities-note{margin:.5rem 0 0;}
@@ -352,6 +353,7 @@ script_version: 20260719-1
       main#mainContent #space .home-reservation-quick .space-gallery-context-link{justify-content:center;}
       main#mainContent #space .home-facilities{margin:1.35rem 0;padding:1rem;}
       main#mainContent #space .home-facilities-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+      main#mainContent #space .home-facilities-grid .home-facilities-private{grid-column:1 / -1;}
       main#mainContent #space .home-facilities-grid li{min-height:68px;font-size:.82rem;}
       main#mainContent #space .features-grid{gap:.7rem;}
       main#mainContent #space .features-grid > .feature-card{padding:1rem;}
