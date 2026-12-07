@@ -121,6 +121,7 @@ script_version: 20260719-1
         <ul class="home-facilities-grid" aria-label="주요 시설과 편의사항">
           <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="20" r="1"/></svg><span>유·무선 인터넷</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="3" width="12" height="8" rx="3"/><path d="M12 11v10M12 14l-5 7M12 14l5 7"/></svg><span>삼각대·거울</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="6"/><circle cx="12" cy="8" r="3.5"/><path d="M12 14v7M8 22l4-3 4 3"/></svg><span>링라이트</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg><span>주차 2시간 무료</span></li>
         </ul>
         <p class="home-facilities-note">주차는 현장 등록 시 2시간 무료입니다. <a href="{{ '/contact.html' | relative_url }}" data-cta="home_facilities_help">시설·이용안내 더 보기 →</a></p>
@@ -228,7 +229,7 @@ script_version: 20260719-1
     main#mainContent .home-reservation-quick .space-gallery-context-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem;}
     main#mainContent .home-facilities{margin:1.8rem 0;}
     main#mainContent .home-facilities .section-title{font-size:clamp(1.25rem,2.5vw,1.65rem);}
-    main#mainContent .home-facilities-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:1rem 0 .6rem;padding:0;list-style:none;}
+    main#mainContent .home-facilities-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:1rem 0 .6rem;padding:0;list-style:none;}
     main#mainContent .home-facilities-grid li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.55rem;min-height:88px;padding:.8rem .4rem;border:1px solid #dce6de;border-radius:12px;background:#fff;text-align:center;color:#2d4c3b;font-size:.85rem;font-weight:650;line-height:1.4;}
     main#mainContent .home-facilities-grid svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
     main#mainContent .home-facilities-note{font-size:.82rem;color:#59675d;line-height:1.6;}
@@ -237,7 +238,7 @@ script_version: 20260719-1
     main#mainContent .home-review-panel{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;border:1px solid #d2e0d7;border-radius:14px;background:#fff;padding:1.25rem;}
     main#mainContent .home-review-panel .section-title{font-size:clamp(1.25rem,2.5vw,1.65rem);margin-bottom:.35rem;}
     main#mainContent .home-review-panel .section-desc{margin:0;}
-    @media(max-width:760px){main#mainContent .home-facilities-grid{grid-template-columns:repeat(3,minmax(0,1fr));}main#mainContent .home-reservation-quick .space-gallery-context-actions{width:100%;}main#mainContent .home-reservation-quick .btn-primary{max-width:100%;}main#mainContent .home-review-panel .btn-outline{max-width:100%;}}
+    @media(max-width:760px){main#mainContent .home-facilities-grid{grid-template-columns:repeat(2,minmax(0,1fr));}main#mainContent .home-reservation-quick .space-gallery-context-actions{width:100%;}main#mainContent .home-reservation-quick .btn-primary{max-width:100%;}main#mainContent .home-review-panel .btn-outline{max-width:100%;}}
     main#mainContent #about .pricing-cards{grid-template-columns:repeat(3,minmax(0,1fr));}
     @media(max-width:900px){main#mainContent #about .pricing-cards{grid-template-columns:repeat(2,minmax(0,1fr));}}
     @media(max-width:640px){main#mainContent #about .pricing-cards{grid-template-columns:1fr;}}
