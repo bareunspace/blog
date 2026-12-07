@@ -80,32 +80,32 @@ script_version: 20260711-4
       </div>
       <div class="guide-summary-grid interview-flow-grid">
         <article class="guide-summary-card">
-          <span>01</span>
-          <h2>고객 만나기</h2>
+          <span class="meeting-purpose-icon" aria-hidden="true"><svg width="22" height="22" fill="none" stroke="currentColor"><use href="#i-briefcase"></use></svg></span>
+          <h3>고객 만나기</h3>
           <p>고객과 계약 조건, 비용, 프로젝트 자료를 함께 확인하며 한 팀만의 공간에서 이야기해야 하는 시간.</p>
           <ul>
             <li><a href="/posts/solopreneur-client-meeting-space/">1인사업자 고객 미팅 →</a></li>
           </ul>
         </article>
         <article class="guide-summary-card">
-          <span>02</span>
-          <h2>상담하기</h2>
+          <span class="meeting-purpose-icon" aria-hidden="true"><svg width="22" height="22" fill="none" stroke="currentColor"><use href="#i-chat"></use></svg></span>
+          <h3>상담하기</h3>
           <p>진로·커리어 상담, 코칭처럼 한 사람의 이야기를 듣고 자료를 함께 검토해야 하는 시간. 상담 전 준비와 마무리까지 포함해 공간을 확보하세요.</p>
           <ul>
             <li><a href="/posts/freelance-counselor-office/">프리랜서 상담사 공간 운영 →</a></li>
           </ul>
         </article>
         <article class="guide-summary-card">
-          <span>03</span>
-          <h2>혼자 일하기</h2>
+          <span class="meeting-purpose-icon" aria-hidden="true"><svg width="22" height="22" fill="none" stroke="currentColor"><use href="#i-note"></use></svg></span>
+          <h3>혼자 일하기</h3>
           <p>외근 중 다음 약속 전 제안서를 고치거나, 고객 미팅 후 견적과 회의 메모를 정리해야 하는 시간. 노트북을 지참해 필요한 한두 시간만 업무에 사용하세요.</p>
           <ul>
             <li><a href="/posts/weekday-morning-workspace/">오전 2시간 업무공간 →</a></li>
           </ul>
         </article>
         <article class="guide-summary-card">
-          <span>04</span>
-          <h2>화상회의</h2>
+          <span class="meeting-purpose-icon" aria-hidden="true"><svg width="22" height="22" fill="none" stroke="currentColor"><use href="#i-camera"></use></svg></span>
+          <h3>화상회의</h3>
           <p>배경과 주변 대화를 의식하지 않고 온라인 미팅이나 업무 통화를 진행해야 하는 시간.</p>
           <ul>
             <li><a href="/posts/bucheon-meeting-room/">부천 미팅룸·화상회의 →</a></li>
@@ -114,16 +114,16 @@ script_version: 20260711-4
           </ul>
         </article>
         <article id="lesson-use-case" class="guide-summary-card">
-          <span>05</span>
-          <h2>과외·개인레슨</h2>
+          <span class="meeting-purpose-icon" aria-hidden="true"><svg width="22" height="22" fill="none" stroke="currentColor"><use href="#i-users"></use></svg></span>
+          <h3>과외·개인레슨</h3>
           <p>고정 교실이 필요하지 않은 튜터·강사가 학생과 만나 1:1 과외, 개인레슨, 소규모 수업을 진행해야 하는 시간. 바른자리는 교육 서비스를 제공하거나 중개하는 곳이 아니라, 예약자가 직접 수업을 진행할 때 이용하는 공간대여 서비스입니다.</p>
           <ul>
             <li><a href="/posts/bucheon-tutoring-class-space/">부천 과외 장소·소규모 수업 →</a></li>
           </ul>
         </article>
         <article class="guide-summary-card">
-          <span>06</span>
-          <h2>온라인 레슨·화상영어</h2>
+          <span class="meeting-purpose-icon" aria-hidden="true"><svg width="22" height="22" fill="none" stroke="currentColor"><use href="#i-phone"></use></svg></span>
+          <h3>온라인 레슨·화상영어</h3>
           <p>퇴근 후나 늦은 밤, 집에서 주변을 신경 쓰지 않고 화상영어·온라인 코칭·1:1 온라인 수업처럼 계속 말해야 하는 일정을 진행해야 하는 시간.</p>
           <ul>
             <li><a href="/posts/practice-speaking-space/">말하기·화상수업 공간 가이드 →</a></li>
@@ -419,5 +419,19 @@ script_version: 20260711-4
       width: 100% !important;
     }
   }
-  </style>
+  
+  #situation-selector .guide-summary-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  #situation-selector .guide-summary-card {display:flex;flex-direction:column;min-width:0;padding:20px;border:1px solid #dce5df;border-radius:16px;background:#fff;box-shadow:none;gap:0}
+  #situation-selector .guide-summary-card .meeting-purpose-icon {display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:#edf4ef;color:#386c52;margin:0 0 12px}
+  #situation-selector .guide-summary-card h3 {font-size:1.05rem;line-height:1.4;letter-spacing:-.025em;color:#263a2e;margin:0 0 8px}
+  #situation-selector .guide-summary-card p {font-size:.87rem;line-height:1.65;word-break:keep-all;margin:0 0 14px}
+  #situation-selector .guide-summary-card ul {margin:auto 0 0;padding:10px 0 0;border:0;border-top:1px solid #e4ebe6;border-radius:0;background:transparent}
+  #situation-selector .guide-summary-card li {font-size:.8rem}
+  #situation-selector .guide-summary-card li::before {display:none}
+  #situation-selector .meeting-situation-chips {margin-top:14px}
+  #situation-selector .meeting-situation-chips a {background:transparent;border-color:#dce5df}
+  #situation-selector .meeting-situation-chips a[href="#booking"] {color:#2d6a4f;font-weight:700}
+  @media(max-width:760px){#situation-selector .guide-summary-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#situation-selector .guide-summary-card {padding:14px}#situation-selector .guide-summary-card h3 {font-size:.96rem}#situation-selector .guide-summary-card p {font-size:.82rem} }
+  @media(max-width:360px){#situation-selector .guide-summary-grid {grid-template-columns:1fr}}
+</style>
 </main>
