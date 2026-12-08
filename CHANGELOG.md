@@ -21,6 +21,7 @@ This project follows Semantic Versioning.
 - Refresh the practical-guides ranking weekly from Search Console data.
 
 ### Fixed
+- Contact form: make phone optional, add a required personal-information consent with a privacy policy link, and disable the submit button while sending to prevent duplicate inquiries.
 - Remove amenities that are not available (screen connection, whiteboard, capsule coffee) from the homepage, contact page and a seasonal guide.
 - Include study and meeting category aliases when building blog guide lists.
 

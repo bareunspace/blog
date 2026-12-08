@@ -2519,6 +2519,15 @@
       const contactEmailInput = document.getElementById('contactEmail');
       const contactSubjectInput = document.getElementById('contactSubject');
       const contactReplyToInput = document.getElementById('contactReplyTo');
+      const contactSubmitButton = contactForm.querySelector('button[type="submit"]');
+      const contactSubmitLabel = contactSubmitButton ? contactSubmitButton.textContent : '';
+      // Re-enable the button when the page is restored from the back/forward cache.
+      window.addEventListener('pageshow', () => {
+        if (contactSubmitButton) {
+          contactSubmitButton.disabled = false;
+          contactSubmitButton.textContent = contactSubmitLabel;
+        }
+      });
 
       if (contactBranchInput) {
         contactBranchInput.value = branchContext.name;
@@ -2579,6 +2588,10 @@
         }
 
         localStorage.setItem(CONTACT_LAST_SUBMIT_KEY, String(now));
+        if (contactSubmitButton) {
+          contactSubmitButton.disabled = true;
+          contactSubmitButton.textContent = '전송 중…';
+        }
         const payload = withBranchContext({
           form_name: 'contact_form',
           inquiry_type: (contactInquiryType && typeof contactInquiryType.value === 'string')
