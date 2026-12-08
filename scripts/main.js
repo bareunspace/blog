@@ -833,6 +833,21 @@
       mobileStickyCta.textContent = variants[variant];
       mobileStickyCta.dataset.ctaVariant = variant;
       trackEvent('assign_mobile_cta_variant', withBranchContext({ variant }));
+
+      // Pages can mark a section (e.g. a hero with its own booking buttons) where the
+      // sticky CTA would only cover content; hide it while that section is on screen.
+      const suppressTarget = document.querySelector('[data-sticky-cta-suppress]');
+      if (suppressTarget && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            const suppressed = entry.isIntersecting;
+            mobileStickyCta.classList.toggle('is-suppressed', suppressed);
+            mobileStickyCta.setAttribute('aria-hidden', suppressed ? 'true' : 'false');
+            mobileStickyCta.tabIndex = suppressed ? -1 : 0;
+          });
+        }, { rootMargin: '0px 0px -25% 0px' });
+        observer.observe(suppressTarget);
+      }
     };
 
     const openLightbox = (src, alt) => {
