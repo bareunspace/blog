@@ -9507,3 +9507,11 @@ main.blog-home #blog-latest section.blog-field-category-group + section.blog-fie
     padding-top: 2rem;
   }
 }
+
+/* ── Korean line breaking (site-wide) ──
+   Break lines between words instead of inside Korean words; still wrap
+   long unbroken strings (URLs, emails, long compounds) so nothing overflows. */
+body {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}

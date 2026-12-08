@@ -22,7 +22,8 @@ This project follows Semantic Versioning.
 - Refresh the practical-guides ranking weekly from Search Console data.
 
 ### Fixed
-- Contact page: keep Korean words intact when wrapping (`word-break: keep-all`), and hide the mobile sticky booking bar while the hero (with its own booking buttons) is on screen.
+- Keep Korean words intact when wrapping across the whole site (`word-break: keep-all` with `overflow-wrap: anywhere` for long unbroken strings).
+- Contact page: hide the mobile sticky booking bar while the hero (with its own booking buttons) is on screen.
 - Contact form: submit in-page instead of navigating to FormSubmit; on failure (e.g. FormSubmit 521 outage) keep the typed message and show Naver TalkTalk and email alternatives.
 - Contact form: make phone optional, add a required personal-information consent with a privacy policy link, and disable the submit button while sending to prevent duplicate inquiries.
 - Remove amenities that are not available (screen connection, whiteboard, capsule coffee) from the homepage, contact page and a seasonal guide.
