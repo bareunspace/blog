@@ -2587,6 +2587,7 @@
           return;
         }
 
+        event.preventDefault();
         localStorage.setItem(CONTACT_LAST_SUBMIT_KEY, String(now));
         if (contactSubmitButton) {
           contactSubmitButton.disabled = true;
@@ -2598,15 +2599,75 @@
             ? contactInquiryType.value.trim()
             : '일반 문의'
         });
-        trackEvent('submit_contact_form', payload);
-        trackMetaEvent('submit_contact_form', payload);
         if (contactRateNote) {
-          contactRateNote.textContent = '문의를 전송 중입니다.';
+          contactRateNote.textContent = '';
         }
         if (contactSubmitStatus) {
           contactSubmitStatus.hidden = false;
-          contactSubmitStatus.textContent = '전송 중입니다. 완료 후 이 영역에 접수 결과가 표시됩니다.';
+          contactSubmitStatus.textContent = '전송 중입니다. 잠시만 기다려 주세요.';
         }
+
+        const showContactResult = (ok) => {
+          if (contactSubmitButton) {
+            contactSubmitButton.disabled = false;
+            contactSubmitButton.textContent = contactSubmitLabel;
+          }
+          if (!contactSubmitStatus) return;
+          contactSubmitStatus.hidden = false;
+          contactSubmitStatus.classList.toggle('success', ok);
+          contactSubmitStatus.classList.toggle('error', !ok);
+          if (ok) {
+            contactSubmitStatus.textContent = '문의가 정상 접수되었습니다. 확인 후 입력한 이메일로 답변드릴게요.';
+            return;
+          }
+          contactSubmitStatus.textContent = '';
+          const lead = document.createElement('strong');
+          lead.textContent = '문의 전송에 실패했어요. 작성한 내용은 그대로 남아 있어요.';
+          const detail = document.createElement('span');
+          detail.textContent = ' 잠시 후 다시 보내거나, ';
+          const talk = document.createElement('a');
+          talk.href = 'https://talk.naver.com/profile/w1pp89m';
+          talk.target = '_blank';
+          talk.rel = 'noopener noreferrer';
+          talk.textContent = '네이버톡톡';
+          const mid = document.createElement('span');
+          mid.textContent = ' 또는 ';
+          const mail = document.createElement('a');
+          mail.href = 'mailto:bareunjari@gmail.com';
+          mail.textContent = 'bareunjari@gmail.com';
+          const tail = document.createElement('span');
+          tail.textContent = '으로 내용을 보내 주세요.';
+          contactSubmitStatus.append(lead, detail, talk, mid, mail, tail);
+        };
+
+        const endpoint = contactForm.dataset.ajaxEndpoint || contactForm.action;
+        const formData = new FormData(contactForm);
+        const controller = typeof AbortController === 'function' ? new AbortController() : null;
+        const timeoutId = controller ? window.setTimeout(() => controller.abort(), 20000) : null;
+        fetch(endpoint, {
+          method: 'POST',
+          body: formData,
+          headers: { Accept: 'application/json' },
+          signal: controller ? controller.signal : undefined
+        })
+          .then((response) => response.json().catch(() => ({})).then((body) => {
+            const ok = response.ok && body && (body.success === true || body.success === 'true' || body.ok === true);
+            if (!ok) throw new Error(`contact submit failed: ${response.status}`);
+          }))
+          .then(() => {
+            trackEvent('submit_contact_form', payload);
+            trackMetaEvent('submit_contact_form', payload);
+            contactForm.reset();
+            showContactResult(true);
+          })
+          .catch(() => {
+            localStorage.removeItem(CONTACT_LAST_SUBMIT_KEY);
+            trackEvent('submit_contact_form_failed', payload);
+            showContactResult(false);
+          })
+          .finally(() => {
+            if (timeoutId) window.clearTimeout(timeoutId);
+          });
       });
     }
 
