@@ -2641,13 +2641,30 @@
         };
 
         const endpoint = contactForm.dataset.ajaxEndpoint || contactForm.action;
-        const formData = new FormData(contactForm);
+        const fieldValue = (name) => {
+          const field = contactForm.elements.namedItem(name);
+          return field && typeof field.value === 'string' ? field.value.trim() : '';
+        };
+        const consentField = contactForm.elements.namedItem('개인정보동의');
+        const requestBody = JSON.stringify({
+          name: fieldValue('이름'),
+          email: fieldValue('email'),
+          phone: fieldValue('연락처'),
+          inquiry_type: fieldValue('문의유형'),
+          message: fieldValue('문의내용'),
+          branch_slug: fieldValue('지점코드'),
+          source_path: window.location.pathname,
+          privacy_consent: Boolean(consentField && consentField.checked),
+          _honey: fieldValue('_honey')
+        });
+        const requestHeaders = { Accept: 'application/json', 'Content-Type': 'application/json' };
+        if (contactForm.dataset.apikey) requestHeaders.apikey = contactForm.dataset.apikey;
         const controller = typeof AbortController === 'function' ? new AbortController() : null;
         const timeoutId = controller ? window.setTimeout(() => controller.abort(), 20000) : null;
         fetch(endpoint, {
           method: 'POST',
-          body: formData,
-          headers: { Accept: 'application/json' },
+          body: requestBody,
+          headers: requestHeaders,
           signal: controller ? controller.signal : undefined
         })
           .then((response) => response.json().catch(() => ({})).then((body) => {

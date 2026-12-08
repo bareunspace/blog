@@ -6,6 +6,7 @@ This project follows Semantic Versioning.
 
 ## [1.2.0] - 2026-12-08
 ### Added
+- Receive contact inquiries directly: new `contact-inquiry-submit` Edge Function stores them in `contact_inquiries` (service-role only) and emails the operator via Resend, replacing FormSubmit. Privacy policy processor list updated (FormSubmit → Resend).
 - Add an opt-in portrait digital signage mode to the space status page for the storefront window: brand wordmark, room rental price, live availability times and an embedded Naver booking QR.
 - Add a ring light and a private-use tile to the homepage amenities.
 - Add verified hiring cases for November–December 2026 (AI video/competency assessments, PT and live coding interviews), each with source caveats where details are uncertain.
