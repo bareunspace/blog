@@ -99,14 +99,35 @@ breadcrumbs:
     });
 
     const normalizeDate = (value) => {
-      const raw = String(value || '').trim();
-      if (!raw) return null;
-      const dateOnly = raw.match(/^\d{4}-\d{2}-\d{2}/)?.[0];
-      return dateOnly ? new Date(dateOnly + 'T23:59:59+09:00') : null;
+      const match = String(value || '').trim().match(/^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}):(\d{2}))?$/);
+      if (!match) return null;
+      const [, day, hours, minutes] = match;
+      const [year, month, date] = day.split('-').map(Number);
+      const midnight = Date.parse(day + 'T00:00:00+09:00');
+      const calendarDay = new Date(midnight + 9 * 3600000);
+      if (!Number.isFinite(midnight) || calendarDay.getUTCFullYear() !== year ||
+          calendarDay.getUTCMonth() + 1 !== month || calendarDay.getUTCDate() !== date) return null;
+      // Cutoffs are exclusive. A date without a time ends at the next KST midnight.
+      if (hours === undefined || (hours === '24' && minutes === '00')) return midnight + 86400000;
+      if (Number(hours) > 23 || Number(minutes) > 59) return null;
+      return midnight + (Number(hours) * 60 + Number(minutes)) * 60000;
     };
 
-    const today = new Date();
-    const ageInDays = (date) => Math.floor((today - date) / 86400000);
+    let cutoffTimer;
+
+    const scheduleCutoffRender = (renderedAt) => {
+      clearTimeout(cutoffTimer);
+      let next = Infinity;
+      cards.forEach((card) => {
+        const declared = String(card.dataset.recruitmentStatus || '').trim();
+        if (declared === 'closed' || declared === 'past') return;
+        [card.dataset.applicationEnd, card.dataset.interviewEnd].forEach((value) => {
+          const cutoff = normalizeDate(value);
+          if (cutoff !== null && cutoff > renderedAt && cutoff < next) next = cutoff;
+        });
+      });
+      if (Number.isFinite(next)) cutoffTimer = setTimeout(render, Math.max(0, Math.min(next - Date.now(), 2147483647)));
+    };
 
     const practiceTypesFor = (card) => String(card.dataset.practiceTypes || '')
       .split('||')
@@ -125,7 +146,7 @@ breadcrumbs:
       return true;
     };
 
-    const statusFor = (card) => {
+    const statusFor = (card, now) => {
       const declared = String(card.dataset.recruitmentStatus || '').trim();
       if (declared === 'closed' || declared === 'past') return 'past';
 
@@ -133,14 +154,14 @@ breadcrumbs:
       const interviewEnd = normalizeDate(card.dataset.interviewEnd);
 
       // Application closing is not the end of the interview preparation period.
-      if (end && today <= end) return 'open';
+      if (end !== null && now < end) return 'open';
       // Only a documented final interview date can automatically move a case to past.
-      if (interviewEnd && today > interviewEnd) return 'past';
+      if (interviewEnd !== null && now >= interviewEnd) return 'past';
       // Missing/uncertain interview dates require manual verification, not a 75-day guess.
       return 'prep';
     };
 
-    const statusMatches = (card) => activeStatus === 'all' || statusFor(card) === activeStatus;
+    const statusMatches = (card, now) => activeStatus === 'all' || statusFor(card, now) === activeStatus;
 
     const setPressed = (buttons, value) => {
       buttons.forEach((button) => {
@@ -151,9 +172,10 @@ breadcrumbs:
     };
 
     const render = () => {
+      const now = Date.now();
       let matched = 0;
       cards.forEach((card) => {
-        const match = typeMatches(card) && statusMatches(card);
+        const match = typeMatches(card) && statusMatches(card, now);
         if (match) matched += 1;
         card.hidden = !match;
       });
@@ -195,6 +217,7 @@ breadcrumbs:
       } else if (!shouldShowMore && more) {
         more.remove();
       }
+      scheduleCutoffRender(now);
     };
 
     typeButtons.forEach((button) => {
