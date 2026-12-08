@@ -7800,6 +7800,17 @@ main.tutoring-guide .guide-booking-panel .section-desc {
   .post-related-title-row {
     gap: .55rem;
   }
+  /* Long related-section titles must wrap on phones instead of widening the page. */
+  .post-related-title-row > div {
+    min-width: 0;
+  }
+  .post-related-title-row .section-title {
+    white-space: normal;
+  }
+  .post-related-title-link,
+  .post-related-controls {
+    flex-shrink: 0;
+  }
   .post-related-title-link {
     width: 38px;
     height: 38px;

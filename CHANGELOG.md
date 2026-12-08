@@ -22,6 +22,7 @@ This project follows Semantic Versioning.
 - Refresh the practical-guides ranking weekly from Search Console data.
 
 ### Fixed
+- Let long related-section titles wrap on phones; the meeting/work series title no longer widens 11 posts beyond the screen (horizontal scroll).
 - Keep Korean words intact when wrapping across the whole site (`word-break: keep-all` with `overflow-wrap: anywhere` for long unbroken strings).
 - Contact page: hide the mobile sticky booking bar while the hero (with its own booking buttons) is on screen.
 - Contact form: submit in-page instead of navigating to FormSubmit; on failure (e.g. FormSubmit 521 outage) keep the typed message and show Naver TalkTalk and email alternatives.
