@@ -222,7 +222,9 @@ preload_image: images/interview-strengths-weaknesses-bareunjari.webp
     </div>
   </section>
 
-  <section id="avoid">
+  {% include interview-practice-bridge.html id="practice-booking" position="weakness_examples" title="예시를 읽었다면, 이제 60초 안에 말해볼 차례" desc="장단점 답변은 읽을 때보다 말할 때 길어지고 흐려지기 쉽습니다. 집이나 카페에서 소리 내 연습하기 어렵다면, 신중동역 도보 1분 프라이빗 공간에서 혼자 말하고 녹화해 보세요." %}
+
+<section id="avoid">
     <div class="section-inner">
       <p class="section-label">Avoid</p>
       <h2 class="section-title">피하면 좋은 답변: 장점처럼 들리는 단점, 직무에 치명적인 단점, “단점이 없습니다”</h2>
@@ -258,7 +260,7 @@ preload_image: images/interview-strengths-weaknesses-bareunjari.webp
         <article class="guide-summary-card"><span>04</span><h2>개선 행동</h2><p>“노력하고 있습니다”가 아니라 체크리스트, 기준 설정, 녹음, 일정표 확인처럼 실제 행동이 들어갔는지 확인합니다. 면접 마무리는 <a href="/posts/interview-questions-to-ask/">면접 역질문 추천 20개</a>도 함께 볼 수 있습니다.</p></article>
       </div>
       <div class="about-quote"><p><strong>바른자리는 면접 코칭 서비스가 아니라, 준비한 답변을 실제 면접처럼 소리 내어 리허설해보는 프라이빗 연습 공간입니다.</strong></p><p>면접 직전 1시간 리허설 10,000원</p></div>
-      <div class="hero-btns"><a href="/booking/" class="btn-primary">면접 연습 시간 예약하기</a><a href="/interview/" class="btn-outline">면접 준비 글 더 보기</a></div>
+      <div class="hero-btns"><a href="/booking/?purpose=interview" data-booking-purpose="interview" class="btn-primary">면접 연습 시간 예약하기</a><a href="/interview/" class="btn-outline">면접 준비 글 더 보기</a></div>
     </div>
   </section>
 

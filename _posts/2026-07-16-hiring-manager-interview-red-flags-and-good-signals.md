@@ -81,7 +81,9 @@ script_version: 20260711-4
     </div>
   </section>
 
-  <section id="answer-examples">
+  {% include interview-practice-bridge.html id="practice-booking" position="signals" %}
+
+<section id="answer-examples">
     <div class="section-inner">
       <h2 class="section-title">면접이 끝난 뒤에는 신호보다 답변을 복기하세요</h2>
       <p class="section-desc">면접관의 표정을 계속 떠올리는 것보다 내가 어떤 질문에서 막혔는지 확인하는 것이 다음 전형 준비에 더 직접적으로 도움이 됩니다.</p>
@@ -117,7 +119,7 @@ script_version: 20260711-4
         <a href="/posts/interview-questions-to-ask/" class="btn-primary">면접 마지막 질문 준비</a>
         <a href="/posts/interview-prep-checklist/" class="btn-outline">면접 전날 체크리스트</a>
         <a href="/posts/1-minute-self-introduction-guide/" class="btn-outline">1분 자기소개 준비</a>
-        <a href="/booking/" class="btn-outline">면접 연습할 시간 확인하기</a>
+        <a href="/booking/?purpose=interview" data-booking-purpose="interview" class="btn-outline">면접 연습할 시간 확인하기</a>
       </div>
     </div>
   </section>

@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 This project follows Semantic Versioning.
 
+## [Unreleased]
+### Changed
+- Booking page adapts to the visitor's purpose: `?purpose=interview|exam|study_group` shows a recommendation note, renames the hero CTA and highlights the matching duration card (2h for interview/exam, 3h for study). The hero CTA now sits above the live-status box so it is visible without scrolling on mobile.
+- Add a mid-article interview practice booking block (`_includes/interview-practice-bridge.html`) to the three highest-traffic interview posts (strengths/weaknesses, interview signals, questions to ask); their existing booking links now pass `purpose=interview`.
+
+### Fixed
+- Hide the site-wide mobile sticky CTA on `/booking/`; it linked back to the same page and covered the page's own Naver booking bar.
+
 ## [1.2.0] - 2026-12-08
 ### Added
 - Receive contact inquiries directly: new `contact-inquiry-submit` Edge Function stores them in `contact_inquiries` (service-role only) and emails the operator via Resend, replacing FormSubmit. Privacy policy processor list updated (FormSubmit → Resend).

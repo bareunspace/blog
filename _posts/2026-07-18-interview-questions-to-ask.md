@@ -152,7 +152,9 @@ script_version: 20260711-4
     </div>
   </section>
 
-  <section id="avoid-questions">
+  {% include interview-practice-bridge.html id="practice-booking" position="question_list" title="고른 역질문, 실제로 꺼내는 연습까지" %}
+
+<section id="avoid-questions">
     <div class="section-inner">
       <h2 class="section-title">면접 마지막에 피하는 게 좋은 질문</h2>
       <div class="about-highlight-grid">
@@ -191,7 +193,7 @@ script_version: 20260711-4
       </div>
       <div class="about-quote"><p><strong>글로 읽는 것과 실제로 입 밖으로 질문하는 것은 다릅니다. 면접 전에는 질문 문장을 한 번 소리 내어 말해보세요.</strong></p></div>
       <div class="hero-btns" style="margin-top:2rem;">
-        <a href="/booking/" class="btn-primary">면접 연습할 빈 시간 확인하기</a>
+        <a href="/booking/?purpose=interview" data-booking-purpose="interview" class="btn-primary">면접 연습할 빈 시간 확인하기</a>
         <a href="/posts/interview-answer-practice/" class="btn-outline">답변·역질문 말하기 연습</a>
       </div>
     </div>

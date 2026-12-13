@@ -1,0 +1,20 @@
+{% comment %}
+  Mid-article booking bridge for high-traffic interview information posts.
+  Params: id (section id), position (data-cta suffix), title (optional), desc (optional)
+{% endcomment %}
+{% assign interview = site.data.operations.products.interview_2h %}
+<section id="{{ include.id | default: 'practice-booking' }}" class="guide-summary-section interview-practice-bridge" aria-label="면접 연습 공간 예약 안내">
+  <div class="section-inner">
+    <p class="section-label">소리 내서 연습하기</p>
+    <h2 class="section-title">{{ include.title | default: '읽은 답변, 실제로 말해보면 달라집니다' }}</h2>
+    <p class="section-desc">{{ include.desc | default: '집이나 카페에서는 소리 내 연습하기 어렵다면, 신중동역 도보 1분 프라이빗 공간에서 혼자 말하고 녹화해 보세요. 예약한 시간 동안 공간 전체를 단독으로 씁니다.' }}</p>
+    <div class="guide-summary-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));" aria-label="면접 연습 이용 예시">
+      <article class="guide-summary-card"><span>추천</span><h3>2시간 {{ interview.price | divided_by: 1000 }},000원</h3><p>답변 정리 → 소리 내 연습 → 녹화 확인 → 다시 말하기까지 한 번에 끝내기 좋은 시간입니다.</p></article>
+      <article class="guide-summary-card"><span>짧게</span><h3>1시간부터 30분 단위</h3><p>면접 직전 마지막 리허설이나 화상면접 카메라·조명 점검만 필요할 때 선택하세요.</p></article>
+    </div>
+    <div class="hero-btns">
+      <a href="/booking/?purpose=interview" class="btn-primary" data-booking-purpose="interview" data-cta="interview_bridge_{{ include.position | default: 'mid' }}">면접 연습 빈 시간 확인하기</a>
+    </div>
+    <p class="section-desc" style="margin-top:12px;font-size:14px;">24시간 예약 가능 · {{ site.data.operations.promotion.label }}</p>
+  </div>
+</section>
