@@ -24,9 +24,6 @@ home:
     href: "contact.html"
 
 about:
-  - label: 브랜드 스토리
-    href: "#about-story"
-    current: true
   - label: 공간
     href: "index.html#space"
   - label: 요금·예약
