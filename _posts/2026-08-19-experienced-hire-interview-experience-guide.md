@@ -108,6 +108,8 @@ preload_image: images/experienced-hire-interview-experience-guide.webp
     </div>
   </section>
 
+  {% include interview-practice-bridge.html id="practice-booking" position="experienced" title="성과와 역할, 말로 설명해 보면 달라집니다" desc="숫자와 판단 이유가 담긴 답변은 말해봐야 길이와 흐름이 잡힙니다. 혼자 말하고 다시 확인하며 2~3분 답변을 다듬어 보세요." %}
+
   <section id="failure">
     <div class="section-inner">
       <h2 class="section-title">성공 경험만 준비하지 마세요</h2>

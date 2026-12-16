@@ -166,6 +166,8 @@ script_version: 20260719-1
     </div>
   </section>
 
+  {% include interview-practice-bridge.html id="practice-booking" position="self_intro" title="1분 자기소개, 이제 소리 내서 재볼 차례" desc="글로 쓴 1분은 말하면 90초가 되기 쉽습니다. 집이나 카페에서 소리 내 연습하기 어렵다면, 신중동역 도보 1분 프라이빗 공간에서 혼자 말하고 시간을 재 보세요." %}
+
   <section id="ai-interview-tips">
     <div class="section-inner">
       <h2 class="section-title">AI·화상면접에서는 자기소개를 한 번 녹화해보세요</h2>

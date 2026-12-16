@@ -125,6 +125,8 @@ script_version: 20260711-4
     </div>
   </section>
 
+  {% include interview-practice-bridge.html id="practice-booking" position="webtoon" title="작업 설명, 소리 내서 연습해 보세요" desc="작업 의도와 AI 활용 과정을 말로 설명하는 연습은 혼자 말하고 다시 들어볼 때 가장 빨리 늘어납니다." %}
+
   <section id="checklist">
     <div class="section-inner">
       <p class="section-label">Checklist</p>

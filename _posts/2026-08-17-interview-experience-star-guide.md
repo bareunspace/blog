@@ -93,6 +93,8 @@ preload_image: images/interview-experience-star-guide.webp
     </div>
   </section>
 
+  {% include interview-practice-bridge.html id="practice-booking" position="star" title="STAR 답변, 60~90초 안에 말해보세요" desc="구조는 정리됐어도 말하면 길어지고 흐려지기 쉽습니다. 혼자 말하고 다시 들어보며 판단 이유까지 자연스럽게 나오는지 확인해 보세요." %}
+
   <section id="follow-up">
     <div class="section-inner">
       <h2 class="section-title">한 경험마다 꼬리질문 5개를 붙여보세요</h2>

@@ -99,6 +99,8 @@ preload_image: images/after-interview-thank-you-email-guide.webp
     </div>
   </section>
 
+  {% include interview-practice-bridge.html id="practice-booking" position="after_interview" title="복기한 답변, 다음 면접 전에 다시 말해보세요" desc="막혔던 질문은 다시 말해보는 것만으로 훨씬 정리됩니다. 다음 전형 전에 조용한 공간에서 한 번 더 리허설해 보세요." %}
+
   <section id="avoid">
     <div class="section-inner">
       <h2 class="section-title">감사 메일에서 피할 내용</h2>
