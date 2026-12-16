@@ -212,7 +212,7 @@ script_version: 20260711-4
         <img src="/images/gallery-ringlight-recording-setup-20261216-tone.webp" alt="바른자리 테이블에 준비된 링라이트와 휴대폰 거치대" loading="lazy" decoding="async" width="1120" height="840" style="display:block;width:100%;height:auto;max-height:420px;object-fit:cover;object-position:center 8%;border-radius:16px;" />
         <figcaption style="margin-top:8px;font-size:14px;color:#5d6762;">링라이트와 삼각대가 준비되어 있어, 휴대폰만 올리면 바로 촬영할 수 있습니다.</figcaption>
       </figure>
-      <div class="about-highlight-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));" aria-label="면접 코칭에 바른자리를 쓰는 방법">
+      <div class="about-highlight-grid" aria-label="면접 코칭에 바른자리를 쓰는 방법">
         <article class="about-highlight-card">
           <h3>답변을 찍고 바로 피드백</h3>
           <p>링라이트와 삼각대에 휴대폰을 올려 수강생의 답변을 촬영하고, 표정·시선·말 속도를 함께 확인하며 코칭할 수 있습니다.</p>

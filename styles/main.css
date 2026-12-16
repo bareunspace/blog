@@ -9526,3 +9526,9 @@ body {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
+
+/* Interview coaching section: 3 cards in one row on desktop, stacked on mobile */
+main.about-page #interview-coaching .about-highlight-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  main.about-page #interview-coaching .about-highlight-grid { grid-template-columns: 1fr; }
+}
