@@ -261,3 +261,6 @@ main#mainContent #contact .contact-submit-status { color:#55675d !important; }
   .home-learning-action-card { align-items:flex-start; flex-direction:column; padding:1.15rem; }
   .home-learning-action-card .about-cta { width:100%; text-align:center; }
 }
+
+/* Hero: show tripod recording setup (2026-12-16) */
+main#mainContent #home { background-image:linear-gradient(rgba(12,31,23,.44),rgba(12,31,23,.44)),url('../images/interview-answer-practice-real-20261010.webp'); }
