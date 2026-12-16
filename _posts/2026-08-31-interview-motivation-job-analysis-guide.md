@@ -92,6 +92,8 @@ preload_image: images/interview-motivation-job-analysis-guide.webp
     </div>
   </section>
 
+  {% include interview-practice-bridge.html id="practice-booking" position="motivation" title="지원동기, 말로 해보면 빈 곳이 보입니다" desc="템플릿을 채웠다면 한 번 소리 내 말해 보세요. 꼬리질문까지 이어서 답해보면 근거가 약한 부분이 바로 드러납니다." %}
+
   <section id="follow-up-questions">
     <div class="section-inner">
       <h2 class="section-title">지원동기 뒤에 이어질 질문까지 준비하세요</h2>
