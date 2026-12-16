@@ -209,10 +209,10 @@ script_version: 20260711-4
       <h2 class="section-title">면접 코칭·취업 컨설팅을 하신다면</h2>
       <p class="section-desc">면접 코칭은 대화만큼 '직접 말해보고 다시 보는 시간'이 중요합니다. 수강생이 답변하는 모습을 그 자리에서 찍어 보고, 함께 돌려보며 피드백하면 짧은 시간에도 고칠 점이 분명해집니다.</p>
       <figure style="margin:18px 0 10px;">
-        <img src="/images/gallery-ringlight-recording-setup-20261216-tone.webp" alt="바른자리 테이블에 준비된 링라이트와 휴대폰 거치대" loading="lazy" decoding="async" width="1120" height="840" style="display:block;width:100%;height:auto;max-height:420px;object-fit:cover;border-radius:16px;" />
+        <img src="/images/gallery-ringlight-recording-setup-20261216-tone.webp" alt="바른자리 테이블에 준비된 링라이트와 휴대폰 거치대" loading="lazy" decoding="async" width="1120" height="840" style="display:block;width:100%;height:auto;max-height:420px;object-fit:cover;object-position:center 8%;border-radius:16px;" />
         <figcaption style="margin-top:8px;font-size:14px;color:#5d6762;">링라이트와 삼각대가 준비되어 있어, 휴대폰만 올리면 바로 촬영할 수 있습니다.</figcaption>
       </figure>
-      <div class="about-highlight-grid" aria-label="면접 코칭에 바른자리를 쓰는 방법">
+      <div class="about-highlight-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));" aria-label="면접 코칭에 바른자리를 쓰는 방법">
         <article class="about-highlight-card">
           <h3>답변을 찍고 바로 피드백</h3>
           <p>링라이트와 삼각대에 휴대폰을 올려 수강생의 답변을 촬영하고, 표정·시선·말 속도를 함께 확인하며 코칭할 수 있습니다.</p>
@@ -226,7 +226,7 @@ script_version: 20260711-4
           <p>신중동역 도보 1분이라 처음 오는 수강생도 찾기 쉽고, 같은 장소를 반복해서 쓰면 다음부터는 날짜와 시간만 안내하면 됩니다.</p>
         </article>
       </div>
-      <p>코칭이 끝난 뒤 수강생이 혼자 다시 연습할 때도 같은 공간을 예약할 수 있어, 코칭 내용을 이어서 연습하기에도 좋습니다.</p>
+      <p style="margin-top:1.25rem;">코칭이 끝난 뒤 수강생이 혼자 다시 연습할 때도 같은 공간을 예약할 수 있어, 코칭 내용을 이어서 연습하기에도 좋습니다.</p>
     </div>
   </section>
 
