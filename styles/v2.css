@@ -140,13 +140,11 @@ main#mainContent #home.v2-hero {
   min-height: clamp(600px, 88svh, 820px);
   justify-content: flex-end;
   padding: 6rem 1.25rem 4.5rem;
+  /* keep the hero photo chosen on 2026-12-16 (tripod recording setup) */
   background-image:
-    linear-gradient(180deg, rgba(10,18,14,.10) 0%, rgba(10,18,14,.38) 45%, rgba(10,18,14,.82) 100%),
-    url('../images/main.webp');
-  background-image:
-    linear-gradient(180deg, rgba(10,18,14,.10) 0%, rgba(10,18,14,.38) 45%, rgba(10,18,14,.82) 100%),
-    image-set(url('../images/main.webp') type('image/webp') 1x, url('../images/main.jpeg') type('image/jpeg') 1x);
-  background-position: center 62%;
+    linear-gradient(180deg, rgba(10,18,14,.46) 0%, rgba(10,18,14,.56) 40%, rgba(10,18,14,.86) 100%),
+    url('../images/interview-answer-practice-real-20261010.webp');
+  background-position: center 45%;
 }
 main#mainContent #home.v2-hero::before { display: none; }
 main#mainContent #home.v2-hero .badge {
@@ -276,6 +274,9 @@ main#mainContent #about { background: var(--v2-surface-2); }
 .v2-per-person {
   display: inline-flex;
   align-self: flex-start;
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
   margin: .55rem 0 .2rem;
   padding: .28rem .6rem;
   border-radius: 999px;
@@ -332,9 +333,7 @@ main#mainContent #contact { background: var(--v2-surface-2) !important; color: v
 
 /* ── Posts & hub pages (main.about-page) ── */
 main.about-page { background: var(--v2-bg); }
-main.about-page #home { background: transparent; }
 main.about-page #home .section-title { font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3rem); letter-spacing: -0.05em; line-height: 1.2; }
-main.about-page #home .hero-subtitle { color: var(--v2-ink-soft); font-weight: 600; }
 main.about-page .section-desc, main.about-page p { word-break: keep-all; }
 main.about-page article p, main.about-page section p:not(.section-label) { line-height: 1.8; }
 main.about-page h2 { letter-spacing: -0.04em; }
