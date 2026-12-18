@@ -140,9 +140,9 @@ main#mainContent #home.v2-hero {
   min-height: clamp(600px, 88svh, 820px);
   justify-content: flex-end;
   padding: 6rem 1.25rem 4.5rem;
-  /* keep the hero photo chosen on 2026-12-16 (tripod recording setup) */
+  /* keep the hero photo chosen on 2026-12-16 (tripod recording setup); 2026-12-18: back to the original pre-redesign dark-green wash instead of near-black */
   background-image:
-    linear-gradient(180deg, rgba(10,18,14,.46) 0%, rgba(10,18,14,.56) 40%, rgba(10,18,14,.86) 100%),
+    linear-gradient(rgba(12,31,23,.55), rgba(12,31,23,.55)),
     url('../images/interview-answer-practice-real-20261010.webp');
   background-position: center 45%;
 }
@@ -167,7 +167,7 @@ main#mainContent #home.v2-hero .hero-title {
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.055em;
-  text-shadow: 0 6px 30px rgba(0,0,0,.25);
+  text-shadow: 0 2px 22px rgba(0,0,0,.38);
 }
 .v2-hero-kicker {
   display: block;
@@ -175,13 +175,14 @@ main#mainContent #home.v2-hero .hero-title {
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: -0.015em;
-  color: rgba(255,255,255,.88);
-  text-shadow: none;
+  color: #fff;
+  text-shadow: 0 1px 10px rgba(0,0,0,.45);
 }
 main#mainContent #home.v2-hero .hero-subtitle {
   max-width: 34rem;
   margin: 0 auto 1.6rem;
-  color: rgba(255,255,255,.88);
+  color: #fff;
+  text-shadow: 0 1px 10px rgba(0,0,0,.45);
   font-size: clamp(1rem, .95rem + .3vw, 1.15rem);
   font-weight: 500;
   line-height: 1.65;
@@ -200,9 +201,9 @@ main#mainContent #home.v2-hero .hero-subtitle {
   flex-direction: column;
   gap: .1rem;
   padding: .75rem .4rem;
-  border: 1px solid rgba(255,255,255,.18);
+  border: 1px solid rgba(255,255,255,.22);
   border-radius: 16px;
-  background: rgba(255,255,255,.10);
+  background: rgba(12,31,23,.30);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: #fff;
@@ -215,7 +216,7 @@ main#mainContent #home.v2-hero .btn-primary { background: #fff; color: var(--v2-
 main#mainContent #home.v2-hero .btn-primary:hover { background: var(--v2-brand-soft); }
 main#mainContent #home.v2-hero .btn-outline { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.45); color: #fff; }
 main#mainContent #home.v2-hero .btn-outline:hover { background: rgba(255,255,255,.18); }
-main#mainContent #home.v2-hero .hero-assurance { margin-top: 1rem; color: rgba(255,255,255,.72); font-size: .8rem; font-weight: 500; }
+main#mainContent #home.v2-hero .hero-assurance { margin-top: 1rem; color: rgba(255,255,255,.9); text-shadow: 0 1px 8px rgba(0,0,0,.5); font-size: .8rem; font-weight: 500; }
 
 /* ── Home: quick summary card (AIO) ── */
 main#mainContent > section.v2-summary {
@@ -357,9 +358,19 @@ main.about-page h3 { letter-spacing: -0.03em; }
 }
 
 /* ── Footer ── */
-footer { background: var(--v2-ink); color: rgba(255,255,255,.64); padding: 2.5rem 1.25rem calc(5.5rem + env(safe-area-inset-bottom)); }
-footer a { color: rgba(255,255,255,.86); }
-footer .logo-mark { border-color: rgba(255,255,255,.7); }
+/* 2026-12-18: footer back to the original pre-redesign dark green instead of near-black */
+footer { background: #16382b; color: rgba(255,255,255,.86); padding: 2.5rem 1.25rem calc(5.5rem + env(safe-area-inset-bottom)); }
+footer a { color: #fff; }
+footer .footer-logo { color: #fff; }
+footer .footer-logo-note,
+footer .footer-hq-note,
+footer .footer-contact { color: rgba(255,255,255,.9); }
+footer .footer-contact a { color: #fff; border-bottom-color: rgba(255,255,255,.5); }
+footer .footer-logo .logo-mark { border-color: rgba(255,255,255,.92); }
+footer .footer-story-link { border-color: rgba(255,255,255,.6); background: rgba(255,255,255,.12); color: #fff; }
+footer .footer-story-link:hover { background: #fff; border-color: #fff; color: var(--v2-brand-deep); }
+/* white ring keeps the green back-to-top button visible over the green footer */
+.to-top { box-shadow: 0 0 0 2px #fff, 0 8px 22px rgba(18,26,22,.22); }
 @media (min-width: 761px) { footer { padding-bottom: 2.5rem; } }
 
 /* ── Mobile ── */
