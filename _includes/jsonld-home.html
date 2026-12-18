@@ -32,9 +32,13 @@
         "closes": "23:59"
       },
       "amenityFeature": [
-        {"@type":"LocationFeatureSpecification","name":"Wi-Fi","value":true},
-        {"@type":"LocationFeatureSpecification","name":"커피머신","value":true},
-        {"@type":"LocationFeatureSpecification","name":"블루투스 스피커","value":true}
+        {"@type":"LocationFeatureSpecification","name":"유·무선 인터넷(Wi-Fi)","value":true},
+        {"@type":"LocationFeatureSpecification","name":"링라이트","value":true},
+        {"@type":"LocationFeatureSpecification","name":"삼각대","value":true},
+        {"@type":"LocationFeatureSpecification","name":"거울","value":true},
+        {"@type":"LocationFeatureSpecification","name":"커피포트","value":true},
+        {"@type":"LocationFeatureSpecification","name":"블루투스 스피커","value":true},
+        {"@type":"LocationFeatureSpecification","name":"주차 2시간 무료","value":true}
       ],
       "makesOffer": {
         "@type": "Offer",
@@ -79,12 +83,19 @@
       "@type": "WebPage",
       "@id": "https://bareunjari.com/#webpage",
       "url": "https://bareunjari.com/",
-      "name": "부천 신중동역 공간대여 | 스터디룸·회의실·화상면접 | 바른자리",
-      "description": "부천 신중동역 도보 1분. 면접, 스터디, 상담, 회의를 위한 프라이빗 공간대여. 나만의 시간을 예약하세요.",
+      "name": "부천 신중동역 프라이빗 공간대여 | 면접·미팅·스터디·개인시간 | 바른자리",
+      "description": "부천 신중동역 1분. 면접, 미팅·업무, 스터디·소모임, 프라이빗시간과 연습·리허설까지 필요한 시간만 예약하는 1~8인 프라이빗 공간입니다.",
       "inLanguage": "ko-KR",
       "isPartOf": {"@id":"https://bareunjari.com/#website"},
       "about": {"@id":"https://bareunjari.com/#localbusiness"},
       "primaryImageOfPage": {"@type":"ImageObject","url":"https://bareunjari.com/images/main.webp"}
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bareunjari.com/#faq",
+      "mainEntity": [{% for item in site.data.home_faq %}
+        {"@type":"Question","name":{{ item.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ item.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}
+      ]
     }
   ]
 }
