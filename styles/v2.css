@@ -486,3 +486,11 @@ html body main.about-page > section#home > .section-inner > * { text-align: cent
 html body main.about-page > section#home .hero-btns .btn-outline { width: auto !important; flex: 1 1 0 !important; }
 html body main.about-page > section#home .hero-btns .btn-primary { width: 100% !important; flex: 1 1 100% !important; }
 html body main.about-page > section#home .hero-btns { flex-direction: row !important; flex-wrap: wrap !important; align-items: stretch !important; }
+
+/* Hub heroes: drop the light bottom fade so white metric labels stay readable on the dark photo */
+html body main.interview-hub > section#home::after,
+html body main.about-page.meeting-hub > section#home.meeting-hero::after,
+html body main.about-page.private-hub > section#home.private-hero::after,
+html body main.about-page.study-hub > section#home.study-hero::after {
+  display: none;
+}
