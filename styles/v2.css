@@ -7,7 +7,7 @@
 :root {
   --v2-ink: #121a16;
   --v2-ink-soft: #3b4741;
-  --v2-muted: #6b756f;
+  --v2-muted: #5b645f;
   --v2-bg: #faf9f6;
   --v2-surface: #ffffff;
   --v2-surface-2: #f3f2ed;
@@ -17,6 +17,7 @@
   --v2-brand-soft: #e7f1ea;
   --v2-accent: #ff7a45;
   --v2-accent-soft: #fff0e8;
+  --v2-accent-deep: #b23c0b; /* 흰 글자 대비 5.9:1 */
   --v2-radius-lg: 24px;
   --v2-radius: 18px;
   --v2-radius-sm: 12px;
@@ -103,34 +104,33 @@ header .nav-cta:hover { background: var(--v2-brand-deep); transform: none; }
   padding: 0 1.4rem;
   border: 1px solid var(--v2-line);
   border-radius: 14px;
-  background: var(--v2-surface);
-  color: var(--v2-ink);
+  background: transparent;
   font-weight: 700;
   font-size: 1rem;
   letter-spacing: -0.02em;
 }
-.btn-outline:hover { background: var(--v2-surface-2); color: var(--v2-ink); border-color: #d6d3ca; }
+.btn-outline:hover { background: rgba(127,127,127,.12); border-color: #d6d3ca; }
 
 /* ── Section rhythm & type ── */
+.section-label { color: var(--v2-brand); }
+.section-title { color: var(--v2-ink); }
+.section-desc { color: var(--v2-muted); }
 .section-label, main#mainContent .section-label {
   display: inline-flex;
   align-items: center;
   gap: .4rem;
-  color: var(--v2-brand);
   font-size: .78rem;
   font-weight: 800;
   letter-spacing: .08em;
   text-transform: uppercase;
 }
 .section-title, main#mainContent .section-title {
-  color: var(--v2-ink);
   font-size: clamp(1.65rem, 1.2rem + 1.9vw, 2.5rem);
   font-weight: 800;
   line-height: 1.28;
   letter-spacing: -0.04em;
 }
 .section-desc, main#mainContent .section-desc {
-  color: var(--v2-muted);
   font-size: clamp(.98rem, .94rem + .2vw, 1.06rem);
   line-height: 1.75;
 }
@@ -148,14 +148,14 @@ main#mainContent #home.v2-hero {
 }
 main#mainContent #home.v2-hero::before { display: none; }
 main#mainContent #home.v2-hero .badge {
-  background: var(--v2-accent);
+  background: var(--v2-accent-deep);
   border: 0;
   color: #fff;
   font-weight: 800;
   padding: .45rem .9rem;
   backdrop-filter: none;
 }
-main#mainContent #home.v2-hero .badge #promoCountdown { background: rgba(255,255,255,.22); color: #fff; }
+main#mainContent #home.v2-hero .badge #promoCountdown { background: rgba(0,0,0,.28); color: #fff; }
 main#mainContent #home.v2-hero .hero-title {
   display: flex;
   flex-direction: column;
@@ -281,7 +281,7 @@ main#mainContent #about { background: var(--v2-surface-2); }
   padding: .28rem .6rem;
   border-radius: 999px;
   background: var(--v2-accent-soft);
-  color: #c4521f;
+  color: #a3360c;
   font-size: .78rem;
   font-weight: 800;
 }
