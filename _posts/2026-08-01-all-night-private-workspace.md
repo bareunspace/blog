@@ -27,6 +27,15 @@ preload_image: images/all-night-private-workspace.webp
 css_version: 20260730-1
 script_version: 20260711-4
 booking_url: https://booking.naver.com/booking/10/bizes/1663159/items/7861240
+faq:
+  - question: "잠을 자도 되나요?"
+    answer: "바른자리는 숙박시설이 아닙니다. 작업·공부·회의 등 공간 이용 목적에 맞게 예약해 주세요."
+  - question: "여러 명이 함께 이용할 수 있나요?"
+    answer: "소규모 팀 프로젝트나 스터디는 가능합니다. 다만 심야에는 다른 이용자와 주변 점포를 배려해 큰 소리와 소음은 피해주세요."
+  - question: "새벽에 화상회의를 해도 되나요?"
+    answer: "가능합니다. 개인 이어폰이나 헤드셋을 준비하고, 중요한 회의라면 미리 인터넷 연결과 음성을 확인하는 것이 좋습니다."
+  - question: "6시간을 꼭 예약해야 하나요?"
+    answer: "아닙니다. 심야 전용 6시간 패키지는 운영하지 않으며, 일반 시간제 예약에서 실제로 필요한 시간만 선택하면 됩니다."
 ---
 
 <main class="about-page all-night-private-workspace-page">

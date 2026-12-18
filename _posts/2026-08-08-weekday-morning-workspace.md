@@ -34,6 +34,17 @@ og_image_height: 1024
 preload_image: images/bareunjari-morning-workspace.webp
 css_version: 20260808-1
 script_version: 20260711-4
+faq:
+  - question: "혼자 사용해도 되나요?"
+    answer: "네. 혼자 집중 업무를 하기 위한 용도로도 사용할 수 있습니다."
+  - question: "꼭 미팅이 있어야 하나요?"
+    answer: "아닙니다. 고객 미팅이 없어도 노트북 업무, 자료 정리, 전화, 화상회의 등 개인 업무 목적으로 이용할 수 있습니다."
+  - question: "오전에만 이용할 수 있나요?"
+    answer: "아닙니다. 이 글에서는 프리랜서와 1인사업자가 활용하기 좋은 평일 오전을 예로 들었습니다. 실제 이용 가능 시간은 예약 페이지에서 확인하는 것이 가장 정확합니다."
+  - question: "공유오피스인가요?"
+    answer: "여러 이용자가 같은 업무공간을 나누어 사용하는 일반적인 공유오피스 형태와는 다릅니다. 예약한 시간 동안 한 팀이 이용하는 시간제 공간대여 방식입니다."
+  - question: "장기 계약을 해야 하나요?"
+    answer: "이 글에서 소개하는 이용 방식은 필요한 시간만 예약해 사용하는 방식입니다."
 ---
 
 <main class="about-page">

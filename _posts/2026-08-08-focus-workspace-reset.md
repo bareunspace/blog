@@ -33,6 +33,15 @@ og_image_height: 1024
 preload_image: images/focus-workspace-reset.webp
 css_version: 20260809-1
 script_version: 20260711-4
+faq:
+  - question: "혼자 노트북 업무만 해도 되나요?"
+    answer: "네. 혼자 집중 업무, 자료 정리, 화상회의 등의 목적으로 이용할 수 있습니다."
+  - question: "두 시간을 꼭 예약해야 하나요?"
+    answer: "아닙니다. 이 글에서는 집중 업무 예시로 두 시간을 사용했습니다. 실제로는 필요한 업무량과 예약 가능 시간에 맞춰 선택하면 됩니다."
+  - question: "공유오피스인가요?"
+    answer: "여러 사람이 같은 공간에서 동시에 일하는 일반적인 공유오피스와는 다릅니다. 예약한 시간 동안 한 팀이 이용하는 공간대여 방식입니다."
+  - question: "신중동역에서 이용하기 편한가요?"
+    answer: "바른자리는 신중동역 4번 출구 기준으로 찾아올 수 있습니다. 자세한 이동 경로는 사이트의 오시는 길 안내를 확인해 주세요."
 ---
 
 <main class="about-page">
