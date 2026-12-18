@@ -19,6 +19,13 @@ og_image_height: 941
 preload_image: images/interview-prep-checklist-real-20261011.webp
 css_version: 20260713-3
 script_version: 20260711-4
+faq:
+  - question: "화상면접 배경은 어떻게 준비해야 하나요?"
+    answer: "단색 벽 또는 정돈된 배경이 가장 안전합니다. 역광은 피하고 얼굴 정면 조명을 맞추세요."
+  - question: "대면면접은 몇 분 전에 도착하는 게 좋나요?"
+    answer: "보통 15~20분 전 도착이 적절합니다. 너무 이른 도착은 오히려 대기 피로를 높일 수 있습니다."
+  - question: "긴장해서 말이 빨라질 때는 어떻게 하나요?"
+    answer: "문장 사이에 1초 멈춤을 의식적으로 넣으면 속도와 전달력이 동시에 안정됩니다."
 ---
 
 <main class="about-page">
