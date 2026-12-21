@@ -36,6 +36,7 @@
         {"@type":"LocationFeatureSpecification","name":"링라이트","value":true},
         {"@type":"LocationFeatureSpecification","name":"삼각대","value":true},
         {"@type":"LocationFeatureSpecification","name":"거울","value":true},
+        {% if site.data.operations.facilities.smart_tv.customer_use %}{"@type":"LocationFeatureSpecification","name":{{ site.data.operations.facilities.smart_tv.name | jsonify }},"value":true},{% endif %}
         {"@type":"LocationFeatureSpecification","name":"커피포트","value":true},
         {"@type":"LocationFeatureSpecification","name":"블루투스 스피커","value":true},
         {"@type":"LocationFeatureSpecification","name":"주차 2시간 무료","value":true}
