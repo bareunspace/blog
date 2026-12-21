@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file.
 This project follows Semantic Versioning.
 
 ## [Unreleased]
+### Added
+- Add a Sinjungdong private video-watching guide with an optimized representative image and related guide links.
+
 ### Changed
 - Booking page adapts to the visitor's purpose: `?purpose=interview|exam|study_group` shows a recommendation note, renames the hero CTA and highlights the matching duration card (2h for interview/exam, 3h for study). The hero CTA now sits above the live-status box so it is visible without scrolling on mobile.
 - Add a mid-article interview practice booking block (`_includes/interview-practice-bridge.html`) to the three highest-traffic interview posts (strengths/weaknesses, interview signals, questions to ask); their existing booking links now pass `purpose=interview`.
