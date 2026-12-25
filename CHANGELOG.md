@@ -9,6 +9,9 @@ This project follows Semantic Versioning.
 - Add a Sinjungdong private video-watching guide with an optimized representative image and related guide links.
 
 ### Changed
+- Booking page asks visitors to double-check the date and AM/PM before booking and to contact Naver booking inquiry before cancelling to reschedule (time mis-entry was a recurring cancellation reason).
+- Mention weekday-morning 4-hour work and meetings on the homepage meeting card and on the 4-hour cards of the homepage and booking page.
+- Convert the 2.2 MB hero PNG of the one-hour-before-appointment post to WebP (97 KB, JPEG for og:image) and remove two unreferenced photos (`images/10.jpeg`, `images/04.jpeg`).
 - Record operator-confirmed customer access to the 32-inch movable smart TV in operations data, facilities, contact FAQ, JSON-LD, and AI-facing information.
 - Booking page adapts to the visitor's purpose: `?purpose=interview|exam|study_group` shows a recommendation note, renames the hero CTA and highlights the matching duration card (2h for interview/exam, 3h for study). The hero CTA now sits above the live-status box so it is visible without scrolling on mobile.
 - Add a mid-article interview practice booking block (`_includes/interview-practice-bridge.html`) to the three highest-traffic interview posts (strengths/weaknesses, interview signals, questions to ask); their existing booking links now pass `purpose=interview`.

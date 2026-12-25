@@ -18,11 +18,11 @@ canonical: https://bareunjari.com/posts/one-hour-before-appointment/
 permalink: /posts/one-hour-before-appointment/
 date: 2026-08-09 16:01:00 +0900
 last_modified_at: 2026-08-11 07:00:00 +0900
-og_image: https://bareunjari.com/images/one-hour-before-appointment-scene.png
+og_image: https://bareunjari.com/images/one-hour-before-appointment-scene.jpg
 og_image_alt: 바른자리 프라이빗 공간의 소파에서 약속 전 잠깐 쉬는 모습
 og_image_width: 1536
 og_image_height: 1024
-preload_image: images/one-hour-before-appointment-scene.png
+preload_image: images/one-hour-before-appointment-scene.webp
 css_version: 20260809-7
 script_version: 20260711-4
 youtube_id: qeBDnkbJu6A
@@ -197,7 +197,7 @@ faq:
     video_section_id='video-first'
     video_aria_label='영상과 대표 이미지 보기'
     image_section_id='guide-visual'
-    image_src='/images/one-hour-before-appointment-scene.png'
+    image_src='/images/one-hour-before-appointment-scene.webp'
     image_alt='바른자리 프라이빗 공간의 소파에서 약속 전 잠깐 쉬는 모습'
     image_width='1536'
     image_height='1024'
