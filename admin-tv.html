@@ -1,0 +1,58 @@
+---
+layout: null
+permalink: /admin-tv.html
+sitemap: false
+---
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>바른자리 TV 관리</title>
+<style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#183a2c;background:#f3f6f3}*{box-sizing:border-box}body{margin:0}main{max-width:760px;margin:auto;padding:24px 16px}a{color:#245d41}h1{font-size:29px}h2{font-size:19px;margin:0 0 12px}.panel{background:white;border:1px solid #dce6de;border-radius:16px;margin:16px 0;padding:20px}label{display:block;font-size:14px;font-weight:650;margin:12px 0 5px}input,button{font:inherit;border-radius:9px;padding:10px 13px}input{width:100%;border:1px solid #a9bcb1}button{background:#17432e;color:white;border:0;cursor:pointer;font-weight:700}button:disabled{opacity:.5;cursor:wait}button.secondary{background:#e9f0ea;color:#17432e}small{color:#587064}.device{padding:14px 0;border-bottom:1px solid #e5ebe6}.device:last-child{border-bottom:0}.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.row strong{flex:1}.dot{font-size:13px;font-weight:700}#message{min-height:1.5em;color:#7a371f}p{margin:8px 0}[hidden]{display:none!important}
+</style></head><body><main id="adminDashboardRoot">
+<a href="/admin.html">← 관리자 홈</a>
+<h1>TV 관리</h1><p id="adminUserInfo" hidden></p><p id="adminAuthStatus" hidden></p>
+<section id="tvPanel" hidden>
+<div class="panel"><div class="row"><h2>연결된 TV</h2><button type="button" class="secondary" id="reload">상태 확인</button></div><p><small>TV 앱이 실행 중일 때 약 5분 간격으로 상태를 확인합니다. 화면 전원과 실제 예약 데이터의 정상 여부는 별개입니다.</small></p><div id="devices"></div></div>
+<div class="panel"><h2>TV 연결</h2><form id="pair"><label for="label">TV 이름</label><input id="label" value="바른자리 신중동" maxlength="60" required><label for="code">TV 화면 연결 코드 (32자리)</label><input id="code" autocomplete="off" spellcheck="false" required pattern="[0-9a-fA-F]{32}" maxlength="32"><p><small>TV 앱을 처음 실행하거나 리모컨 확인 버튼을 길게 누르면 코드를 볼 수 있습니다.</small></p><button type="submit">등록</button></form></div>
+<p id="message" role="status"></p></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0"></script>
+<script id="adminAuthConfig" type="application/json">{"supabaseUrl":{{ site.supabase_url | jsonify }},"supabaseAnonKey":{{ site.supabase_anon_key | jsonify }},"siteUrl":{{ site.url | jsonify }},"loginPath":"/admin-login.html","dashboardPath":"/admin-tv.html"}</script>
+<script>
+window.addEventListener('barunjari:admin-ready',()=>{
+  const client=window.barunjariAdmin.client;
+  const root=document.getElementById('tvPanel'), list=document.getElementById('devices'), msg=document.getElementById('message');
+  root.hidden=false;
+  let busy=false;
+  async function api(body){
+    const {data,error}=await client.functions.invoke('tv-display-control',{body});
+    if(error||data?.error) throw Error('요청을 완료하지 못했습니다. 등록 코드와 연결을 확인해 주세요.');
+    return data;
+  }
+  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
+  async function load(){
+    if(busy)return;busy=true;
+    try{
+      const {devices}=await api({action:'list'});list.replaceChildren();
+      if(!devices.length) list.append(el('p','등록된 TV가 없습니다.'));
+      for(const d of devices){
+        const item=el('div',null,'device'), row=el('div',null,'row');
+        const connected=d.last_seen&&Date.now()-Date.parse(d.last_seen)<7*60*1000;
+        row.append(el('strong',d.label),el('span',connected?'● 연결 중':'○ 연결 없음','dot'));
+        item.append(row,el('small',d.last_seen?'마지막 접속: '+new Date(d.last_seen).toLocaleString('ko-KR'):'아직 접속 기록 없음'));
+        item.append(el('p',d.state==='ready'?'웹페이지 로드 완료':d.state==='error'?'화면 연결 오류':'화면 상태 대기'));
+        if(d.revision>d.applied_revision)item.append(el('small','새로고침 요청 대기 중'));
+        const actions=el('div',null,'row');
+        const refresh=el('button','화면 새로고침');refresh.type='button';
+        refresh.onclick=async()=>{refresh.disabled=true;try{await api({action:'refresh',id:d.id});msg.textContent='요청을 등록했습니다. 연결된 TV에서 최대 약 5분 이내에 처리합니다.';}catch(e){msg.textContent=e.message;}finally{refresh.disabled=false;load();}};
+        const remove=el('button','연결 해제','secondary');remove.type='button';
+        remove.onclick=async()=>{if(!confirm('이 TV의 관리자 연결을 해제할까요?'))return;remove.disabled=true;try{await api({action:'remove',id:d.id});msg.textContent='연결 해제되었습니다.';}catch(e){msg.textContent=e.message;}finally{remove.disabled=false;load();}};
+        actions.append(refresh,remove);item.append(actions);list.append(item);
+      }
+    }catch(e){msg.textContent=e.message;}finally{busy=false;}
+  }
+  document.getElementById('reload').onclick=load;
+  document.getElementById('pair').onsubmit=async e=>{e.preventDefault();const button=e.target.querySelector('button'), code=document.getElementById('code');button.disabled=true;try{await api({action:'register',code:code.value.trim(),label:document.getElementById('label').value.trim()});code.value='';msg.textContent='TV 등록 완료. 최대 약 5분 기다려 주세요.';load();}catch(e){msg.textContent=e.message;}finally{button.disabled=false;}};
+  load();setInterval(load,60000);
+});
+</script>
+<script src="/scripts/admin-auth.js"></script>
+</body></html>
