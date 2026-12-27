@@ -11,8 +11,8 @@ sitemap: false
 <a href="/admin.html">← 관리자 홈</a>
 <h1>TV 관리</h1><p id="adminUserInfo" hidden></p><p id="adminAuthStatus" hidden></p>
 <section id="tvPanel" hidden>
-<div class="panel"><div class="row"><h2>연결된 TV</h2><button type="button" class="secondary" id="reload">상태 확인</button></div><div id="devices"><p>불러오는 중…</p></div><p><small>TV 앱이 약 5분마다 연락합니다. TV 화면이 켜져 있는지와 예약 정보가 맞는지는 여기서 알 수 없습니다.</small></p></div>
-<details class="panel" id="pairPanel"><summary>새 TV 연결</summary><ol><li>TV에서 바른자리 앱을 엽니다. 앱이 없으면 <a href="/tv.apk">앱 파일</a>을 TV에 설치합니다.</li><li>리모컨 확인 버튼을 길게 누르면 연결 코드가 나옵니다.</li><li>아래에 코드를 넣고 등록합니다.</li></ol><form id="pair"><label for="label">TV 이름</label><input id="label" value="바른자리 신중동" maxlength="60" required><label for="code">TV 화면 연결 코드 (32자리)</label><input id="code" autocomplete="off" spellcheck="false" required autocapitalize="off" maxlength="60"><p><small id="codeCount">0 / 32자</small></p><button type="submit">등록</button></form></details>
+<div class="panel"><div class="row"><h2>연결된 TV</h2><button type="button" class="secondary" id="reload">상태 확인</button></div><div id="devices"><p>불러오는 중…</p></div><p><small>TV 앱이 1~5분마다 연락합니다. TV 화면이 켜져 있는지와 예약 정보가 맞는지는 여기서 알 수 없습니다.</small></p></div>
+<details class="panel" id="pairPanel"><summary>새 TV 연결</summary><ol><li>TV에서 바른자리 앱을 엽니다. 앱이 없으면 <a href="/tv.apk">앱 파일</a>을 TV에 설치합니다.</li><li>리모컨 확인 버튼을 길게 누르면 연결 코드가 나옵니다.</li><li>아래에 코드를 넣고 등록합니다.</li></ol><form id="pair"><label for="label">TV 이름</label><input id="label" value="바른자리 신중동" maxlength="60" required><label for="code">TV 화면에 나온 연결 코드</label><input id="code" autocomplete="off" spellcheck="false" required autocapitalize="off" maxlength="60"><p><small id="codeCount">띄어쓰기와 줄표는 넣지 않아도 됩니다.</small></p><button type="submit">등록</button></form></details>
 <p id="message" role="status"></p></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0"></script>
 <script id="adminAuthConfig" type="application/json">{"supabaseUrl":{{ site.supabase_url | jsonify }},"supabaseAnonKey":{{ site.supabase_anon_key | jsonify }},"siteUrl":{{ site.url | jsonify }},"loginPath":"/admin-login.html","dashboardPath":"/admin-tv.html"}</script>
@@ -25,7 +25,7 @@ window.addEventListener('barunjari:admin-ready',()=>{
   const LIVE_MS=7*60*1000;
   const ERRORS={
     already_registered:'이미 등록된 TV입니다. 위 목록을 확인해 주세요.',
-    invalid_request:'연결 코드나 이름이 맞지 않습니다. 코드는 숫자와 a~f로 된 32자입니다.',
+    invalid_request:'연결 코드나 이름이 맞지 않습니다. TV에 나온 글자를 다시 확인해 주세요.',
     unauthorized:'로그인이 풀렸습니다. 다시 로그인해 주세요.',
     forbidden:'관리자 권한이 없는 계정입니다.',
     not_found:'이미 연결 해제된 TV입니다.',
@@ -47,7 +47,7 @@ window.addEventListener('barunjari:admin-ready',()=>{
   const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
   const isLive=d=>Boolean(d.last_seen)&&Date.now()-Date.parse(d.last_seen)<LIVE_MS;
   function describe(d){
-    if(!d.last_seen) return '아직 TV에서 연락이 없습니다. TV 앱을 켠 채 5분쯤 기다려 주세요.';
+    if(!d.last_seen) return '아직 TV에서 연락이 없습니다. TV 앱을 켠 채 몇 분 기다려 주세요.';
     if(!isLive(d)) return 'TV가 꺼졌거나, 앱이 닫혔거나, 인터넷이 끊겼습니다.';
     if(d.state==='ready') return '안내 화면이 열려 있습니다.';
     if(d.state==='error') return '안내 화면을 열지 못했습니다. TV가 20초마다 다시 시도합니다.';
@@ -69,10 +69,10 @@ window.addEventListener('barunjari:admin-ready',()=>{
         row.append(el('strong',d.label),el('span',live?'● 연결됨':'○ 연결 안 됨','dot '+(live?'on':'off')));
         item.append(row,el('p',describe(d)));
         if(d.last_seen) item.append(el('small','마지막 연락: '+new Date(d.last_seen).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+(d.version?' · 앱 '+d.version:'')));
-        if(d.last_seen&&d.revision>d.applied_revision) item.append(el('p',live?'새로고침을 기다리는 중입니다. 확인까지 10분쯤 걸릴 수 있습니다.':'TV가 다시 연결되면 새로고침합니다.'));
+        if(d.last_seen&&d.revision>d.applied_revision) item.append(el('p',live?'새로고침을 기다리는 중입니다.':'TV가 다시 연결되면 새로고침합니다.'));
         const actions=el('div',null,'row');
         const refresh=el('button','화면 새로고침');refresh.type='button';
-        refresh.onclick=()=>act(refresh,{action:'refresh',id:d.id},live?'요청했습니다. 5분 안에 TV 화면이 새로고침됩니다.':'요청했습니다. TV가 다시 연결되면 새로고침됩니다.');
+        refresh.onclick=()=>act(refresh,{action:'refresh',id:d.id},live?'요청했습니다. 몇 분 안에 TV 화면이 새로고침됩니다.':'요청했습니다. TV가 다시 연결되면 새로고침됩니다.');
         const remove=el('button','연결 해제','secondary');remove.type='button';
         remove.onclick=()=>{if(confirm('"'+d.label+'" 연결을 해제할까요? TV의 안내 화면은 그대로 나옵니다.'))act(remove,{action:'remove',id:d.id},'연결을 해제했습니다.');};
         actions.append(refresh,remove);item.append(actions);list.append(item);
@@ -80,15 +80,15 @@ window.addEventListener('barunjari:admin-ready',()=>{
     }catch(e){if(first)list.replaceChildren(el('p','목록을 불러오지 못했습니다.'));say(e.message);}finally{busy=false;}
   }
   document.getElementById('reload').onclick=()=>{say('');load();};
-  codeInput.oninput=()=>{codeCount.textContent=cleanCode().length+' / 32자';};
+  codeInput.oninput=()=>{const n=cleanCode().length;codeCount.textContent=n?n+'자 입력':'띄어쓰기와 줄표는 넣지 않아도 됩니다.';};
   document.getElementById('pair').onsubmit=async e=>{
     e.preventDefault();
     const button=e.target.querySelector('button'), code=cleanCode();
-    if(!/^[0-9a-f]{32}$/.test(code)) return say(ERRORS.invalid_request);
+    if(!/^(?:[0-9a-f]{32}|[2-9a-hjkmnp-z]{8})$/.test(code)) return say(ERRORS.invalid_request);
     button.disabled=true;
     try{
       await api({action:'register',code,label:document.getElementById('label').value.trim()});
-      codeInput.value='';codeInput.oninput();pairPanel.open=false;say('등록했습니다. 5분 안에 연결됨으로 바뀝니다.',true);load();
+      codeInput.value='';codeInput.oninput();pairPanel.open=false;say('등록했습니다. 몇 분 안에 연결됨으로 바뀝니다.',true);load();
     }catch(err){say(err.message);}finally{button.disabled=false;}
   };
   load();setInterval(load,60000);
