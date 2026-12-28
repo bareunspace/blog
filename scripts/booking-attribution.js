@@ -10,7 +10,6 @@
   };
 
   var HOME_ROUTE_KEY = 'bareunjari_home_booking_route';
-  var HOME_DIRECT_URL = 'https://booking.naver.com/booking/10/bizes/' + NAVER_BIZ_ID + '/items/7861240';
   // These links promise the booking guide itself, so they always open /booking/.
   var HOME_GUIDE_CTAS = ['about_label_booking', 'home_contact_booking'];
 
@@ -249,15 +248,15 @@
     return null;
   }
 
-  // Home "straight to Naver" test. Off unless _data/experiments.yml enables it, which renders
-  // <meta name="home-booking-route" content="<direct percent>"> on the homepage only.
+  // Home "straight to Naver" test, driven by <meta name="home-booking-route"> on the homepage:
+  // content is the direct percent (0 = off, see _data/experiments.yml), data-booking-url the destination.
   // Returns '' (feature off), 'booking' (current path), 'direct' or 'direct_preview'.
   function homeBookingRoute(path) {
     if (path !== '/' && path !== '/index.html') return '';
     try {
-      if (new URLSearchParams(window.location.search || '').get('booking_route') === 'direct') return 'direct_preview';
       var meta = document.querySelector('meta[name="home-booking-route"]');
-      if (!meta) return '';
+      if (!meta || !getNaverBookingMeta(meta.getAttribute('data-booking-url'))) return '';
+      if (new URLSearchParams(window.location.search || '').get('booking_route') === 'direct') return 'direct_preview';
       var percent = Number(meta.getAttribute('content'));
       if (!(percent > 0 && percent <= 100)) return '';
       var saved = window.localStorage.getItem(HOME_ROUTE_KEY);
@@ -295,6 +294,7 @@
       var query = new URLSearchParams(window.location.search);
       var bookingPurpose = query.get('purpose') || 'unspecified';
       var entryCtaPosition = query.get('cta') || 'unknown';
+      var entryRoute = /^(booking|direct|direct_preview)$/.test(query.get('route') || '') ? query.get('route') : '';
       var bookingSource = cleanAttributionValue(query.get('source') || document.referrer || '') || 'direct';
       var queryFirst = cleanAttributionValue(query.get('first') || '');
       var queryAssist = cleanAttributionValue(query.get('assist') || '');
@@ -330,6 +330,7 @@
             page_path: path,
             item_id: bookingMeta.item_id,
             booking_destination: bookingMeta.destination,
+            ...(entryRoute ? { booking_route: entryRoute } : {}),
             ...interviewAuthParams()
           }, nativeNavigation ? null : function () {
             window.location.href = target;
@@ -343,6 +344,8 @@
 
     var pagePurpose = inferPurpose();
     var homeRoute = homeBookingRoute(path);
+    var directUrl = homeRoute ? document.querySelector('meta[name="home-booking-route"]').getAttribute('data-booking-url') : '';
+    var directMeta = getNaverBookingMeta(directUrl);
     if (homeRoute) {
       track('home_booking_route_view', { booking_route: homeRoute });
       if (isDirectRoute(homeRoute)) {
@@ -364,7 +367,7 @@
       var linkRoute = homeRoute;
 
       function linkTarget() {
-        if (goDirect) return HOME_DIRECT_URL;
+        if (goDirect) return directUrl;
         var url = bookingUrl(linkPurpose, href, ctaPosition);
         return linkRoute ? url + '&route=' + linkRoute : url;
       }
@@ -416,8 +419,8 @@
           cta_position: ctaPosition || 'unknown',
           page_path: path,
           page_location: window.location.origin + '/' + intentUrl.search + '&route=' + linkRoute,
-          item_id: '7861240',
-          booking_destination: 'naver_booking_item',
+          item_id: directMeta.item_id,
+          booking_destination: directMeta.destination,
           booking_route: linkRoute,
           ...interviewAuthParams()
         }, goToTarget);

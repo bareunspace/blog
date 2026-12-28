@@ -4,14 +4,14 @@ const load=f=>readFileSync(f,'utf8');
 const current=load(path.join(__dirname,'booking-attribution.js'));
 const NAVER='https://booking.naver.com/booking/10/bizes/1663159/items/7861240';
 const O='https://bareunjari.com';
-function run({src=current,pathname='/',search='',percent=null,saved,blocked=false,random=0.1,cta='hero_primary',href='/booking/'}={}){
+function run({src=current,pathname='/',search='',percent=null,saved,blocked=false,random=0.1,cta='hero_primary',href='/booking/',metaUrl=NAVER}={}){
   const events=[],timers=[],notes=[],local=new Map(saved?[['bareunjari_home_booking_route',saved]]:[]),ses=new Map();
   const attrs={href,'data-cta':cta},handlers={};
   const link={getAttribute:k=>attrs[k]||null,setAttribute:(k,v)=>attrs[k]=v,removeAttribute:k=>delete attrs[k],addEventListener:(k,f)=>handlers[k]=f,textContent:'예약하기',get href(){return new URL(attrs.href,O).href}};
   const store=m=>({getItem:k=>{if(blocked)throw Error();return m.has(k)?m.get(k):null},setItem:(k,v)=>{if(blocked)throw Error();m.set(k,v)},removeItem:k=>m.delete(k)});
   const window={location:{origin:O,pathname,search,href:O+pathname+search},sessionStorage:store(ses),localStorage:store(local),setTimeout:f=>timers.push(f),gtag:(t,name,p)=>events.push({name,p})};
   const document={body:{getAttribute:()=>''},referrer:'',createElement:()=>({}),
-    querySelector:q=>q.startsWith('meta[name="home-booking-route"')?(percent===null?null:{getAttribute:()=>String(percent)}):q.includes('hero-btns')||q.includes('extra-time')?{parentNode:{insertBefore:n=>notes.push(n)},nextSibling:null}:null,
+    querySelector:q=>q.startsWith('meta[name="home-booking-route"')?({getAttribute:k=>k==='content'?String(percent===null?0:percent):metaUrl}):q.includes('hero-btns')||q.includes('extra-time')?{parentNode:{insertBefore:n=>notes.push(n)},nextSibling:null}:null,
     querySelectorAll:()=>[link],addEventListener:(n,f)=>f()};
   const math=Object.create(Math);math.random=()=>random;
   vm.runInNewContext(src,{window,document,URL,URLSearchParams,Math:math});
@@ -39,4 +39,10 @@ for(const p of [0,-1,'x',101])assert.deepEqual(run({percent:p}).names,['booking_
 assert.ok(run({saved:'direct'}).went.startsWith('/booking/'));
 // Preview works while off and saves nothing.
 let p=run({search:'?booking_route=direct'});assert.equal(p.went,NAVER);assert.equal(p.local.size,0);assert.equal(p.events[0].p.booking_route,'direct_preview');
+// A missing or unexpected destination keeps the current path.
+for(const u of ['','https://example.com/'])assert.deepEqual(run({percent:50,metaUrl:u,saved:'direct'}).names,['booking_intent']);
+// The group reaches the final Naver click made on /booking/, and is absent without a route.
+const TICKET='https://m.place.naver.com/place/2041312316/ticket';
+for(const r of ['booking','direct'])assert.equal(run({pathname:'/booking/',search:'?source=%2F&route='+r,href:TICKET}).events[0].p.booking_route,r);
+for(const s of ['?source=%2F','?route=zzz'])assert.ok(!('booking_route' in run({pathname:'/booking/',search:s,href:TICKET}).events[0].p));
 console.log('PASS: home direct route off/on/preview');
