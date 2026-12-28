@@ -6,6 +6,7 @@ This project follows Semantic Versioning.
 
 ## [Unreleased]
 ### Added
+- Add a switchable homepage test that sends a share of visitors straight to Naver booking (`_data/experiments.yml`, off by default). While it is off, links and events are unchanged.
 - Add a Sinjungdong private video-watching guide with an optimized representative image and related guide links.
 
 ### Changed

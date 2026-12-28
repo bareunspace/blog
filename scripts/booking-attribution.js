@@ -9,6 +9,10 @@
     last: 'bareunjari_last_touch_path'
   };
 
+  var HOME_ROUTE_KEY = 'bareunjari_home_booking_route';
+  // These links promise the booking guide itself, so they always open /booking/.
+  var HOME_GUIDE_CTAS = ['about_label_booking', 'home_contact_booking'];
+
   function sessionGet(key) {
     try {
       return window.sessionStorage.getItem(key) || '';
@@ -244,6 +248,42 @@
     return null;
   }
 
+  // Home "straight to Naver" test, driven by <meta name="home-booking-route"> on the homepage:
+  // content is the direct percent (0 = off, see _data/experiments.yml), data-booking-url the destination.
+  // Returns '' (feature off), 'booking' (current path), 'direct' or 'direct_preview'.
+  function homeBookingRoute(path) {
+    if (path !== '/' && path !== '/index.html') return '';
+    try {
+      var meta = document.querySelector('meta[name="home-booking-route"]');
+      if (!meta || !getNaverBookingMeta(meta.getAttribute('data-booking-url'))) return '';
+      if (new URLSearchParams(window.location.search || '').get('booking_route') === 'direct') return 'direct_preview';
+      var percent = Number(meta.getAttribute('content'));
+      if (!(percent > 0 && percent <= 100)) return '';
+      var saved = window.localStorage.getItem(HOME_ROUTE_KEY);
+      if (saved !== 'direct' && saved !== 'booking') {
+        saved = Math.random() * 100 < percent ? 'direct' : 'booking';
+        window.localStorage.setItem(HOME_ROUTE_KEY, saved);
+      }
+      return saved;
+    } catch (e) {
+      // Without storage the visitor could flip between paths, so keep the current one and leave them out.
+      return '';
+    }
+  }
+
+  function isDirectRoute(route) {
+    return route === 'direct' || route === 'direct_preview';
+  }
+
+  function addDirectRouteNote(selector, className) {
+    var anchor = document.querySelector(selector);
+    if (!anchor || !anchor.parentNode) return;
+    var note = document.createElement('p');
+    note.className = className;
+    note.textContent = '예약 전 날짜와 오전·오후를 한 번 더 확인해 주세요. 이용 2일 전까지 100%, 전날 50% 환불되며 당일은 환불이 어렵습니다.';
+    anchor.parentNode.insertBefore(note, anchor.nextSibling);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     var path = window.location.pathname || '/';
     initAttribution(path);
@@ -254,6 +294,7 @@
       var query = new URLSearchParams(window.location.search);
       var bookingPurpose = query.get('purpose') || 'unspecified';
       var entryCtaPosition = query.get('cta') || 'unknown';
+      var entryRoute = /^(booking|direct|direct_preview)$/.test(query.get('route') || '') ? query.get('route') : '';
       var bookingSource = cleanAttributionValue(query.get('source') || document.referrer || '') || 'direct';
       var queryFirst = cleanAttributionValue(query.get('first') || '');
       var queryAssist = cleanAttributionValue(query.get('assist') || '');
@@ -289,6 +330,7 @@
             page_path: path,
             item_id: bookingMeta.item_id,
             booking_destination: bookingMeta.destination,
+            ...(entryRoute ? { booking_route: entryRoute } : {}),
             ...interviewAuthParams()
           }, nativeNavigation ? null : function () {
             window.location.href = target;
@@ -301,6 +343,16 @@
     }
 
     var pagePurpose = inferPurpose();
+    var homeRoute = homeBookingRoute(path);
+    var directUrl = homeRoute ? document.querySelector('meta[name="home-booking-route"]').getAttribute('data-booking-url') : '';
+    var directMeta = getNaverBookingMeta(directUrl);
+    if (homeRoute) {
+      track('home_booking_route_view', { booking_route: homeRoute });
+      if (isDirectRoute(homeRoute)) {
+        addDirectRouteNote('#home .hero-btns', 'hero-assurance');
+        addDirectRouteNote('.home-extra-time-note', 'home-extra-time-note');
+      }
+    }
     document.querySelectorAll('a[href]').forEach(function (link) {
       var href = (link.getAttribute('href') || '').trim();
       var naverBookingMeta = getNaverBookingMeta(href);
@@ -310,7 +362,17 @@
       var linkPurpose = (bookingPageMeta && bookingPageMeta.purpose) || inferPurposeFromLink(link) || pagePurpose;
 
       var ctaPosition = link.getAttribute('data-cta') || '';
-      link.setAttribute('href', bookingUrl(linkPurpose, href, ctaPosition));
+      var goDirect = isDirectRoute(homeRoute) && HOME_GUIDE_CTAS.indexOf(ctaPosition) === -1;
+      // Label by the visitor's group, even on guide links, so the two groups stay comparable.
+      var linkRoute = homeRoute;
+
+      function linkTarget() {
+        if (goDirect) return directUrl;
+        var url = bookingUrl(linkPurpose, href, ctaPosition);
+        return linkRoute ? url + '&route=' + linkRoute : url;
+      }
+
+      link.setAttribute('href', linkTarget());
       link.removeAttribute('target');
       link.removeAttribute('rel');
       function handleBookingClick(event) {
@@ -320,23 +382,48 @@
         var target;
         sessionSet(ATTR_KEYS.last, path);
         attribution = attributionParams(path);
-        target = bookingUrl(linkPurpose, href, ctaPosition);
+        target = linkTarget();
         link.setAttribute('href', target);
         if (!nativeNavigation) event.preventDefault();
-        track('booking_intent', {
+        var intentUrl = new URL(goDirect ? bookingUrl(linkPurpose, href, ctaPosition) : target, window.location.origin);
+        var goToTarget = nativeNavigation ? null : function () {
+          window.location.href = target;
+        };
+        var intent = {
           purpose: linkPurpose,
           source_path: path,
-          booking_source: new URL(target, window.location.origin).searchParams.get('source'),
-          entry_source: new URL(target, window.location.origin).searchParams.get('entry_source') || '',
+          booking_source: intentUrl.searchParams.get('source'),
+          entry_source: intentUrl.searchParams.get('entry_source') || '',
           cta_position: ctaPosition || 'unknown',
           first_touch_path: attribution.first_touch_path,
           assist_path: attribution.assist_path,
           last_touch_path: attribution.last_touch_path,
           link_text: (link.textContent || '').trim().slice(0, 80),
           ...interviewAuthParams()
-        }, nativeNavigation ? null : function () {
-          window.location.href = target;
-        });
+        };
+        if (linkRoute) intent.booking_route = linkRoute;
+        if (!goDirect) {
+          track('booking_intent', intent, goToTarget);
+          return;
+        }
+        // The daily import reads source, purpose and cta from the page URL, as it does for /booking/.
+        track('booking_intent', intent);
+        track('naver_booking_click', {
+          purpose: linkPurpose,
+          source_path: path,
+          entry_cta_position: ctaPosition || 'unknown',
+          entry_source: intent.entry_source,
+          first_touch_path: attribution.first_touch_path,
+          assist_path: attribution.assist_path,
+          last_touch_path: attribution.last_touch_path,
+          cta_position: ctaPosition || 'unknown',
+          page_path: path,
+          page_location: window.location.origin + '/' + intentUrl.search + '&route=' + linkRoute,
+          item_id: directMeta.item_id,
+          booking_destination: directMeta.destination,
+          booking_route: linkRoute,
+          ...interviewAuthParams()
+        }, goToTarget);
       }
       link.addEventListener('click', handleBookingClick);
       link.addEventListener('auxclick', handleBookingClick);
