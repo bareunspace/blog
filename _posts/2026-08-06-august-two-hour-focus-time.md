@@ -2,6 +2,7 @@
 layout: null
 permalink: /posts/august-two-hour-focus-time/
 sitemap: false
+redirect_only: true
 ---
 <!doctype html>
 <html lang="ko">
