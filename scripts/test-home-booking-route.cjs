@@ -4,10 +4,10 @@ const load=f=>readFileSync(f,'utf8');
 const current=load(path.join(__dirname,'booking-attribution.js'));
 const NAVER='https://booking.naver.com/booking/10/bizes/1663159/items/7861240';
 const O='https://bareunjari.com';
-function run({src=current,pathname='/',search='',percent=null,saved,blocked=false,random=0.1,cta='hero_primary',href='/booking/',metaUrl=NAVER}={}){
+function run({src=current,pathname='/',search='',percent=null,saved,blocked=false,random=0.1,cta='hero_primary',href='/booking/',metaUrl=NAVER,inMenu=false}={}){
   const events=[],timers=[],notes=[],local=new Map(saved?[['bareunjari_home_booking_route',saved]]:[]),ses=new Map();
   const attrs={href,'data-cta':cta},handlers={};
-  const link={getAttribute:k=>attrs[k]||null,setAttribute:(k,v)=>attrs[k]=v,removeAttribute:k=>delete attrs[k],addEventListener:(k,f)=>handlers[k]=f,textContent:'예약하기',get href(){return new URL(attrs.href,O).href}};
+  const link={getAttribute:k=>attrs[k]||null,setAttribute:(k,v)=>attrs[k]=v,removeAttribute:k=>delete attrs[k],addEventListener:(k,f)=>handlers[k]=f,textContent:'예약하기',closest:q=>inMenu&&q==='#primaryNav'?{}:null,get href(){return new URL(attrs.href,O).href}};
   const store=m=>({getItem:k=>{if(blocked)throw Error();return m.has(k)?m.get(k):null},setItem:(k,v)=>{if(blocked)throw Error();m.set(k,v)},removeItem:k=>m.delete(k)});
   const window={location:{origin:O,pathname,search,href:O+pathname+search},sessionStorage:store(ses),localStorage:store(local),setTimeout:f=>timers.push(f),gtag:(t,name,p)=>events.push({name,p})};
   const document={body:{getAttribute:()=>''},referrer:'',createElement:()=>({}),
@@ -32,6 +32,7 @@ let b=run({percent:50,random:0.9});assert.deepEqual(b.names,['home_booking_route
 assert.equal(run({percent:50,saved:'booking',random:0.1}).events[0].p.booking_route,'booking');
 assert.equal(run({percent:50,saved:'direct',random:0.9}).went,NAVER);
 assert.ok(run({percent:50,saved:'direct',cta:'home_contact_booking'}).went.includes('route=direct'));
+assert.ok(run({percent:50,saved:'direct',inMenu:true}).went.startsWith('/booking/'));
 assert.ok(run({percent:50,saved:'direct',pathname:'/posts/a/'}).went.startsWith('/booking/'));
 assert.deepEqual(run({percent:50,blocked:true}).names,['booking_intent']);
 for(const p of [0,-1,'x',101])assert.deepEqual(run({percent:p}).names,['booking_intent']);

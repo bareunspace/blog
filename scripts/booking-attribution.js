@@ -10,7 +10,7 @@
   };
 
   var HOME_ROUTE_KEY = 'bareunjari_home_booking_route';
-  // These links promise the booking guide itself, so they always open /booking/.
+  // These links, and the menu's price link, promise the booking guide itself, so they always open /booking/.
   var HOME_GUIDE_CTAS = ['about_label_booking', 'home_contact_booking'];
 
   function sessionGet(key) {
@@ -362,7 +362,8 @@
       var linkPurpose = (bookingPageMeta && bookingPageMeta.purpose) || inferPurposeFromLink(link) || pagePurpose;
 
       var ctaPosition = link.getAttribute('data-cta') || '';
-      var goDirect = isDirectRoute(homeRoute) && HOME_GUIDE_CTAS.indexOf(ctaPosition) === -1;
+      var goDirect = isDirectRoute(homeRoute) && HOME_GUIDE_CTAS.indexOf(ctaPosition) === -1 &&
+        !(link.closest && link.closest('#primaryNav'));
       // Label by the visitor's group, even on guide links, so the two groups stay comparable.
       var linkRoute = homeRoute;
 
