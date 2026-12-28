@@ -9,6 +9,7 @@ This project follows Semantic Versioning.
 - Add a Sinjungdong private video-watching guide with an optimized representative image and related guide links.
 
 ### Changed
+- State next to the 24-hour message on the homepage that inquiries are hard to answer from 11 PM to 6 AM, and show the refund rule (100% until 2 days before, 50% the day before, none on the day) on the booking page (2026-12-28, baseline for the January 26 booking-path test).
 - Booking page asks visitors to double-check the date and AM/PM before booking and to contact Naver booking inquiry before cancelling to reschedule (time mis-entry was a recurring cancellation reason).
 - Mention weekday-morning 4-hour work and meetings on the homepage meeting card and on the 4-hour cards of the homepage and booking page.
 - Convert the 2.2 MB hero PNG of the one-hour-before-appointment post to WebP (97 KB, JPEG for og:image) and remove two unreferenced photos (`images/10.jpeg`, `images/04.jpeg`).
@@ -17,6 +18,7 @@ This project follows Semantic Versioning.
 - Add a mid-article interview practice booking block (`_includes/interview-practice-bridge.html`) to the three highest-traffic interview posts (strengths/weaknesses, interview signals, questions to ask); their existing booking links now pass `purpose=interview`.
 
 ### Fixed
+- Keep the redirect-only two-hour focus post out of the homepage and blog guide lists; its raw `<!doctype html>` was shown as the card text.
 - Hide the site-wide mobile sticky CTA on `/booking/`; it linked back to the same page and covered the page's own Naver booking bar.
 
 ## [1.2.0] - 2026-12-08

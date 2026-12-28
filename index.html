@@ -25,7 +25,7 @@ script_version: 20260719-1
       <li><strong>1만원</strong><span>1시간부터</span></li>
       <li><strong>24시간</strong><span>30분 단위</span></li>
     </ul>
-    <p class="hero-same-day">빈 시간이 있으면 오늘 바로 이용할 수 있어요.</p>
+    <p class="hero-same-day">빈 시간이 있으면 오늘 바로 이용할 수 있어요.<br>단, 오후 11시~오전 6시는 문의 응대가 어렵습니다.</p>
     <div class="hero-btns">
       <a href="{{ '/booking/' | relative_url }}" class="btn-primary" data-cta="hero_primary">오늘 빈 시간 확인하기</a>
       <a href="#space" class="btn-outline" data-cta="hero_secondary_use_case">공간 사진 보기</a>
@@ -486,7 +486,7 @@ script_version: 20260719-1
               <span class="home-extra-time-cta">직접 선택 →</span>
             </a>
           </div>
-          <p class="home-extra-time-note">1시간부터 30분 단위로 선택 · 24시간 이용 가능 · 늦은 밤과 새벽도 일반 시간제 예약</p>
+          <p class="home-extra-time-note">1시간부터 30분 단위로 선택 · 24시간 이용 가능 · 늦은 밤과 새벽도 일반 시간제 예약 · 오후 11시~오전 6시는 문의 응대가 어렵습니다</p>
         </div>
       </div>
       <a href="{{ '/booking/' | relative_url }}" class="about-cta" data-cta="about_booking_guide">예약하기 →</a>
@@ -538,7 +538,7 @@ script_version: 20260719-1
         </div>
         <p>중요한 일정을 준비할 때 바로 적용할 수 있도록 체크리스트와 실행 방법을 정리했습니다.</p>
       </div>
-      {% assign onsite_posts = site.posts | where_exp: "item", "item.draft != true" %}
+      {% assign onsite_posts = site.posts | where_exp: "item", "item.draft != true" | where_exp: "item", "item.redirect_only != true" %}
       {% assign ranked_guide_posts = "" | split: "," %}
       {% for entry in site.data.blog_guide_priority["_global_by_performance"] %}
         {% assign matched_guide_post = onsite_posts | where: "url", entry.url %}
