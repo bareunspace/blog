@@ -12,6 +12,8 @@ home:
         href: "meeting/"
       - label: 스터디·소모임
         href: "study/"
+      - label: 시험·응시
+        href: "exam/"
       - label: 연습·리허설
         href: "practice/"
       - label: 프라이빗시간

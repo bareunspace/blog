@@ -2207,7 +2207,7 @@ main.about-page.private-hub #home.private-hero {
     linear-gradient(110deg, rgba(28, 41, 35, .66), rgba(58, 80, 68, .42)),
     radial-gradient(circle at 10% 15%, rgba(213, 225, 216, .2), transparent 30%),
     radial-gradient(circle at 88% 14%, rgba(170, 190, 177, .2), transparent 34%),
-    url('/images/a-place-for-quiet-recovery.webp') center / cover no-repeat;
+    url('/images/privacy-is-worth-paying-for-real-20261011.webp') center / cover no-repeat;
 }
 main.about-page.private-hub #home.private-hero::after {
   content: "";
@@ -2436,7 +2436,7 @@ main.about-page.study-hub #home.study-hero {
     linear-gradient(114deg, rgba(18, 44, 61, .68), rgba(34, 84, 112, .42)),
     radial-gradient(circle at 8% 15%, rgba(188, 214, 231, .24), transparent 30%),
     radial-gradient(circle at 88% 14%, rgba(140, 177, 204, .22), transparent 34%),
-    url('/images/private-space-for-study-groups.webp') center / cover no-repeat;
+    url('/images/group-study-3-hours-real-20261011.webp') center / cover no-repeat;
 }
 main.about-page.study-hub #home.study-hero::after {
   content: "";
