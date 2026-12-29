@@ -15,7 +15,7 @@ extra_css_version: 20260820-1
 <main class="about-page blog-hub blog-home">
   {% include breadcrumb.html %}
 
-  {% assign onsite_posts = site.posts | where_exp: "item", "item.draft != true" | where_exp: "item", "item.redirect_only != true" %}
+  {% assign onsite_posts = site.posts | where_exp: "item", "item.draft != true" | where_exp: "item", "item.redirect_only != true" | where_exp: "item", "item.hide_from_related != true" %}
   {% assign exam_post_urls = "/posts/online-aptitude-test-space/,/posts/online-coding-test-place/,/posts/ai-competency-test-space/,/posts/toefl-home-edition-space/,/posts/duolingo-english-test-space/,/posts/online-exam-home-setup/" | split: "," %}
   {% assign featured_posts = onsite_posts | where_exp: "item", "item.editor_pick == true" %}
   {% assign featured_posts = featured_posts | where_exp: "item", "item.url != '/posts/all-night-private-workspace/'" %}

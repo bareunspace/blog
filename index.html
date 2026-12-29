@@ -538,7 +538,7 @@ script_version: 20260719-1
         </div>
         <p>중요한 일정을 준비할 때 바로 적용할 수 있도록 체크리스트와 실행 방법을 정리했습니다.</p>
       </div>
-      {% assign onsite_posts = site.posts | where_exp: "item", "item.draft != true" | where_exp: "item", "item.redirect_only != true" %}
+      {% assign onsite_posts = site.posts | where_exp: "item", "item.draft != true" | where_exp: "item", "item.redirect_only != true" | where_exp: "item", "item.hide_from_related != true" %}
       {% assign ranked_guide_posts = "" | split: "," %}
       {% for entry in site.data.blog_guide_priority["_global_by_performance"] %}
         {% assign matched_guide_post = onsite_posts | where: "url", entry.url %}

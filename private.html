@@ -40,7 +40,7 @@ script_version: 20260711-4
   <section id="private-brand-focus" class="guide-summary-section private-surface-soft"><div class="section-inner"><div class="interview-flow-heading"><p class="section-label">Why Private Time</p><h2 class="section-title">프라이버시는 이제 돈으로 사는 가치입니다</h2><p>바른자리가 말하는 프라이빗시간은 특별한 이벤트가 아니라 방해받지 않는 개인시간을 스스로 확보하는 선택에 가깝습니다. 혼자 쉬는 시간도, 둘만의 대화도 결국 다른 사람의 시선과 일정에서 벗어나 내 시간을 지키는 일입니다.</p></div><div class="hero-btns" style="margin-top:1.5rem;"><a href="/posts/privacy-is-worth-paying-for/" class="btn-primary">프라이버시의 가치 읽기</a><a href="/posts/alone-time-is-recovery/" class="btn-outline">혼자 있는 시간 가이드</a><a href="/posts/date-your-own-time/" class="btn-outline">둘만의 시간 가이드</a></div></div></section>
 
   <section id="private-series" class="blog-guides-section"><div class="section-inner"><div class="blog-section-heading"><div><p class="section-label">Pillar + Recommended</p><h2 class="section-title">프라이빗시간 가이드</h2></div><p>대표 글을 먼저 보고, 지금 상황과 가장 가까운 글을 이어서 확인해 보세요.</p></div>
-      {% assign private_posts = site.posts | where: "category", "프라이빗시간" %}
+      {% assign private_posts = site.posts | where: "category", "프라이빗시간" | where_exp: "item", "item.hide_from_related != true" %}
       {% assign private_pillar_posts = private_posts | where: "permalink", "/posts/alone-time-is-recovery/" %}
       {% assign private_pillar = private_pillar_posts | first %}
       {% assign private_recommended_posts = private_posts | where_exp: "item", "item.permalink != '/posts/alone-time-is-recovery/'" %}

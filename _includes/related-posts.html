@@ -5,7 +5,7 @@
     {% endunless %}
   {% endif %}
 
-  {% assign related_posts = site.posts | where: "category", page.category %}
+  {% assign related_posts = site.posts | where: "category", page.category | where_exp: "item", "item.hide_from_related != true" %}
   {% if related_posts.size > 1 %}
     {% if page.category == "면접준비" %}
       {% assign related_more_url = '/interview/' %}
