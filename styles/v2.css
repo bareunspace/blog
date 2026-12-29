@@ -375,7 +375,7 @@ footer .footer-story-link:hover { background: #fff; border-color: #fff; color: v
 
 /* ── Mobile ── */
 @media (max-width: 640px) {
-  main#mainContent #home.v2-hero { min-height: 92svh; padding: 5.5rem 1rem 3.5rem; }
+  main#mainContent #home.v2-hero { min-height: 92svh; padding: 1.75rem 1rem 7rem; } /* 아래 여백은 고정 예약 버튼 자리 */
   .v2-hero-facts { gap: .35rem; }
   .v2-hero-facts li { padding: .6rem .2rem; border-radius: 14px; }
   .v2-hero-facts span { font-size: .7rem; }
