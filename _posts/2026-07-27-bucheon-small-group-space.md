@@ -128,7 +128,7 @@ script_version: 20260711-4
       <div class="about-highlight-grid" aria-label="바른자리 소모임 공간 장점">
         <article class="about-highlight-card"><h3>신중동역 도보 1분</h3><p>지하철에서 가까워 부천 내 모임은 물론, 외부에서 오는 멤버와 만나기에도 비교적 편합니다.</p></article>
         <article class="about-highlight-card"><h3>조용한 프라이빗 공간</h3><p>다른 손님 시선이나 주변 소음 부담을 줄여, 이야기와 작업에 집중할 수 있는 환경을 만듭니다.</p></article>
-        <article class="about-highlight-card"><h3>넓은 테이블과 편의시설</h3><p>노트북과 자료를 펼치기 좋은 테이블, 무료 Wi-Fi, 커피머신, 정수기, 냉난방, 콘센트까지 기본적으로 갖춰져 있습니다.</p></article>
+        <article class="about-highlight-card"><h3>넓은 테이블과 편의시설</h3><p>노트북과 자료를 펼치기 좋은 테이블, 무료 Wi-Fi, 냉난방, 콘센트까지 기본적으로 갖춰져 있습니다.</p></article>
       </div>
     </div>
   </section>
@@ -160,7 +160,7 @@ script_version: 20260711-4
         <details itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><summary itemprop="name">몇 명까지 이용 가능한가요?</summary><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">2명부터 6명 정도까지 가장 쾌적하게 이용하실 수 있습니다. 소규모 스터디, 독서모임, 회의에 잘 맞는 규모입니다.</p></div></details>
         <details itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><summary itemprop="name">당일 예약도 가능한가요?</summary><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">예약 가능한 시간대가 남아 있다면 당일 예약도 가능합니다. 다만 정기 모임이나 저녁 시간대는 미리 확인하는 편이 더 편합니다.</p></div></details>
         <details itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><summary itemprop="name">음식 반입이 가능한가요?</summary><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">네. 음식 반입도 가능하고 배달음식도 이용하실 수 있습니다. 다만 다음 손님이 바로 이용하실 수 있도록 정리와 뒷정리를 잘 부탁드립니다.</p></div></details>
-        <details itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><summary itemprop="name">Wi-Fi를 사용할 수 있나요?</summary><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">네. 무료 Wi-Fi와 콘센트, 냉난방, 커피머신·정수기 같은 기본 편의시설을 함께 이용할 수 있어 노트북 작업이나 화상회의에도 비교적 편하게 이용하실 수 있습니다.</p></div></details>
+        <details itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><summary itemprop="name">Wi-Fi를 사용할 수 있나요?</summary><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">네. 무료 Wi-Fi와 콘센트, 냉난방 같은 기본 편의시설을 함께 이용할 수 있어 노트북 작업이나 화상회의에도 비교적 편하게 이용하실 수 있습니다.</p></div></details>
       </div>
     </div>
   </section>
