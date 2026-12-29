@@ -225,7 +225,7 @@ script_version: 20260711-4
       <p class="section-desc">테이블과 의자, 와이파이와 콘센트가 준비되어 있습니다. 필요한 날짜의 실제 빈 시간과 최신 예약 안내는 예약 페이지에서 바로 확인하세요.</p>
       <div class="hero-btns" style="margin-top: 2rem;">
         <a href="/booking/" class="btn-primary" data-cta="study_post_booking">빈 시간 확인하기</a>
-        <a href="/study.html" class="btn-outline">스터디·소모임 가이드</a>
+        <a href="/study/" class="btn-outline">스터디·소모임 가이드</a>
         <a href="/index.html#gallery" class="btn-outline">공간 사진 확인하기</a>
       </div>
     </div>
