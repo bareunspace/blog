@@ -65,7 +65,7 @@ header {
 header .nav-cta, header .btn-primary.nav-cta {
   padding: .62rem 1.15rem;
   border-radius: 12px;
-  background: var(--v2-ink);
+  background: var(--v2-brand);
   color: #fff;
   font-size: .92rem;
   font-weight: 700;
@@ -349,7 +349,7 @@ main.about-page h3 { letter-spacing: -0.03em; }
     bottom: calc(.75rem + env(safe-area-inset-bottom));
     min-height: 56px;
     border-radius: 16px;
-    background: var(--v2-ink);
+    background: var(--v2-brand);
     color: #fff;
     font-weight: 800;
     letter-spacing: -0.02em;
@@ -375,6 +375,9 @@ footer .footer-story-link:hover { background: #fff; border-color: #fff; color: v
 
 /* ── Mobile ── */
 @media (max-width: 640px) {
+  /* 메뉴 버튼은 예약 버튼 바로 왼쪽에 붙임 */
+  header .nav-logo { margin-right: auto; }
+  header .nav-toggle { width: 44px; height: 44px; margin-right: .5rem; }
   main#mainContent #home.v2-hero { min-height: 92svh; padding: 1.75rem 1rem 7rem; } /* 아래 여백은 고정 예약 버튼 자리 */
   .v2-hero-facts { gap: .35rem; }
   .v2-hero-facts li { padding: .6rem .2rem; border-radius: 14px; }
