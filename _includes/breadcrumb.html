@@ -65,6 +65,16 @@
         <a href="{{ '/blog.html' | relative_url }}">가이드</a>
         <span class="breadcrumb-sep" aria-hidden="true">&gt;</span>
         <span aria-current="page">프라이빗시간</span>
+      {% elsif page.page_id == "exam" %}
+        <span class="breadcrumb-sep" aria-hidden="true">&gt;</span>
+        <a href="{{ '/blog.html' | relative_url }}">가이드</a>
+        <span class="breadcrumb-sep" aria-hidden="true">&gt;</span>
+        <span aria-current="page">시험·응시</span>
+      {% elsif page.page_id == "practice" %}
+        <span class="breadcrumb-sep" aria-hidden="true">&gt;</span>
+        <a href="{{ '/blog.html' | relative_url }}">가이드</a>
+        <span class="breadcrumb-sep" aria-hidden="true">&gt;</span>
+        <span aria-current="page">연습·리허설</span>
       {% elsif page.page_id == "time_space" %}
         <span class="breadcrumb-sep" aria-hidden="true">&gt;</span>
         <a href="{{ '/blog.html' | relative_url }}">가이드</a>
