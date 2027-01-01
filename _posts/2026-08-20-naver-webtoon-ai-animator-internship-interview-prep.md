@@ -1,4 +1,5 @@
 ---
+hide_from_related: true
 layout: default
 published: true
 title: 네이버웹툰 AI 애니메이션 제작 인턴십 | 사전과제·인터뷰 준비법
