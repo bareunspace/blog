@@ -1,4 +1,5 @@
 ---
+hide_from_related: true
 layout: default
 published: true
 title: CJ AI역량검사·면접 준비 | 2026 하반기 공채 전 미리 연습할 것
