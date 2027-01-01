@@ -525,9 +525,10 @@ html body main.about-page > section#home .hero-btns .btn-outline {
 /* Guide readability on phones (2027-01-01) */
 /* Comparison tables stacked as cards: drop the desktop column widths */
 @media (max-width: 680px) {
-  main.team-project-guide #space-choice td:nth-child(n),
+  main.team-project-guide #space-choice td:nth-child(n) { position: relative; width: 100%; }
+}
+@media (max-width: 760px) {
   main.regular-study-guide #compare td:nth-child(n) { width: 100%; }
-  main.team-project-guide #space-choice td { position: relative; }
 }
 /* Step badges must not cover the text next to them */
 main.about-page #routine .about-principle-item::before { position: static; width: auto; }
