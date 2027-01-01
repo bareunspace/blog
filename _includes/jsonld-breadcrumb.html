@@ -119,6 +119,62 @@
       "name": "미팅·상담",
       "item": "{{ site.url }}/meeting/"
     }
+    {% elsif page.page_id == "exam" %}
+    ,
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "가이드",
+      "item": "{{ site.url }}/blog.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "시험·응시",
+      "item": "{{ site.url }}/exam/"
+    }
+    {% elsif page.page_id == "practice" %}
+    ,
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "가이드",
+      "item": "{{ site.url }}/blog.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "연습·리허설",
+      "item": "{{ site.url }}/practice/"
+    }
+    {% elsif page.page_id == "private" %}
+    ,
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "가이드",
+      "item": "{{ site.url }}/blog.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "프라이빗시간",
+      "item": "{{ site.url }}/private/"
+    }
+    {% elsif page.page_id == "time_space" %}
+    ,
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "가이드",
+      "item": "{{ site.url }}/blog.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "시간·공간",
+      "item": "{{ site.url }}/time-space/"
+    }
     {% elsif page.page_id == "about" %}
     ,
     {

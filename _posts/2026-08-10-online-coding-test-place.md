@@ -73,8 +73,8 @@ preload_image: images/online-coding-test-place.webp
     <a href="#home-test">집에서 볼 때</a>
     <a href="#checklist">장소 체크리스트</a>
     <a href="#compare">공간 비교</a>
-    <a href="#setup">사전 점검</a>
     <a href="#outside">외부 공간이 필요할 때</a>
+    <a href="#setup">사전 점검</a>
     <a href="#bareunjari">바른자리 이용 안내</a>
     <a href="#faq">FAQ</a>
   </div>
