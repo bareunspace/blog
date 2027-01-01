@@ -52,7 +52,7 @@ faq:
       <p class="section-label">Regular Study Group Guide</p>
       <h1 class="section-title">정기 스터디 장소를<br />바꿔야 하는 신호 5가지</h1>
       <p class="section-desc">매주 만나는 스터디인데 시작하기 전부터 자리를 찾아야 하고, 말할 때 주변을 신경 쓰고, 자료를 펼치기 어렵다면 멤버나 의지보다 장소가 문제일 수 있습니다. 부천에서 정기 스터디 장소를 고를 때 확인할 기준을 정리했습니다.</p>
-      <p class="section-desc" style="margin-top:1rem;"><strong>이 글의 역할:</strong> 매주·격주 반복해서 만나는 스터디가 장소를 바꿀 시점을 판단하는 가이드입니다. 모임 당일 3시간 활용법은 <a href="/posts/group-study-3-hours/">그룹 스터디 3시간 가이드</a>로 이어집니다.</p>
+      <p class="section-desc" style="margin-top:1rem;">매주·격주 반복해서 만나는 스터디가 장소를 바꿀 시점을 판단하는 가이드입니다. 모임 당일 3시간 활용법은 <a href="/posts/group-study-3-hours/">그룹 스터디 3시간 가이드</a>로 이어집니다.</p>
       <div class="hero-btns"><a href="#five-signals" class="btn-primary">5가지 신호 보기</a><a href="https://m.place.naver.com/place/2041312316/ticket" target="_blank" rel="noopener noreferrer" class="btn-outline">스터디룸 예약하기</a></div>
     </div>
   </section>

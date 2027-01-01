@@ -521,3 +521,25 @@ html body main.about-page > section#home .hero-btns .btn-outline {
 @media (min-width: 761px) {
   html body main.about-page > section#home .hero-btns .btn-outline { flex: 1 1 0 !important; min-width: 0; }
 }
+
+/* Guide readability on phones (2027-01-01) */
+/* Comparison tables stacked as cards: drop the desktop column widths */
+@media (max-width: 680px) {
+  main.team-project-guide #space-choice td:nth-child(n) { position: relative; width: 100%; }
+}
+@media (max-width: 760px) {
+  main.regular-study-guide #compare td:nth-child(n) { width: 100%; }
+}
+/* Step badges must not cover the text next to them */
+main.about-page #routine .about-principle-item::before { position: static; width: auto; }
+main.about-page:has(#two-hours):has(#rainy-day-choice) #two-hours .about-principle-item { padding-left: 1rem; }
+main.about-page:has(#two-hours):has(#rainy-day-choice) #two-hours .about-principle-item::before { position: static; width: auto; padding: 0 .6rem; margin-bottom: .55rem; }
+@media (max-width: 680px) {
+  main.about-page:has(#last-two-hours):has(#before-booking) .about-principle-item { padding-left: 3.1rem; }
+  main.about-page:has(#last-two-hours):has(#before-booking) #last-two-hours .about-principle-item { padding-left: 1rem; }
+  main.about-page:has(#last-two-hours):has(#before-booking) #last-two-hours .about-principle-item::before { content: none; }
+}
+/* Small label on dark green booking panels (hub *-booking-highlight panels are light) */
+main.about-page section:not(#home):not(#contact):not([class*="booking-highlight"]) .blog-conversion-panel .section-label.soft,
+main.about-page section:not(#home):not(#contact) .cm-last-cta .section-label,
+main.about-page section:not(#home):not(#contact) .ir-last-cta .section-label { color: #d5f0df; background: rgba(255, 255, 255, .14); }
