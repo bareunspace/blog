@@ -217,10 +217,10 @@ script_version: 20260711-4
     <div class="section-inner">
       <div class="blog-section-heading">
         <div>
-          <p class="section-label">Pillar + Recommended</p>
+          <p class="section-label">추천 가이드</p>
           <h2 class="section-title">대표 가이드와 추천 콘텐츠</h2>
         </div>
-        <p>대표 Pillar를 먼저 읽고, 지금 겪는 문제에 맞는 추천 콘텐츠로 이동하세요.</p>
+        <p>대표 글을 먼저 읽고, 지금 상황에 맞는 추천 글로 이어서 보세요.</p>
       </div>
 
       {% assign meeting_core_posts = site.posts | where: "hub_series", "meeting" | where: "hub_section", "core" | sort: "hub_order" %}
@@ -242,7 +242,7 @@ script_version: 20260711-4
               {% endif %}
             </a>
             <div class="blog-guide-content">
-              <p class="blog-card-eyebrow">대표 Pillar</p>
+              <p class="blog-card-eyebrow">대표 글</p>
               <p class="meeting-series-kicker">{{ meeting_pillar.hub_kicker | default: "사무실 없는 프리랜서·1인사업자 업무공간 가이드" }}</p>
               <h3><a href="{{ meeting_pillar.url | relative_url }}">{{ meeting_pillar.hub_title | default: meeting_pillar.title }}</a></h3>
               <p>{{ meeting_pillar.hub_description | default: meeting_pillar.description | default: meeting_pillar.excerpt | strip_html | truncate: 130 }}</p>

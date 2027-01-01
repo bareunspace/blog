@@ -23,14 +23,14 @@ script_version: 20260711-4
 
 <style>
   .day-by-day-page { --essay-ink:#252823; --essay-muted:#70746c; --essay-line:rgba(37,40,35,.12); --essay-soft:#f7f6f1; }
-  .day-by-day-page #home { padding:clamp(5.5rem,11vw,9rem) 0 clamp(4rem,8vw,7rem); text-align:center; }
+  .day-by-day-page #home { padding:clamp(5.5rem,11vw,9rem) 1.5rem clamp(4rem,8vw,7rem); text-align:center; }
   .day-by-day-page #home .section-inner { max-width:900px; }
   .day-by-day-page #home .section-label { letter-spacing:.18em; text-transform:uppercase; opacity:.62; }
   .day-by-day-page #home .section-title { max-width:820px; margin:1.1rem auto 1.5rem; font-size:clamp(2.35rem,6vw,5.2rem); line-height:1.12; letter-spacing:-.045em; text-wrap:balance; }
   .day-by-day-page #home .section-desc { max-width:680px; margin:0 auto; font-size:clamp(1.05rem,2vw,1.3rem); line-height:1.9; color:var(--essay-muted); }
   .day-by-day-page #home .hero-btns { margin-top:2rem; justify-content:center; }
   .day-by-day-page .guide-toc,.day-by-day-page .guide-summary-section { display:none; }
-  .day-by-day-page > section:not(#home):not(.post-media-section) { padding:clamp(4.5rem,9vw,8rem) 0; border-top:1px solid var(--essay-line); }
+  .day-by-day-page > section:not(#home):not(.post-media-section) { padding:clamp(4.5rem,9vw,8rem) 1.5rem; border-top:1px solid var(--essay-line); }
   .day-by-day-page > section:not(#home) .section-inner { max-width:760px; }
   .day-by-day-page > section:not(#home) .section-title { font-size:clamp(1.8rem,4vw,3rem); line-height:1.25; letter-spacing:-.035em; margin-bottom:1.2rem; text-wrap:balance; }
   .day-by-day-page > section:not(#home) .section-desc { font-size:1.08rem; line-height:1.85; color:var(--essay-muted); margin-bottom:2rem; }
