@@ -539,6 +539,6 @@ main.about-page:has(#two-hours):has(#rainy-day-choice) #two-hours .about-princip
   main.about-page:has(#last-two-hours):has(#before-booking) #last-two-hours .about-principle-item::before { content: none; }
 }
 /* Small label on dark green booking panels (hub *-booking-highlight panels are light) */
-main.about-page section:not(#home):not(#contact):not([class*="booking-highlight"]) .blog-conversion-panel .section-label,
+main.about-page section:not(#home):not(#contact):not([class*="booking-highlight"]) .blog-conversion-panel .section-label.soft,
 main.about-page section:not(#home):not(#contact) .cm-last-cta .section-label,
 main.about-page section:not(#home):not(#contact) .ir-last-cta .section-label { color: #d5f0df; background: rgba(255, 255, 255, .14); }
