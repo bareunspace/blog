@@ -33,7 +33,7 @@
     .aii-access-dialog{width:min(440px,100%);padding:1.25rem;border-radius:20px;background:#fff;box-shadow:0 24px 70px rgba(0,0,0,.22)}
     .aii-access-kicker{margin:0 0 .35rem;color:#4b755e;font-size:.74rem;font-weight:800;letter-spacing:.05em}.aii-access-dialog h3{margin:0 0 .5rem;font-size:1.25rem;color:#20372b}.aii-access-copy{margin:0 0 1rem;color:#637068;font-size:.88rem;line-height:1.65}
     .aii-access-code{display:block;width:100%;box-sizing:border-box;min-height:54px;padding:.65rem .8rem;border:1px solid #cbd8d0;border-radius:12px;font-size:1.25rem;font-weight:800;letter-spacing:.22em;text-align:center}.aii-access-code:focus{outline:3px solid rgba(62,139,99,.14);border-color:#4f9570}
-    .aii-access-status{min-height:1.3em;margin:.5rem 0;color:#a14242;font-size:.8rem}.aii-access-actions{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.aii-access-actions button,.aii-access-actions a{min-height:46px;display:flex;align-items:center;justify-content:center;text-decoration:none}.aii-access-close{margin-top:.55rem;width:100%;border:0;background:transparent;color:#718078;font-size:.8rem;cursor:pointer}
+    .aii-access-status{min-height:1.3em;margin:.5rem 0;color:#a14242;font-size:.8rem}.aii-access-actions{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.aii-access-actions button,.aii-access-actions a{min-height:46px;display:flex;align-items:center;justify-content:center;text-decoration:none}.aii-access-close{margin-top:.55rem;width:100%;min-height:46px;border:1px solid #cbd8d0;border-radius:11px;background:#f4faf6;color:#25573c;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
     .aii-access-badge{display:inline-flex;margin:0 0 .6rem;padding:.32rem .55rem;border-radius:999px;background:#f1f7f3;color:#456c57;font-size:.72rem;font-weight:800}
     @media(max-width:520px){.aii-access-actions{grid-template-columns:1fr}.aii-access-dialog{padding:1rem}.aii-access-code{font-size:1.15rem}}
   `;
@@ -42,7 +42,7 @@
   const modal = document.createElement('div');
   modal.className = 'aii-access-modal';
   modal.hidden = true;
-  modal.innerHTML = `<div class="aii-access-dialog" role="dialog" aria-modal="true" aria-labelledby="aiiAccessTitle"><span class="aii-access-badge">무료 연습 2문항 완료</span><p class="aii-access-kicker">BARUNJARI ONSITE ACCESS</p><h3 id="aiiAccessTitle">3번째 질문부터는 바른자리 예약코드로 계속할 수 있어요.</h3><p class="aii-access-copy">바른자리 이용 중이라면 해당 월·요일에 안내된 6자리 예약코드를 입력하세요. 인증한 날에는 문항 수 제한 없이 면접 연습을 계속 이용할 수 있습니다.</p><form data-aii-access-form><input class="aii-access-code" data-aii-access-code inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" aria-label="바른자리 예약코드" placeholder="000000" required><p class="aii-access-status" data-aii-access-status aria-live="polite"></p><div class="aii-access-actions"><button class="btn btn-primary" type="submit">예약코드 인증</button><a class="btn btn-outline" href="/booking/?purpose=interview">면접 연습 공간 예약</a></div><button class="aii-access-close" type="button" data-aii-access-close>지금은 2문항까지만 연습하기</button></form></div>`;
+  modal.innerHTML = `<div class="aii-access-dialog" role="dialog" aria-modal="true" aria-labelledby="aiiAccessTitle"><span class="aii-access-badge">무료 연습 2문항 완료</span><p class="aii-access-kicker">BARUNJARI ONSITE ACCESS</p><h3 id="aiiAccessTitle">3번째 질문부터는 바른자리 예약코드로 계속할 수 있어요.</h3><p class="aii-access-copy">바른자리 이용 중이라면 해당 월·요일에 안내된 6자리 예약코드를 입력하세요. 인증한 날에는 문항 수 제한 없이 면접 연습을 계속 이용할 수 있습니다.</p><form data-aii-access-form><input class="aii-access-code" data-aii-access-code inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" aria-label="바른자리 예약코드" placeholder="000000" required><p class="aii-access-status" data-aii-access-status aria-live="polite"></p><div class="aii-access-actions"><button class="btn btn-primary" type="submit">예약코드 인증</button><a class="btn btn-outline" href="/booking/?purpose=interview">면접 연습 공간 예약</a></div><button class="aii-access-close" type="button" data-aii-access-close>여기까지 마치고 피드백 보기</button></form></div>`;
   document.body.appendChild(modal);
 
   const form = modal.querySelector('[data-aii-access-form]');
@@ -73,7 +73,11 @@
     }
   }, true);
 
-  close.addEventListener('click', closeGate);
+  close.addEventListener('click', () => {
+    continueAfterUnlock = false;
+    closeGate();
+    document.dispatchEvent(new CustomEvent('aii:finish-answered'));
+  });
   modal.addEventListener('click', (event) => { if (event.target === modal) closeGate(); });
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !modal.hidden) closeGate(); });
 

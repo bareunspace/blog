@@ -268,7 +268,9 @@
       if (!custom) return;
       const text = String(li.textContent || '');
       const answerPart = text.includes(' / A.') ? text.slice(text.indexOf(' / A.')) : '';
-      li.textContent = `Q${index + 1}. ${custom}${answerPart}`;
+      // 값이 같으면 다시 쓰지 않는다. 그러지 않으면 아래 observer가 자기 변경을 끝없이 다시 받아 화면이 멈춘다.
+      const nextText = `Q${index + 1}. ${custom}${answerPart}`;
+      if (text !== nextText) li.textContent = nextText;
     });
   };
 

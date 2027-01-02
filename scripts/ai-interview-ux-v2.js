@@ -148,7 +148,7 @@
   if (actionRow && !form.querySelector('.aii-ux-start-note')) {
     const note = document.createElement('p');
     note.className = 'aii-ux-start-note';
-    note.textContent = '카메라와 마이크는 연습 화면에서 선택적으로 켤 수 있습니다. 녹화 영상은 서버에 업로드되지 않습니다.';
+    note.textContent = '2문항까지 무료이며, 3번째 질문부터는 바른자리 예약코드가 필요합니다. 카메라와 마이크는 켜지 않아도 됩니다.';
     actionRow.insertAdjacentElement('afterend', note);
   }
 
@@ -199,18 +199,27 @@
 
   const syncResultState = () => {
     const complete = Boolean(resultNode && !resultNode.hidden);
+    const justCompleted = complete && !document.body.classList.contains('is-session-complete');
     document.body.classList.toggle('is-session-complete', complete);
+    if (justCompleted) scrollToNode(resultNode);
   };
 
   if (sourceSelect) sourceSelect.addEventListener('change', syncQuestionSourceUx);
   if (customTextarea) customTextarea.addEventListener('input', syncQuestionSourceUx);
   syncQuestionSourceUx();
 
+  const isNarrow = () => window.matchMedia('(max-width:820px)').matches;
+  const scrollToNode = (node) => window.setTimeout(() => node?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  document.addEventListener('aii:question-shown', () => {
+    const top = interviewCard.querySelector('[data-aii-question]')?.getBoundingClientRect().top ?? 0;
+    if (isNarrow() || top < 90 || top > window.innerHeight - 120) scrollToNode(interviewCard);
+  });
+
   form.addEventListener('submit', () => {
     document.body.classList.add('is-session-active');
     document.body.classList.remove('is-session-complete');
     window.setTimeout(() => {
-      demoSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      (isNarrow() ? interviewCard : demoSection).scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 120);
   });
 
@@ -262,6 +271,9 @@
     };
     modeSelect.addEventListener('change', updateModeButtons);
     form.insertBefore(shortcuts, form.firstChild);
+    // 같은 내용을 고르는 칸이 두 번 나오지 않게 한다. 값은 이 칸이 그대로 갖는다.
+    const modeLabel = modeSelect.closest('label');
+    if (modeLabel) modeLabel.hidden = true;
     updateModeButtons();
   }
   if (advancedFields.length && !form.querySelector('.aii-advanced-toggle')) {
@@ -313,11 +325,21 @@
     .aii-ux-v2 .aii-device-card [data-aii-record-start]:disabled{opacity:.45}
     .aii-ux-v2 .aii-device-card [data-aii-record-stop]:not(:disabled){background:#fff2f2!important;border-color:#bb4545!important;color:#9a2929!important}
     .aii-ux-v2 .aii-device-card button:focus-visible,.aii-ux-v2 .aii-mode-shortcuts button:focus-visible{outline:3px solid #76b995;outline-offset:3px}
-    @media(max-width:820px){.aii-ux-v2.is-session-active .aii-device-card{order:1}.aii-ux-v2.is-session-active .aii-card{order:2}}
     @media(max-width:520px){.aii-ux-v2 .aii-mode-shortcuts{gap:.35rem}.aii-ux-v2 .aii-mode-shortcuts button{font-size:.78rem;padding:.45rem .25rem;min-height:46px}.aii-ux-v2 .aii-device-card .aii-actions button{min-height:44px}}
     @media(prefers-reduced-motion:reduce){.aii-ux-v2 *{scroll-behavior:auto!important;transition:none!important}}
   `;
   document.head.appendChild(uxExtra);
+
+  // 휴대폰에서는 질문이 먼저 나오고, 녹화는 이 버튼으로 바로 내려가서 켠다.
+  const questionNode = interviewCard.querySelector('[data-aii-question]');
+  if (questionNode && !interviewCard.querySelector('.aii-go-record')) {
+    const goRecord = document.createElement('button');
+    goRecord.type = 'button';
+    goRecord.className = 'aii-go-record';
+    goRecord.textContent = '카메라로 녹화하며 연습하기 (선택) ↓';
+    goRecord.addEventListener('click', () => scrollToNode(deviceCard));
+    questionNode.insertAdjacentElement('afterend', goRecord);
+  }
 
   // Focused app-like progression. The source form, recorder, and feedback stay intact.
   const appResult = document.querySelector('[data-aii-result]');
@@ -379,6 +401,10 @@
   const focusCss = document.createElement('style');
   focusCss.id = 'aiiFocusedExperience';
   focusCss.textContent = `
+    .aii-ux-v2 .aii-go-record{display:none;width:100%;min-height:44px;margin:0 0 .6rem;border:1px solid #bbd3c5;border-radius:11px;background:#f4faf6;color:#25573c;font:inherit;font-size:.84rem;font-weight:750;cursor:pointer}
+    .aii-ux-v2:not(.aii-focus-practicing) .aii-go-record{display:none!important}
+    .aii-ux-v2:not(.aii-focus-practicing):not(.aii-focus-reviewing) .aii-flow-shell-demo>.aii-focus-stages,.aii-ux-v2:not(.aii-focus-practicing):not(.aii-focus-reviewing) .aii-question-fit{display:none}
+    .aii-ux-v2 .aii-card{scroll-margin-top:92px}
     .aii-ux-v2 .aii-focus-stages{display:flex;gap:.35rem;flex-wrap:wrap;margin:0 0 1rem}
     .aii-ux-v2 .aii-focus-stages span{flex:1 1 auto;text-align:center;padding:.65rem .35rem;border-radius:10px;background:#f1f4f2;color:#77847b;font-weight:700;font-size:.78rem}
     .aii-ux-v2 .aii-focus-stages .is-current{background:#dff0e5;color:#1d5638;box-shadow:inset 0 0 0 1px #9dceb1}
@@ -394,10 +420,11 @@
       .aii-ux-v2 .aii-focus-stages span{font-size:.72rem;padding:.6rem .12rem}
       .aii-ux-v2 .aii-live-layout{display:flex!important;flex-direction:column!important}
       .aii-ux-v2 .aii-card,.aii-ux-v2 .aii-device-card{width:100%}
-      .aii-ux-v2.aii-focus-practicing .aii-device-card{order:1!important}
-      .aii-ux-v2.aii-focus-practicing .aii-card{order:2!important}
-      .aii-ux-v2.aii-focus-reviewing .aii-card{order:1!important}
-      .aii-ux-v2.aii-focus-reviewing .aii-device-card{order:2!important}
+      .aii-ux-v2 .aii-card{order:1!important;scroll-margin-top:92px}
+      .aii-ux-v2 .aii-device-card{order:2!important;scroll-margin-top:92px}
+      .aii-ux-v2 .aii-go-record{display:block}
+      .aii-ux-v2 .aii-case-recording-tip{display:none}
+      .aii-ux-v2.aii-focus-practicing .mobile-sticky-cta{display:none!important}
     }
   `;
   document.head.appendChild(focusCss);
