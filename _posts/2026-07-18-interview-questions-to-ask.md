@@ -107,6 +107,8 @@ script_version: 20260711-4
     </div>
   </section>
 
+{% include ai-practice-link.html set="last-question" %}
+
   <section id="executive-questions" class="guide-summary-section">
     <div class="section-inner">
       <p class="section-label">Executive Interview</p>

@@ -109,6 +109,8 @@ preload_image: images/interview-experience-star-guide.webp
     </div>
   </section>
 
+{% include ai-practice-link.html set="star" %}
+
   <section id="practice">
     <div class="section-inner">
       <h2 class="section-title">정리가 끝났다면 노트를 덮고 말해보세요</h2>

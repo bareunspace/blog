@@ -60,10 +60,24 @@ preload_image: images/ai-competency-test-space-20261010.webp
     <h2 class="section-title">집에서 봐도 됩니다.<br />다만 검사시간 동안 환경이 유지돼야 합니다.</h2>
     <p class="section-desc"><strong>집에서 가능하면 집이 가장 편합니다.</strong> 다만 영상답변·게임·카메라·마이크를 사용하는 동안 다른 사람의 출입이나 생활소음이 걱정된다면 독립된 공간이 더 안정적일 수 있습니다. 장소를 고를 때는 <strong>혼자 있는 공간 · 안정적인 인터넷 · 말할 수 있는 환경 · 카메라·마이크</strong>를 먼저 확인하세요. 실제 응시 규정은 기업 또는 검사 플랫폼의 안내가 우선입니다.</p>
     <div class="guide-summary-grid">
-      <article class="guide-summary-card"><span>01</span><h3>웹캠·마이크</h3><p>웹캠이 없다고 바로 응시 불가라고 단정하지 말고, 노트북 내장 카메라 유무와 기업·검사 플랫폼의 장비 요구사항을 먼저 확인합니다.</p></article>
+      <article class="guide-summary-card"><span>01</span><h3>웹캠·마이크</h3><p>카메라가 내장된 노트북이면 별도 웹캠이 없어도 되는 경우가 많습니다. <a href="#no-webcam" style="color:#195d39;font-weight:700;text-decoration:underline">웹캠이 없을 때 확인할 것</a></p></article>
       <article class="guide-summary-card"><span>02</span><h3>말할 수 있는 환경</h3><p>영상면접이나 질의응답이 포함된다면 주변을 의식하지 않고 답변할 수 있는지가 중요합니다.</p></article>
       <article class="guide-summary-card"><span>03</span><h3>방해 없는 시간</h3><p>검사 중 가족·룸메이트 출입, 전화, 생활소음 등으로 흐름이 끊기지 않는지 확인합니다.</p></article>
     </div>
+  </div>
+</section>
+
+<section id="no-webcam" class="guide-summary-section" aria-label="AI 역량검사 웹캠이 없을 때">
+  <div class="section-inner">
+    <p class="section-label">웹캠·마이크</p>
+    <h2 class="section-title">AI 역량검사, 웹캠이 없으면 어떻게 해야 할까?</h2>
+    <p class="section-desc"><strong>잡다(JOBDA) 역량검사 기준으로는 카메라와 마이크가 내장된 노트북이 있으면 별도 웹캠이 없어도 됩니다.</strong> 카메라 화질은 480p 이상이면 되고, 스마트폰과 태블릿으로는 응시할 수 없습니다. 맥은 기술 지원이 어려울 수 있어 윈도우 PC가 안전합니다.</p>
+    <div class="guide-summary-grid">
+      <article class="guide-summary-card"><span>01</span><h3>내장 카메라부터 확인</h3><p>노트북 화면 위쪽에 카메라가 있는지 보고, 카메라 앱을 켜 얼굴이 나오는지 확인합니다.</p></article>
+      <article class="guide-summary-card"><span>02</span><h3>없으면 빌리거나 연결</h3><p>데스크톱이라면 USB 웹캠과 마이크를 연결하거나, 카메라가 있는 노트북을 미리 빌립니다.</p></article>
+      <article class="guide-summary-card"><span>03</span><h3>검사 전날까지 점검</h3><p>실제 응시할 PC로 카메라와 마이크가 잡히는지 확인합니다. <a href="{{ '/ai-ready-check/' | relative_url }}" data-cta="ai_competency_webcam_ready_check" style="color:#195d39;font-weight:700;text-decoration:underline">5분 환경점검 해보기</a></p></article>
+    </div>
+    <p class="section-desc" style="margin-top:12px;font-size:14px;">위 기준은 <a href="https://www.jobda.im/info/328" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">잡다의 응시 준비 안내</a>를 따른 것입니다. 기업마다 쓰는 검사와 조건이 다를 수 있으니 받은 응시 안내를 먼저 확인하세요. 바른자리에서 응시할 때도 노트북과 웹캠은 직접 준비해 주세요.</p>
   </div>
 </section>
 
@@ -87,6 +101,7 @@ preload_image: images/ai-competency-test-space-20261010.webp
 <nav class="guide-toc" aria-label="AI 역량검사 응시 환경 목차">
   <div class="guide-toc-inner">
     <span class="guide-toc-label">이 글에서 확인할 내용</span>
+    <a href="#no-webcam">웹캠이 없다면</a>
     <a href="#what">어떤 검사인가</a>
     <a href="#home-test">집에서 볼 때</a>
     <a href="#checklist">장소 체크리스트</a>
@@ -191,7 +206,7 @@ preload_image: images/ai-competency-test-space-20261010.webp
   <div class="section-inner">
     <h2 class="section-title">AI 역량검사 장소 FAQ</h2>
     <div class="contact-faq">
-      <details><summary>AI 역량검사 웹캠이 없으면 어떻게 하나요?</summary><p>먼저 노트북에 카메라와 마이크가 내장돼 있는지 확인하고, 기업 또는 검사 플랫폼의 응시 안내에서 외장 웹캠이 별도로 필요한지 확인하세요. 검사마다 요구사항이 다를 수 있으므로 장비를 새로 준비하기 전에 공식 응시 조건을 먼저 보는 것이 좋습니다.</p></details>
+      <details><summary>AI 역량검사 웹캠이 없으면 어떻게 하나요?</summary><p>카메라와 마이크가 내장된 노트북을 쓰면 됩니다. 데스크톱이라면 USB 웹캠과 마이크를 연결하거나 카메라가 있는 노트북을 빌려야 합니다. 잡다 역량검사는 스마트폰과 태블릿으로 응시할 수 없습니다. 검사마다 조건이 다를 수 있으므로 받은 응시 안내를 먼저 확인하세요.</p></details>
       <details><summary>AI 역량검사는 집에서 볼 수 있나요?</summary><p>온라인으로 응시하는 역량검사는 집에서 진행할 수 있는 경우가 있습니다. 다만 기업이나 검사 플랫폼별 응시 규정이 다를 수 있으므로 받은 안내에서 장소와 장비 조건을 먼저 확인해야 합니다.</p></details>
       <details><summary>AI 역량검사 장소는 어디가 좋은가요?</summary><p>특정 장소보다 인터넷과 전원이 안정적이고, 필요한 만큼 말할 수 있으며, 검사 도중 다른 사람이 들어오지 않는 환경인지가 더 중요합니다. 집에서 이 조건을 만들 수 있다면 집도 괜찮고, 어렵다면 독립된 외부 공간을 검토할 수 있습니다.</p></details>
       <details><summary>AI 역량검사는 얼마나 걸리나요?</summary><p>검사 종류와 기업 설정에 따라 다릅니다. 현재 JOBDA의 일반 역량검사 안내에서는 약 80분을 제시하고 있지만 실제 기업 전형에서는 시간이 달라질 수 있으므로 응시 안내를 기준으로 준비하세요.</p></details>

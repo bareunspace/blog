@@ -9,7 +9,7 @@ og_image: https://bareunjari.com/images/interview-prep-checklist-real-20261011.w
 og_image_alt: 실제 바른자리 테이블에서 면접 전날 체크리스트와 준비물을 점검하는 장면
 preload_image: images/interview-prep-checklist-real-20261011.webp
 css_version: 20260828-20
-script_version: 20270102-1
+script_version: 20270102-2
 ---
 
 <main class="about-page aii-page">
@@ -29,6 +29,8 @@ script_version: 20270102-1
   {% include breadcrumb.html %}
 
   <div class="section-inner" style="padding:0 1.25rem .9rem"><p style="margin:0;padding:.65rem .85rem;border:1px solid #d4e6d9;border-radius:10px;background:#f4faf6;color:#2f523b;font-size:.84rem;line-height:1.55"><strong>처음 연습한다면?</strong> <a href="/posts/interview-preparation-roadmap/#ai-practice" data-cta="ai_roadmap_guide" style="color:#195d39;font-weight:800;text-decoration:underline">기업별 채용 사례부터 AI 면접 연습까지 이용 순서 보기 →</a></p></div>
+
+  <script id="aiiPracticeSets" type="application/json">{{ site.data.interview_practice_sets | jsonify }}</script>
 
   <section class="aii-block" id="aiDemoSetup">
     <div class="section-inner aii-flow-shell aii-flow-shell-setup">
