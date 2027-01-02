@@ -37,8 +37,22 @@
     if (questionFit) more.appendChild(questionFit);
     navRow.insertAdjacentElement('afterend', more);
     if (goRecord) navRow.insertAdjacentElement('afterend', goRecord);
-    // 다시 연습하기는 연습 중에는 답변 아래, 결과가 나온 뒤에는 결과 아래에 보인다.
+    // 다시 연습하기는 연습 중에는 답변 아래에 접혀 있고, 결과가 나오면 피드백 바로 아래에 펼쳐진다.
+    const resultActions = result.querySelector(':scope > .aii-actions');
+    const placeRepeat = () => {
+      if (!repeat) return;
+      if (!result.hidden && resultActions) {
+        if (repeat.parentElement === result) return;
+        resultActions.insertAdjacentElement('beforebegin', repeat);
+        repeat.open = true;
+      } else if (repeat.parentElement !== card) {
+        result.insertAdjacentElement('afterend', repeat);
+        repeat.open = false;
+      }
+    };
     if (repeat) result.insertAdjacentElement('afterend', repeat);
+    placeRepeat();
+    new MutationObserver(placeRepeat).observe(result, { attributes: true, attributeFilter: ['hidden'] });
 
     const syncDevice = () => {
       const on = Boolean(deviceStop && !deviceStop.disabled);
@@ -63,7 +77,13 @@
     // 결과를 본 뒤 같은 질문을 다시 연습하면 질문과 답변 칸을 다시 보여 준다.
     const endRetry = () => body.classList.remove('aii-retrying');
     repeat?.querySelector('[data-aii-repeat-same]')?.addEventListener('click', () => {
-      if (!result.hidden) body.classList.add('aii-retrying');
+      if (result.hidden) return;
+      body.classList.add('aii-retrying');
+      // 완료한 뒤에는 받아쓰기가 꺼져 있으므로 할 수 있는 방법을 알려 준다.
+      const voiceStatus = card.querySelector('[data-aii-voice-status]');
+      window.setTimeout(() => {
+        if (voiceStatus) voiceStatus.textContent = '카메라로 녹화하거나 답변을 직접 적어 다시 연습하세요. 마이크 받아쓰기는 새 연습에서 쓸 수 있습니다.';
+      }, 0);
     }, true);
     form.addEventListener('submit', endRetry);
     new MutationObserver(() => { if (result.hidden) endRetry(); }).observe(result, { attributes: true, attributeFilter: ['hidden'] });
@@ -87,7 +107,11 @@
       .aii-ux-v2.aii-focus-reviewing .aii-result{margin-top:0!important;padding:0!important;border-top:0!important}
       .aii-ux-v2.aii-focus-reviewing:not(.aii-retrying):not(.aii-device-in-use) .aii-device-card{display:none!important}
       .aii-ux-v2.aii-focus-reviewing:not(.aii-retrying):not(.aii-device-in-use) .aii-live-layout{grid-template-columns:minmax(0,820px)!important;justify-content:center}
+      .aii-ux-v2.aii-focus-reviewing .aii-result>.aii-repeat-practice{margin:.85rem 0}
       @media(max-width:820px){
+        .aii-ux-v2.aii-focus-reviewing:not(.aii-retrying) .aii-back-to-question{display:none}
+        .aii-ux-v2 .aii-answer:focus~.aii-nav-row{position:static!important}
+        .aii-ux-v2.aii-retrying .aii-go-record{display:block!important}
         .aii-ux-v2 .aii-page p.aii-disclaimer{font-size:.8rem!important;line-height:1.6!important}
       }
     `;
