@@ -4,8 +4,11 @@ title: "AI와 대화하며 일할 때, 내 목소리가 신경 쓰인다면"
 description: "이어폰을 껴도 내 목소리는 옆자리까지 들리죠. AI 음성 대화로 제안서 초안을 쓸 때 집과 카페, 혼자 쓰는 공간을 고르는 기준과 부천 신중동에서 한 시간을 활용하는 방법을 소개합니다."
 category: 미팅·상담
 hub_series: meeting
-hub_section: related
-hub_order: 2
+editor_pick: true
+editor_pick_order: -4
+home_guide_pick: true
+hub_section: core
+hub_order: 0.5
 hub_label: AI 음성 업무
 hub_kicker: AI와 소리 내어 일할 때
 hub_title: AI와 대화하며 일할 때, 내 목소리가 신경 쓰인다면
