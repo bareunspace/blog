@@ -45,7 +45,7 @@ script_version: 20260711-4
 
   <section id="guide-visual">
     <div class="section-inner">
-      <figure class="article-hero-visual"><button type="button" class="gallery-open" data-src="/images/ai-voice-workspace.webp" data-alt="바른자리 테이블에서 이어폰을 끼고 휴대폰에 말하며 노트에 정리하는 여성" aria-label="바른자리 테이블에서 이어폰을 끼고 휴대폰에 말하며 노트에 정리하는 여성 크게 보기"><img class="article-hero-full" src="/images/ai-voice-workspace.webp" alt="바른자리 테이블에서 이어폰을 끼고 휴대폰에 말하며 노트에 정리하는 여성" width="1536" height="1024" loading="eager" decoding="async" fetchpriority="high" /></button><figcaption>부천 신중동역 도보 1분 바른자리 · 이용 장면을 보여 주는 연출 이미지</figcaption></figure>
+      <figure class="article-hero-visual"><button type="button" class="gallery-open" data-src="/images/ai-voice-workspace.webp" data-alt="바른자리 테이블에서 이어폰을 끼고 휴대폰에 말하며 노트에 정리하는 여성" aria-label="바른자리 테이블에서 이어폰을 끼고 휴대폰에 말하며 노트에 정리하는 여성 크게 보기"><img class="article-hero-full" src="/images/ai-voice-workspace.webp" alt="바른자리 테이블에서 이어폰을 끼고 휴대폰에 말하며 노트에 정리하는 여성" width="1536" height="1024" loading="eager" decoding="async" fetchpriority="high" /></button><figcaption>실제 바른자리 공간 사진에 AI로 가상의 인물을 더한 연출 이미지입니다.</figcaption></figure>
     </div>
   </section>
 
@@ -92,7 +92,7 @@ script_version: 20260711-4
       <article class="about-principle-item" data-step="20분"><h3>내 문장으로 마무리하기</h3><p>금액과 일정, 약속한 내용을 원본과 대조한 뒤 저장하고 자리를 정리해요.</p></article>
     </div>
     <div style="margin:1.25rem 0"><figure class="article-hero-visual"><button type="button" class="gallery-open" data-src="/images/ai-voice-workspace/window.jpg" data-alt="안쪽 나무 책상에서 통창과 초록 식물을 바라본 모습" aria-label="안쪽 나무 책상에서 통창과 초록 식물을 바라본 모습 크게 보기"><img src="/images/ai-voice-workspace/window.jpg" alt="안쪽 나무 책상에서 통창과 초록 식물을 바라본 모습" width="1152" height="1536" loading="lazy" decoding="async" style="height:auto;aspect-ratio:16/9;object-position:center 43%" /></button><figcaption>안쪽 자리에서 바라본 창가</figcaption></figure></div>
-    <p>바른자리는 한 번에 한 팀이 공간 전체를 사용합니다. 음성 대화에 쓸 휴대폰이나 노트북과 본인 AI 계정을 준비해 주세요. 완전 방음 공간은 아니니 고객 이름이나 비공개 정보는 예시로 바꿔 말씀해 주세요.</p>
+    <p>바른자리는 한 번에 한 팀이 공간 전체를 사용합니다. 공간만 빌려드리며 AI 서비스는 제공하지 않으니, 음성 대화에 쓸 휴대폰이나 노트북과 본인 AI 계정을 준비해 주세요. 완전 방음 공간은 아니니 고객 이름이나 비공개 정보는 예시로 바꿔 말씀해 주세요.</p>
   </div></section>
 
   <section id="booking" class="about-cta-section"><div class="section-inner">
