@@ -134,7 +134,7 @@ faq:
         </article>
         <article class="about-highlight-card">
           <h3>T-15분</h3>
-          <p>대면은 대기 장소 도착, 화상은 미팅룸 접속 후 오디오를 다시 확인합니다.</p>
+          <p>대면은 미리 도착한 대기 장소에서 숨을 고르고, 화상은 미팅룸 접속 후 오디오를 다시 확인합니다.</p>
         </article>
       </div>
     </div>

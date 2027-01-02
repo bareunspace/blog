@@ -57,6 +57,26 @@ preload_image: images/after-interview-thank-you-email-guide.webp
     </div>
   </section>
 
+  <section id="result-follow-up" class="guide-summary-section">
+    <div class="section-inner">
+      <h2 class="section-title">면접 결과 문의는 안내받은 일정을 먼저 따르세요</h2>
+      <p class="section-desc">면접 중 또는 채용 안내에서 발표 예정일을 받았다면 그 일정이 지나기 전에는 기다립니다. 예정일이 지났는데도 연락이 없을 때는 공식 채용담당자에게 지원 직무, 면접일과 이름을 밝히고 진행 상황을 한 번 간결하게 문의합니다. 발표 일정이 없었다면 회사의 안내 방식과 채용 규모를 고려해 충분한 시간을 둔 뒤 문의하세요.</p>
+      <div class="about-highlight-grid" aria-label="면접 결과 문의 메일 예시">
+        <article class="about-highlight-card">
+          <h3>예시 1. 발표 예정일이 지났을 때</h3>
+          <p><strong>제목: [마케팅 직무] 면접 결과 일정 문의 · 지원자 OOO</strong></p>
+          <p>안녕하세요, O월 O일 마케팅 직무 면접에 참여한 OOO입니다. 안내해 주신 결과 발표일이 O월 O일로 기억하는데, 아직 연락을 받지 못해 진행 상황을 여쭙고자 메일드립니다. 일정이 조정되었다면 예상 시점을 알려주시면 감사하겠습니다. 바쁘신 중에 확인해 주셔서 감사합니다. OOO 드림 (연락처)</p>
+        </article>
+        <article class="about-highlight-card">
+          <h3>예시 2. 발표일을 안내받지 못했을 때</h3>
+          <p><strong>제목: [마케팅 직무] 전형 일정 문의 · 지원자 OOO</strong></p>
+          <p>안녕하세요, O월 O일 마케팅 직무 면접에 참여한 OOO입니다. 면접 기회를 주셔서 감사합니다. 이후 전형 일정이나 결과 안내 시점이 정해졌는지 확인할 수 있을까요? 아직 정해지지 않았다면 기다리겠습니다. 감사합니다. OOO 드림 (연락처)</p>
+        </article>
+      </div>
+      <p>한 번 문의한 뒤에는 답을 기다리는 편이 좋습니다. 같은 내용을 여러 번 보내거나 합격 여부를 바로 알려 달라고 재촉하는 표현은 피하세요.</p>
+    </div>
+  </section>
+
   <section id="first-steps">
     <div class="section-inner">
       <h2 class="section-title">면접 직후에는 네 가지만 기록하세요</h2>
@@ -110,26 +130,6 @@ preload_image: images/after-interview-thank-you-email-guide.webp
         <article class="about-highlight-card"><h3>답변 전체 수정</h3><p>면접에서 아쉬웠던 모든 답을 다시 장문으로 설명하지 않습니다. 꼭 바로잡아야 할 사실이 아니라면 다음 준비에 반영합니다.</p></article>
         <article class="about-highlight-card"><h3>과도한 친밀감</h3><p>면접관 개인 계정이나 비공식 연락처를 찾아 연락하지 않고 공식 채용 창구를 사용합니다.</p></article>
       </div>
-    </div>
-  </section>
-
-  <section id="result-follow-up" class="guide-summary-section">
-    <div class="section-inner">
-      <h2 class="section-title">면접 결과 문의는 안내받은 일정을 먼저 따르세요</h2>
-      <p class="section-desc">면접 중 또는 채용 안내에서 발표 예정일을 받았다면 그 일정이 지나기 전에는 기다립니다. 예정일이 지났는데도 연락이 없을 때는 공식 채용담당자에게 지원 직무, 면접일과 이름을 밝히고 진행 상황을 한 번 간결하게 문의합니다. 발표 일정이 없었다면 회사의 안내 방식과 채용 규모를 고려해 충분한 시간을 둔 뒤 문의하세요.</p>
-      <div class="about-highlight-grid" aria-label="면접 결과 문의 메일 예시">
-        <article class="about-highlight-card">
-          <h3>예시 1. 발표 예정일이 지났을 때</h3>
-          <p><strong>제목: [마케팅 직무] 면접 결과 일정 문의 · 지원자 OOO</strong></p>
-          <p>안녕하세요, O월 O일 마케팅 직무 면접에 참여한 OOO입니다. 안내해 주신 결과 발표일이 O월 O일로 기억하는데, 아직 연락을 받지 못해 진행 상황을 여쭙고자 메일드립니다. 일정이 조정되었다면 예상 시점을 알려주시면 감사하겠습니다. 바쁘신 중에 확인해 주셔서 감사합니다. OOO 드림 (연락처)</p>
-        </article>
-        <article class="about-highlight-card">
-          <h3>예시 2. 발표일을 안내받지 못했을 때</h3>
-          <p><strong>제목: [마케팅 직무] 전형 일정 문의 · 지원자 OOO</strong></p>
-          <p>안녕하세요, O월 O일 마케팅 직무 면접에 참여한 OOO입니다. 면접 기회를 주셔서 감사합니다. 이후 전형 일정이나 결과 안내 시점이 정해졌는지 확인할 수 있을까요? 아직 정해지지 않았다면 기다리겠습니다. 감사합니다. OOO 드림 (연락처)</p>
-        </article>
-      </div>
-      <p>한 번 문의한 뒤에는 답을 기다리는 편이 좋습니다. 같은 내용을 여러 번 보내거나 합격 여부를 바로 알려 달라고 재촉하는 표현은 피하세요.</p>
     </div>
   </section>
 
