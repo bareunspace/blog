@@ -20,11 +20,11 @@ tags: [AI 음성 대화, 혼자 일하기, 업무공간, 제안서]
 canonical: https://bareunjari.com/posts/ai-voice-workspace/
 permalink: /posts/ai-voice-workspace/
 date: 2027-01-02 12:14:00 +0900
-og_image: https://bareunjari.com/images/ai-voice-workspace/room.jpg
-og_image_alt: 긴 흰색 테이블과 나무 책상, 소파가 있는 바른자리 전경
-og_image_width: 1536
-og_image_height: 864
-preload_image: images/ai-voice-workspace/room.jpg
+og_image: https://bareunjari.com/images/ai-voice-workspace/hero-person.webp
+og_image_alt: 바른자리 테이블에서 휴대폰과 노트북을 앞에 두고 소리 내어 말하며 일하는 여성
+og_image_width: 1200
+og_image_height: 675
+preload_image: images/ai-voice-workspace/hero-person.webp
 script_version: 20260711-4
 ---
 
@@ -45,7 +45,7 @@ script_version: 20260711-4
 
   <section id="guide-visual">
     <div class="section-inner">
-      <figure class="article-hero-visual"><button type="button" class="gallery-open" data-src="/images/ai-voice-workspace/room.jpg" data-alt="긴 흰색 테이블과 나무 책상, 소파가 있는 바른자리 전경" aria-label="긴 흰색 테이블과 나무 책상, 소파가 있는 바른자리 전경 크게 보기"><img class="article-hero-full" src="/images/ai-voice-workspace/room.jpg" alt="긴 흰색 테이블과 나무 책상, 소파가 있는 바른자리 전경" width="1536" height="864" loading="eager" decoding="async" fetchpriority="high" /></button><figcaption>부천 신중동역 도보 1분 · 바른자리</figcaption></figure>
+      <figure class="article-hero-visual"><button type="button" class="gallery-open" data-src="/images/ai-voice-workspace/hero-person.webp" data-alt="바른자리 테이블에서 휴대폰과 노트북을 앞에 두고 소리 내어 말하며 일하는 여성" aria-label="바른자리 테이블에서 휴대폰과 노트북을 앞에 두고 소리 내어 말하며 일하는 여성 크게 보기"><img class="article-hero-full" src="/images/ai-voice-workspace/hero-person.webp" alt="바른자리 테이블에서 휴대폰과 노트북을 앞에 두고 소리 내어 말하며 일하는 여성" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high" /></button><figcaption>부천 신중동역 도보 1분 바른자리 · 이용 장면을 보여 주는 연출 이미지</figcaption></figure>
     </div>
   </section>
 
