@@ -9,14 +9,7 @@
 
   {% assign inline_search_refresh = false %}
   {% assign suppress_search_refresh = false %}
-  {% if page.url == '/posts/ai-competency-test-space/' %}
-    {% assign inline_search_refresh = true %}
-    {% capture search_refresh_block %}{% include search-refresh.html %}{% endcapture %}
-    {% assign content_parts = content | split: '<nav class="guide-toc"' %}
-    {{ content_parts[0] }}
-    {{ search_refresh_block }}
-    <nav class="guide-toc"{{ content_parts[1] }}
-  {% elsif page.url == '/posts/study-space-guide/' %}
+  {% if page.url == '/posts/study-space-guide/' %}
     {% assign inline_search_refresh = true %}
     {% capture search_refresh_block %}{% include search-refresh.html %}{% endcapture %}
     {% assign content_parts = content | split: '<section id="who-needs-space">' %}
@@ -30,7 +23,7 @@
     {{ content_parts[0] }}
     {{ search_refresh_block }}
     <nav class="guide-toc"{{ content_parts[1] }}
-  {% elsif page.url == '/posts/bucheon-tutoring-class-space/' %}
+  {% elsif page.url == '/posts/bucheon-tutoring-class-space/' or page.url == '/posts/ai-competency-test-space/' %}
     {% assign suppress_search_refresh = true %}
     {{ content }}
   {% else %}

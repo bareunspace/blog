@@ -236,6 +236,8 @@ preload_image: images/interview-strengths-weaknesses-bareunjari.webp
     </div>
   </section>
 
+{% include ai-practice-link.html set="strengths" %}
+
   <section id="follow-up">
     <div class="section-inner">
       <p class="section-label">Follow-up Questions</p>

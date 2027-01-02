@@ -178,10 +178,26 @@
     if (toolbar) toolbar.insertAdjacentElement('afterend', tip);
   }
 
-  const applyCasePrefill = () => {
-    let payload = null;
+  // 면접 글의 '이 질문으로 AI 모의면접 시작하기'로 들어오면 정해 둔 질문을 채운다.
+  const readPracticeSet = () => {
+    const key = String(searchParams.get('practice') || '');
+    if (!key) return null;
     try {
-      payload = JSON.parse(localStorage.getItem(storageKey) || 'null');
+      const sets = JSON.parse(document.getElementById('aiiPracticeSets')?.textContent || '{}');
+      if (!Object.prototype.hasOwnProperty.call(sets, key)) return null;
+      const set = sets[key];
+      if (!Array.isArray(set?.questions) || !set.questions.length) return null;
+      if (typeof window.gtag === 'function') window.gtag('event', 'ai_interview_practice_set_open', { practice_set: key });
+      return { isPracticeSet: true, title: set.name, company: '지원 회사', role: '지원 직무', questions: set.questions.map(String) };
+    } catch (_error) {
+      return null;
+    }
+  };
+
+  const applyCasePrefill = () => {
+    let payload = readPracticeSet();
+    try {
+      if (!payload) payload = JSON.parse(localStorage.getItem(storageKey) || 'null');
     } catch (_error) {
       payload = null;
     }
@@ -211,15 +227,22 @@
       <p>질문 방식은 <b>내 질문 직접 입력</b>으로 맞춰 두었습니다. 답변한 뒤 카메라·마이크를 켜서 녹화하고, 영상을 현재 기기에 저장해 다시 볼 수 있습니다.</p>
     `;
 
+    if (payload.isPracticeSet) {
+      prefillNote.innerHTML = `
+        <strong>${prefillLabel} 질문 ${payload.questions.length}개를 채워 두었습니다.</strong>
+        <p>바로 시작해도 됩니다. 회사와 직무를 실제 지원하는 곳으로 바꾸면 피드백이 더 잘 맞습니다.</p>
+      `;
+    }
+
     customTextarea.value = payload.questions.join('\n');
     ensureQuestionCountOption(payload.questions.length);
     activeCustomQuestions = payload.questions.slice(0, 10);
     customModeActive = true;
     statusNode.textContent = `${activeCustomQuestions.length}개 질문이 준비되었습니다. 입력한 문장을 그대로 사용합니다.`;
-    if (deviceCopyNode) {
+    if (deviceCopyNode && !payload.isPracticeSet) {
       deviceCopyNode.textContent = '사례 기준 질문에 실제로 답한 뒤 녹화해 보세요. 녹화 영상은 현재 기기에만 저장되고, 다시 보며 속도와 반복 표현을 점검할 수 있습니다.';
     }
-    if (resultCopyNode) {
+    if (resultCopyNode && !payload.isPracticeSet) {
       resultCopyNode.textContent = '아래 요약을 확인한 뒤 영상을 저장해 다시 보고, 바로 2회차를 진행하거나 면접준비 허브에서 답변 구조를 정리해 보세요.';
     }
     syncCustomMode();
@@ -228,6 +251,7 @@
     sourceSelect.dispatchEvent(new Event('change', { bubbles: true }));
     practiceMode.dispatchEvent(new Event('change', { bubbles: true }));
 
+    if (payload.isPracticeSet) return;
     ensureCaseStartPanel(payload);
 
     try {

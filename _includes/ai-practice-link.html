@@ -1,0 +1,17 @@
+{% comment %}
+  면접 글에서 AI 모의면접으로 질문을 채워 보내는 칸.
+  Params: set (_data/interview_practice_sets.yml의 키)
+{% endcomment %}
+{% assign practice = site.data.interview_practice_sets[include.set] %}{% if practice %}
+<section id="ai-practice" class="guide-summary-section" aria-label="AI 모의면접으로 바로 연습하기">
+  <div class="section-inner">
+    <p class="section-label">바로 연습하기</p>
+    <h2 class="section-title">{{ practice.title }}</h2>
+    <p class="section-desc">아래 두 질문이 채워진 상태로 AI 모의면접이 열립니다. 소리 내어 답하거나 글로 적으면 답변 내용에 대한 AI 피드백을 볼 수 있습니다. 두 질문 모두 무료입니다.</p>
+    <ul style="margin:.4rem 0 1.2rem;padding-left:1.3rem;line-height:1.8">
+      {% for question in practice.questions %}<li>{{ question }}</li>
+      {% endfor %}</ul>
+    <div class="hero-btns"><a href="/ai-interview/?practice={{ include.set }}#aiDemoSetup" class="btn-primary" data-cta="ai_practice_{{ include.set }}">이 질문으로 AI 모의면접 시작하기</a></div>
+  </div>
+</section>
+{% endif %}

@@ -98,6 +98,8 @@ script_version: 20260719-1
     </div>
   </section>
 
+{% include ai-practice-link.html set="self-introduction" %}
+
   <section id="why-it-matters">
     <div class="section-inner">
       <h2 class="section-title">1분 자기소개에서 면접관이 듣고 싶은 것은 세 가지입니다</h2>
