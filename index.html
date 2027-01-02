@@ -562,6 +562,9 @@ script_version: 20260719-1
         {% endfor %}
         {% assign onsite_posts = winter_guide_posts | concat: onsite_posts | uniq %}
       {% endif %}
+      {% comment %}Show editorial picks before the ranked guides without changing the performance data.{% endcomment %}
+      {% assign home_guide_picks = onsite_posts | where: "home_guide_pick", true %}
+      {% assign onsite_posts = home_guide_picks | concat: onsite_posts | uniq %}
       {% assign home_exam_urls = "/posts/online-aptitude-test-space/,/posts/online-coding-test-place/,/posts/ai-competency-test-space/,/posts/toefl-home-edition-space/,/posts/duolingo-english-test-space/,/posts/online-exam-home-setup/" | split: "," %}
       {% if onsite_posts.size > 0 %}
       <div class="blog-guide-filters" id="homeGuideFilters" aria-label="실전 가이드 카테고리 필터">
