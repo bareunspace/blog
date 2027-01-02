@@ -71,7 +71,7 @@ preload_image: images/ai-competency-test-space-20261010.webp
   <div class="section-inner">
     <p class="section-label">웹캠·마이크</p>
     <h2 class="section-title">AI 역량검사, 웹캠이 없으면 어떻게 해야 할까?</h2>
-    <p class="section-desc"><strong>카메라와 마이크가 내장된 노트북이 있으면 별도 웹캠이 없어도 됩니다.</strong> 잡다(JOBDA) 역량검사 안내도 웹캠과 마이크를 따로 준비하기 어려우면 내장 노트북을 권합니다. 화질은 480p 이상이면 되고, 스마트폰과 태블릿으로는 응시할 수 없습니다. 맥은 기술 지원이 어려울 수 있어 윈도우 PC가 안전합니다.</p>
+    <p class="section-desc"><strong>잡다(JOBDA) 역량검사 기준으로는 카메라와 마이크가 내장된 노트북이 있으면 별도 웹캠이 없어도 됩니다.</strong> 카메라 화질은 480p 이상이면 되고, 스마트폰과 태블릿으로는 응시할 수 없습니다. 맥은 기술 지원이 어려울 수 있어 윈도우 PC가 안전합니다.</p>
     <div class="guide-summary-grid">
       <article class="guide-summary-card"><span>01</span><h3>내장 카메라부터 확인</h3><p>노트북 화면 위쪽에 카메라가 있는지 보고, 카메라 앱을 켜 얼굴이 나오는지 확인합니다.</p></article>
       <article class="guide-summary-card"><span>02</span><h3>없으면 빌리거나 연결</h3><p>데스크톱이라면 USB 웹캠과 마이크를 연결하거나, 카메라가 있는 노트북을 미리 빌립니다.</p></article>

@@ -178,7 +178,15 @@
     if (toolbar) toolbar.insertAdjacentElement('afterend', tip);
   }
 
-  // 면접 글의 '이 질문으로 AI 모의면접 시작하기'로 들어오면 정해 둔 질문을 채운다.
+  // 지원처를 아직 적지 않은 사람도 바로 시작할 수 있게 넣는 값. AI가 실제 회사 이름으로 오해하지 않는 말로 쓴다.
+  const UNSET_COMPANY = '회사 미지정';
+  const UNSET_ROLE = '직무 미지정';
+  const clearUnsetFields = () => {
+    if (companyInput?.value === UNSET_COMPANY) companyInput.value = '';
+    if (roleInput?.value === UNSET_ROLE) roleInput.value = '';
+  };
+
+  // 면접 글의 '이 질문 2개로 무료 연습하기'로 들어오면 정해 둔 질문을 채운다.
   const readPracticeSet = () => {
     const key = String(searchParams.get('practice') || '');
     if (!key) return null;
@@ -188,7 +196,7 @@
       const set = sets[key];
       if (!Array.isArray(set?.questions) || !set.questions.length) return null;
       if (typeof window.gtag === 'function') window.gtag('event', 'ai_interview_practice_set_open', { practice_set: key });
-      return { isPracticeSet: true, title: set.name, company: '지원 회사', role: '지원 직무', questions: set.questions.map(String) };
+      return { isPracticeSet: true, title: set.name, interviewType: '인성면접', questions: set.questions.map(String) };
     } catch (_error) {
       return null;
     }
@@ -201,9 +209,19 @@
     } catch (_error) {
       payload = null;
     }
-    if (!payload || !Array.isArray(payload.questions) || !payload.questions.length) return;
+    if (!payload || !Array.isArray(payload.questions) || !payload.questions.length) {
+      clearUnsetFields();
+      return;
+    }
 
+    const keepsCompany = String(practiceMode?.value || '') === 'interview';
     if (practiceMode) practiceMode.value = 'interview';
+    if (payload.isPracticeSet) {
+      // 전에 쓰던 영어·PT 설정이 남아 있으면 면접 유형 목록부터 한국어 면접으로 되돌린다.
+      practiceMode.dispatchEvent(new Event('change', { bubbles: true }));
+      payload.company = (keepsCompany && String(companyInput?.value || '').trim()) || UNSET_COMPANY;
+      payload.role = (keepsCompany && String(roleInput?.value || '').trim()) || UNSET_ROLE;
+    }
     if (sourceSelect) sourceSelect.value = 'custom';
     if (companyInput && payload.company) companyInput.value = payload.company;
     if (roleInput && payload.role) roleInput.value = payload.role;
