@@ -2025,6 +2025,9 @@ script_version: 20270102-1
       }
     };
 
+    // '내 질문' 연습이 안에서 쓰는 자리 표시 문구는 AI 질문으로 저장하거나 꺼내 쓰지 않는다.
+    const hasPlaceholderQuestion = (rows) => rows.some((row) => /^(사용자 직접 입력 질문 \d+입니다\.|Custom interview question \d+\.)/.test(String(row || '')));
+
     const readCachedQuestions = (setup, questionCount) => {
       try {
         const key = buildQuestionCacheKey(setup, questionCount);
@@ -2043,6 +2046,10 @@ script_version: 20270102-1
           Array.isArray(payload?.questions) ? payload.questions : [],
           questionCount
         );
+        if (hasPlaceholderQuestion(rows)) {
+          localStorage.removeItem(key);
+          return [];
+        }
         return rows;
       } catch (_error) {
         return [];
@@ -2057,7 +2064,7 @@ script_version: 20270102-1
           Array.isArray(questions) ? questions : [],
           normalizedCount
         );
-        if (rows.length < normalizedCount) {
+        if (rows.length < normalizedCount || hasPlaceholderQuestion(rows)) {
           return false;
         }
         const key = buildQuestionCacheKey(setup, normalizedCount);
