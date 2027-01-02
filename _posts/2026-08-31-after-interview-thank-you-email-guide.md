@@ -24,12 +24,13 @@ preload_image: images/after-interview-thank-you-email-guide.webp
   <section id="home">
     <div class="section-inner">
       <p class="section-label">After the Interview</p>
-      <h1 class="section-title">면접 후 감사 메일 작성법</h1>
+      <h1 class="section-title">면접 후 감사 메일 작성법과<br />결과 문의 메일 예시</h1>
       <p class="hero-subtitle">감사 메일보다 먼저 질문과 답변을 복기하고, 공식 연락 창구와 채용 방식을 확인하세요.</p>
       <p class="section-desc">면접이 끝나면 결과를 추측하기보다 기억이 선명할 때 질문과 답변을 기록하는 편이 다음 준비에 도움이 됩니다. 감사 메일은 모든 면접에서 반드시 보내야 하는 절차가 아닙니다. <strong>공식 연락처가 있고 채용 방식에 맞는 경우에만 감사와 면접에서 확인한 내용을 짧게 전하세요.</strong></p>
       <div class="hero-btns">
         <a href="#first-steps" class="btn-primary">면접 후 순서 보기</a>
         <a href="#email-template" class="btn-outline">감사 메일 예시</a>
+        <a href="#result-follow-up" class="btn-outline">결과 문의 메일 예시</a>
       </div>
     </div>
   </section>
@@ -116,6 +117,19 @@ preload_image: images/after-interview-thank-you-email-guide.webp
     <div class="section-inner">
       <h2 class="section-title">면접 결과 문의는 안내받은 일정을 먼저 따르세요</h2>
       <p class="section-desc">면접 중 또는 채용 안내에서 발표 예정일을 받았다면 그 일정이 지나기 전에는 기다립니다. 예정일이 지났는데도 연락이 없을 때는 공식 채용담당자에게 지원 직무, 면접일과 이름을 밝히고 진행 상황을 한 번 간결하게 문의합니다. 발표 일정이 없었다면 회사의 안내 방식과 채용 규모를 고려해 충분한 시간을 둔 뒤 문의하세요.</p>
+      <div class="about-highlight-grid" aria-label="면접 결과 문의 메일 예시">
+        <article class="about-highlight-card">
+          <h3>예시 1. 발표 예정일이 지났을 때</h3>
+          <p><strong>제목: [마케팅 직무] 면접 결과 일정 문의 · 지원자 OOO</strong></p>
+          <p>안녕하세요, O월 O일 마케팅 직무 면접에 참여한 OOO입니다. 안내해 주신 결과 발표일이 O월 O일로 기억하는데, 아직 연락을 받지 못해 진행 상황을 여쭙고자 메일드립니다. 일정이 조정되었다면 예상 시점을 알려주시면 감사하겠습니다. 바쁘신 중에 확인해 주셔서 감사합니다. OOO 드림 (연락처)</p>
+        </article>
+        <article class="about-highlight-card">
+          <h3>예시 2. 발표일을 안내받지 못했을 때</h3>
+          <p><strong>제목: [마케팅 직무] 전형 일정 문의 · 지원자 OOO</strong></p>
+          <p>안녕하세요, O월 O일 마케팅 직무 면접에 참여한 OOO입니다. 면접 기회를 주셔서 감사합니다. 이후 전형 일정이나 결과 안내 시점이 정해졌는지 확인할 수 있을까요? 아직 정해지지 않았다면 기다리겠습니다. 감사합니다. OOO 드림 (연락처)</p>
+        </article>
+      </div>
+      <p>한 번 문의한 뒤에는 답을 기다리는 편이 좋습니다. 같은 내용을 여러 번 보내거나 합격 여부를 바로 알려 달라고 재촉하는 표현은 피하세요.</p>
     </div>
   </section>
 

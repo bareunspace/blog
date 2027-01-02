@@ -23,7 +23,7 @@ preload_image: images/video-interview-setup-header.webp
   <section id="home">
     <div class="section-inner">
       <p class="section-label">Interview Setup Guide</p>
-      <h1 class="section-title">화상면접 장비와 배경 세팅법</h1>
+      <h1 class="section-title">화상면접 배경·카메라 각도<br />세팅법</h1>
       <p class="hero-subtitle">좋은 첫인상을 만드는 10분 준비</p>
       <p class="section-desc">면접 답변만큼 중요한 것은 화면입니다. 카메라 높이, 조명, 마이크, 이어폰, 배경까지 10분만 정리해도 면접관에게 훨씬 안정적이고 신뢰감 있는 인상을 줄 수 있습니다.</p>
       <div class="hero-btns">

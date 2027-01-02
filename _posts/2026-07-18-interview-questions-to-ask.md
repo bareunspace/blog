@@ -195,6 +195,7 @@ script_version: 20260711-4
       <div class="hero-btns" style="margin-top:2rem;">
         <a href="/booking/?purpose=interview" data-booking-purpose="interview" class="btn-primary">면접 연습할 빈 시간 확인하기</a>
         <a href="/posts/interview-answer-practice/" class="btn-outline">답변·역질문 말하기 연습</a>
+        <a href="/posts/interview-prep-checklist/" class="btn-outline">면접 전날 체크리스트 12가지</a>
       </div>
     </div>
   </section>
