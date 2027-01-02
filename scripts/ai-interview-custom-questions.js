@@ -267,8 +267,11 @@
       const custom = activeCustomQuestions[index];
       if (!custom) return;
       const text = String(li.textContent || '');
+      // 이미 내 질문으로 바꾼 줄은 다시 쓰지 않는다. 그러지 않으면 아래 observer가 자기 변경을 끝없이 다시 받아 화면이 멈춘다.
+      const prefix = `Q${index + 1}. ${custom}`;
+      if (text === prefix || text.startsWith(`${prefix} / A.`)) return;
       const answerPart = text.includes(' / A.') ? text.slice(text.indexOf(' / A.')) : '';
-      li.textContent = `Q${index + 1}. ${custom}${answerPart}`;
+      li.textContent = `${prefix}${answerPart}`;
     });
   };
 

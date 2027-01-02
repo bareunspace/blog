@@ -149,9 +149,9 @@
   }
 
   const heroTitle = document.querySelector('.aii-hero .section-title');
-  if (heroTitle) heroTitle.textContent = 'AI 모의면접 연습';
+  if (heroTitle) heroTitle.textContent = 'AI 모의면접·PT 발표 연습';
   const heroSubtitle = document.querySelector('.aii-hero .hero-subtitle');
-  if (heroSubtitle) heroSubtitle.textContent = '질문을 받고 실제로 말하고, 녹화해 다시 확인하는 면접 연습 도구입니다.';
+  if (heroSubtitle) heroSubtitle.textContent = '회사와 직무에 맞는 질문을 받고 소리 내어 답해 보세요. 답변 내용에 대한 AI 피드백까지 바로 확인할 수 있습니다.';
 
   document.querySelectorAll('a[href="/interview/"]').forEach((link) => {
     if (/면접준비 허브/.test(link.textContent)) link.textContent = '면접 허브 보기';

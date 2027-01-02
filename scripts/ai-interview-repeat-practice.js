@@ -25,7 +25,8 @@
   };
 
   const getQuestionKey = () => {
-    const progress = String(progressNode.textContent || '').trim();
+    // 총 문항 수만 바뀔 때(무료 문항에서 마치기) 같은 질문의 녹화를 지우지 않도록 현재 번호만 쓴다.
+    const progress = (String(progressNode.textContent || '').match(/(\d+)\s*\/\s*\d+/) || [])[1] || '0';
     const question = String(questionNode.textContent || '').trim();
     return `${progress}|${question.slice(0, 80)}`;
   };
@@ -64,17 +65,19 @@
     .aii-repeat-video p{font-size:.74rem;color:#617468;overflow-wrap:anywhere}
     .aii-repeat-compare-note{margin:.55rem 0 0;color:#315741;font-size:.78rem;font-weight:650;line-height:1.6}
     .aii-repeat-compare-note:empty{display:none}
+    .aii-repeat-practice summary{cursor:pointer}
+    .aii-repeat-videos[hidden],.aii-repeat-video[hidden]{display:none}
     @media(max-width:600px){.aii-repeat-videos{grid-template-columns:1fr}}
     @media(max-width:600px){.aii-repeat-focus{display:grid;grid-template-columns:1fr 1fr}.aii-repeat-focus button{width:100%}.aii-repeat-action{display:grid}.aii-repeat-action button{width:100%}}
   `;
   document.head.appendChild(style);
 
-  const panel = document.createElement('section');
+  const panel = document.createElement('details');
   panel.className = 'aii-repeat-practice';
   panel.setAttribute('data-aii-repeat-practice', 'true');
   panel.innerHTML = `
-    <p class="aii-repeat-title">한 번 말한 뒤, 하나만 고쳐서 같은 질문에 다시 답해보세요.</p>
-    <p class="aii-repeat-copy">여러 가지를 동시에 고치기보다 가장 먼저 바꿀 한 가지를 고르는 편이 좋습니다.</p>
+    <summary class="aii-repeat-title">같은 질문에 한 번 더 답해 보기</summary>
+    <p class="aii-repeat-copy">한 번 말한 뒤, 가장 먼저 바꿀 한 가지만 골라 다시 답해 보세요.</p>
     <div class="aii-repeat-focus" role="group" aria-label="이번 재답변에서 고칠 항목">
       <button type="button" data-repeat-focus="first_sentence">첫 문장</button>
       <button type="button" data-repeat-focus="pace">말의 속도</button>
@@ -176,6 +179,7 @@
     }
     videoSlots[index].hidden = false;
     videoPanel.hidden = false;
+    panel.open = true;
   });
   window.addEventListener('pagehide', clearLocalVideos);
 

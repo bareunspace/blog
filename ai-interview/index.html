@@ -2,24 +2,24 @@
 layout: default
 page_id: ai_interview
 permalink: /ai-interview/
-title: 바른자리 AI 면접·발표 연습실 | 모의면접·PT 리허설·데일리 영어
+title: AI 모의면접·PT 발표 연습
 description: AI 모의면접, PT 발표 리허설과 데일리 영어를 실제 목소리와 녹화로 연습하고 맞춤 질문과 피드백을 받아보세요.
 canonical: https://bareunjari.com/ai-interview/
 og_image: https://bareunjari.com/images/interview-prep-checklist-real-20261011.webp
 og_image_alt: 실제 바른자리 테이블에서 면접 전날 체크리스트와 준비물을 점검하는 장면
 preload_image: images/interview-prep-checklist-real-20261011.webp
 css_version: 20260828-20
-script_version: 20261019-2
+script_version: 20270102-1
 ---
 
 <main class="about-page aii-page">
   <section id="home" class="aii-hero">
     <div class="section-inner">
       <p class="section-label">AI Interview &amp; Presentation Lab</p>
-      <h1 class="section-title">바른자리 AI 면접·발표 연습실</h1>
-      <p class="hero-subtitle">모의면접과 데일리 영어뿐 아니라 PT 발표를 녹화하고 예상 질문까지 이어서 연습해 보세요.</p>
+      <h1 class="section-title">AI 모의면접·PT 발표 연습</h1>
+      <p class="hero-subtitle">회사와 직무에 맞는 질문을 받고 소리 내어 답해 보세요. 답변 내용에 대한 AI 피드백까지 바로 확인할 수 있습니다.</p>
       <div class="hero-btns">
-        <a href="#aiDemoSetup" class="btn-primary">데모 시작</a>
+        <a href="#aiDemoSetup" class="btn-primary">바로 연습 시작</a>
         <a href="/interview/" class="btn-outline">면접준비 허브 보기</a>
         <a href="https://m.place.naver.com/place/2041312316/ticket" target="_blank" rel="noopener noreferrer" class="btn-outline">공간 예약</a>
       </div>
@@ -33,7 +33,7 @@ script_version: 20261019-2
   <section class="aii-block" id="aiDemoSetup">
     <div class="section-inner aii-flow-shell aii-flow-shell-setup">
       <p class="aii-step-label">1단계 · 설정</p>
-      <h2 class="section-title">데모 설정</h2>
+      <h2 class="section-title">연습 설정</h2>
       <form class="aii-form" data-aii-form>
         <label>
           <span>연습 모드</span>
@@ -78,11 +78,12 @@ script_version: 20261019-2
         <label>
           <span data-aii-question-count-label>질문 수</span>
           <select name="question_count" required>
-            <option value="1">1개 (하루 1개)</option>
-            <option value="3">3개</option>
-            <option value="5">5개</option>
-            <option value="7">7개</option>
-            <option value="10">10개</option>
+            <option value="1">1개</option>
+            <option value="2">2개</option>
+            <option value="3">3개 (3번째부터 예약코드)</option>
+            <option value="5">5개 (3번째부터 예약코드)</option>
+            <option value="7">7개 (3번째부터 예약코드)</option>
+            <option value="10">10개 (3번째부터 예약코드)</option>
           </select>
         </label>
         <div class="aii-actions">
@@ -132,7 +133,7 @@ script_version: 20261019-2
       <article class="aii-card" data-aii-card aria-live="polite">
         <p class="aii-stage" data-aii-stage>대기 중</p>
         <p class="aii-progress" data-aii-progress>질문 0 / 0</p>
-        <h3 class="aii-question" data-aii-question>면접 시작 버튼을 누르면 질문이 표시됩니다.</h3>
+        <h3 class="aii-question" data-aii-question>연습을 시작하면 질문이 여기에 표시됩니다.</h3>
         <div class="aii-question-fit" data-aii-question-fit>
           <p class="aii-question-fit-label">질문이 주제/목표와 잘 맞나요?</p>
           <div class="aii-question-fit-actions" role="group" aria-label="질문 적합도 피드백">
@@ -201,14 +202,32 @@ script_version: 20261019-2
     </div>
   </section>
 
+  <section class="aii-block" id="aiInterviewGuide">
+    <div class="section-inner">
+      <h2 class="section-title">AI 모의면접 이용 방법</h2>
+      <ol class="aii-guide-steps">
+        <li><strong>회사와 직무를 적습니다.</strong> 인성·직무·영어·승무원 면접 가운데 유형을 고르거나, 준비한 질문을 직접 넣을 수 있습니다.</li>
+        <li><strong>질문을 보고 소리 내어 답합니다.</strong> 말한 내용은 글로 기록되고, 직접 입력하거나 고쳐도 됩니다.</li>
+        <li><strong>피드백을 보고 한 가지만 고쳐 다시 답합니다.</strong> 답변의 전달력·구체성·구조를 살펴보고 같은 질문을 한 번 더 연습하세요.</li>
+      </ol>
+      <div class="aii-guide-faq">
+        <details><summary>무료로 쓸 수 있나요?</summary><p>네. 누구나 한 번 연습할 때 2문항까지 무료입니다. 3번째 질문부터는 바른자리 공간을 예약한 분께 안내하는 6자리 예약코드가 필요합니다.</p></details>
+        <details><summary>카메라와 마이크가 꼭 필요한가요?</summary><p>아니요. 답변을 글로 입력해도 피드백을 받을 수 있습니다. 카메라를 켜면 답변을 녹화해 시선과 말투를 직접 확인할 수 있습니다.</p></details>
+        <details><summary>제 답변과 영상이 저장되나요?</summary><p>녹화 영상은 서버에 올라가지 않고 사용하는 기기에서만 처리됩니다. 회사·직무와 답변 글은 질문과 피드백을 만들기 위해 AI 시스템으로 전송되며, 서비스 개선과 오남용 방지를 위해 IP 주소, 이용 기록과 함께 저장될 수 있습니다.</p></details>
+        <details><summary>PT 발표 연습도 할 수 있나요?</summary><p>네. 연습 설정에서 ‘PT 발표’를 고르고 발표 주제, 제한 시간, 청중을 적으면 발표와 예상 질문까지 이어서 연습할 수 있습니다.</p></details>
+        <details><summary>피드백 점수로 합격 가능성을 알 수 있나요?</summary><p>아니요. 답변의 글 내용만 살핀 연습용 참고 점수입니다. 발음, 시선, 말하기 속도는 점수에 들어가지 않습니다.</p></details>
+      </div>
+    </div>
+  </section>
+
   <section class="aii-block aii-block-soft" id="aiInterviewHubLink">
     <div class="section-inner">
-      <h2 class="section-title">데모 이후 추천 흐름</h2>
+      <h2 class="section-title">연습한 다음에는</h2>
       <div class="guide-summary-grid">
         <article class="guide-summary-card">
           <span>01</span>
           <h3>면접 허브 글로 답변 구조 정리</h3>
-          <p>1분 자기소개, 예상질문, 역질문을 먼저 정리하면 데모의 반복 연습 효율이 올라갑니다.</p>
+          <p>1분 자기소개, 예상질문, 역질문을 먼저 정리하면 반복 연습의 효율이 올라갑니다.</p>
           <a href="/interview/" class="btn-outline">면접준비 허브 이동</a>
         </article>
         <article class="guide-summary-card">
@@ -319,6 +338,8 @@ script_version: 20261019-2
   .aii-feedback-label { margin: .2rem 0 0; color: #173726; font-weight: 700; }
   .aii-feedback-list { margin: 0; padding-left: 1.1rem; color: #2a3d33; display: grid; gap: .2rem; }
   .aii-disclaimer { margin: .12rem 0 0; color: #6a7580; font-size: .73rem; line-height: 1.25; }
+  .aii-disclaimer-more { margin: .35rem 0 0; color: #6a7580; font-size: .73rem; }
+  .aii-disclaimer-more summary { cursor: pointer; font-weight: 700; }
   .aii-disclaimer strong { color: #4d5b66; font-weight: 700; }
   .aii-card .btn-primary, .aii-card .btn-outline { min-height: 42px; }
   .aii-device-card .btn-outline {
@@ -340,6 +361,13 @@ script_version: 20261019-2
   .aii-card button:disabled, .aii-device-card button:disabled { opacity: .55; cursor: not-allowed; }
   .aii-card .aii-actions:last-of-type { padding-top: .2rem; border-top: 1px solid #edf3ef; }
 
+  #aiInterviewGuide .section-inner, #aiInterviewHubLink .section-inner { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .aii-guide-steps { margin: 0 0 1rem; padding-left: 1.25rem; display: grid; gap: .55rem; color: #3f4f46; line-height: 1.65; }
+  .aii-guide-steps strong { color: #1f3b2c; }
+  .aii-guide-faq { display: grid; gap: .5rem; }
+  .aii-guide-faq details { border: 1px solid #dbe7e0; border-radius: 12px; background: #fff; padding: .75rem .9rem; }
+  .aii-guide-faq summary { cursor: pointer; font-weight: 700; color: #1f3b2c; }
+  .aii-guide-faq p { margin: .5rem 0 0; color: #4b5563; line-height: 1.65; }
   #aiInterviewHubLink .guide-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
   #aiInterviewHubLink .guide-summary-card { display: flex; flex-direction: column; gap: .45rem; padding: .95rem .95rem .9rem; min-height: 0; }
   #aiInterviewHubLink .guide-summary-card > span { display: inline-flex; width: 1.8rem; height: 1.8rem; margin: 0; }
@@ -350,6 +378,7 @@ script_version: 20261019-2
   body.aii-focus-mode .aii-hero,
   body.aii-focus-mode nav[aria-label='페이지 경로'],
   body.aii-focus-mode #aiDemoSetup,
+  body.aii-focus-mode #aiInterviewGuide,
   body.aii-focus-mode #aiInterviewHubLink,
   body.aii-focus-mode footer,
   body.aii-focus-mode #mobileStickyCta {
@@ -536,7 +565,7 @@ script_version: 20261019-2
 
     const getStartActionText = () => (isPtModeSelected() ? 'PT 리허설 시작' : isDailyEnglishModeSelected() ? '연습 시작' : '면접 시작');
 
-    const getIdleQuestionText = () => `${getStartActionText()} 버튼을 누르면 질문이 표시됩니다.`;
+    const getIdleQuestionText = () => '연습을 시작하면 질문이 여기에 표시됩니다.';
 
     const applyModeCopy = () => {
       if (submitButton) {
@@ -1653,7 +1682,7 @@ script_version: 20261019-2
       const specificity = validScore(scoreCard.specificity) ? normalizeScore(scoreCard.specificity, 0) : null;
       const structure = validScore(scoreCard.structure) ? normalizeScore(scoreCard.structure, 0) : null;
       const overall = validScore(scoreCard.overall) ? normalizeScore(scoreCard.overall, 0) : null;
-      const isLocalEstimate = /로컬 피드백/.test(statusText);
+      const isLocalEstimate = /기본 점검/.test(statusText);
       [scoreClarityNode, scoreSpecificityNode, scoreStructureNode, scoreOverallNode].forEach((node, index) => {
         const score = [clarity, specificity, structure, overall][index];
         node.textContent = score === null ? '평가 불가' : String(score);
@@ -1803,7 +1832,7 @@ script_version: 20261019-2
         strengths: strengths.slice(0, 3),
         improvements: improvements.slice(0, 3),
         nextQuestions: [
-          `${weakestQuestion}에 대해 결론-근거-결과 3문장으로 다시 답해 주세요.`,
+          `결론-근거-결과 3문장으로 다시 답해 보세요: ${weakestQuestion}`,
           '같은 답변에 정량 근거 1개를 넣어 60초로 다시 답해 주세요.'
         ],
         scoreCard: {
@@ -2419,6 +2448,14 @@ script_version: 20261019-2
       updateStage();
     };
 
+    // 휴대폰에서는 입력칸에 초점을 주면 키보드가 질문을 가리므로 질문만 보여 준다.
+    const showCurrentQuestion = () => {
+      if (!window.matchMedia('(pointer: coarse)').matches) {
+        answerNode.focus({ preventScroll: true });
+      }
+      document.dispatchEvent(new CustomEvent('aii:question-shown'));
+    };
+
     const completeInterview = () => {
       isComplete = true;
       stopAnswerListening();
@@ -2543,7 +2580,7 @@ script_version: 20261019-2
           question_count: state.questions.length,
           question_quality: stageQuality.question
         });
-        setVoiceStatus(`데일리 영어 즉시 시작 (${stageQuality.question}점). 바로 답변을 시작해 주세요.`);
+        setVoiceStatus('질문이 준비되었습니다. 소리 내어 답해 보세요.');
       } else {
         const cachedQuestions = readCachedQuestions(setupSnapshot, selectedCount);
         if (cachedQuestions.length >= selectedCount) {
@@ -2557,9 +2594,10 @@ script_version: 20261019-2
             question_count: state.questions.length,
             question_quality: stageQuality.question
           });
-          setVoiceStatus(`AI 캐시 질문으로 즉시 시작합니다 (${stageQuality.question}점).`);
+          setVoiceStatus('질문이 준비되었습니다. 소리 내어 답해 보세요.');
         } else {
-          setVoiceStatus(`설정 검증 ${stageQuality.setup}점 · 음성 준비 ${stageQuality.voice}점 · 트렌드 질문 생성 중...`);
+          setVoiceStatus('회사와 직무에 맞는 질문을 준비하고 있습니다.');
+          questionNode.textContent = '질문을 준비하고 있습니다…';
           try {
             const remoteResult = await fetchRemoteQuestions(selectedCount, {
               timeoutMs: questionRequestTimeoutMs,
@@ -2580,9 +2618,9 @@ script_version: 20261019-2
               question_quality: stageQuality.question
             });
             if (currentQuestionSource === 'cache_reuse') {
-              setVoiceStatus(`서버 캐시 질문으로 즉시 시작합니다 (${stageQuality.question}점).`);
+              setVoiceStatus('질문이 준비되었습니다. 소리 내어 답해 보세요.');
             } else {
-              setVoiceStatus(`AI 맞춤 질문 생성 완료 (${stageQuality.question}점). 바로 답변을 시작해 주세요.`);
+              setVoiceStatus('맞춤 질문이 준비되었습니다. 소리 내어 답해 보세요.');
             }
           } catch (_error) {
             if (activeQuestionSessionId !== sessionId) {
@@ -2598,7 +2636,7 @@ script_version: 20261019-2
               question_count: state.questions.length,
               question_quality: stageQuality.question
             });
-            setVoiceStatus(`트렌드 질문 생성 지연으로 기본 질문을 먼저 시작합니다 (${stageQuality.question}점). 백그라운드에서 AI 질문을 다시 생성합니다.`);
+            setVoiceStatus('기본 질문으로 먼저 시작합니다. 답변하기 전에 맞춤 질문이 준비되면 바꿔 드립니다.');
 
             (async () => {
               try {
@@ -2637,7 +2675,7 @@ script_version: 20261019-2
                 stageQuality.question = evaluateQuestionQuality(state.questions, interviewSetup);
                 syncView();
                 speakCurrentQuestion();
-                setVoiceStatus(`AI 맞춤 질문 준비가 완료되어 자동 전환했습니다 (${stageQuality.question}점).`);
+                setVoiceStatus('맞춤 질문으로 바꾸었습니다. 소리 내어 답해 보세요.');
                 trackInterviewEvent('ai_interview_questions_ready', {
                   source: 'ai_background_refresh',
                   source_group: getSourceGroup('ai_background_refresh'),
@@ -2668,7 +2706,7 @@ script_version: 20261019-2
       state.index = 0;
       syncView();
       speakCurrentQuestion();
-      answerNode.focus();
+      showCurrentQuestion();
       } finally {
         isStartingInterview = false;
         if (submitButton) {
@@ -2676,6 +2714,18 @@ script_version: 20261019-2
           submitButton.textContent = getStartActionText();
         }
       }
+    });
+
+    // 무료 문항까지만 답하고 마칠 때: 답한 질문만 남기고 결과와 피드백으로 넘어간다.
+    document.addEventListener('aii:finish-answered', () => {
+      if (isComplete || !state.questions.length) {
+        return;
+      }
+      persistAnswer();
+      state.questions = state.questions.slice(0, state.index + 1);
+      state.answers = state.answers.slice(0, state.index + 1);
+      syncView();
+      nextButton.click();
     });
 
     nextButton.addEventListener('click', async () => {
@@ -2698,7 +2748,7 @@ script_version: 20261019-2
             feedback_overall: Number(remoteFeedback?.feedback?.scoreCard?.overall || 0)
           });
         } catch (error) {
-          renderFeedback(buildLocalFeedback(), '무료 API 응답이 없어 로컬 피드백으로 안내합니다.');
+          renderFeedback(buildLocalFeedback(), 'AI 피드백을 불러오지 못해 답변 길이와 표현을 살핀 기본 점검 결과를 보여 드립니다.');
           trackInterviewEvent('ai_interview_feedback_ready', {
             source: 'local_fallback',
             source_group: getSourceGroup('local_fallback'),
@@ -2714,7 +2764,7 @@ script_version: 20261019-2
       }
       syncView();
       speakCurrentQuestion();
-      answerNode.focus();
+      showCurrentQuestion();
     });
 
     prevButton.addEventListener('click', () => {
@@ -2726,7 +2776,7 @@ script_version: 20261019-2
       }
       syncView();
       speakCurrentQuestion();
-      answerNode.focus();
+      showCurrentQuestion();
     });
 
     answerNode.addEventListener('input', persistAnswer);
