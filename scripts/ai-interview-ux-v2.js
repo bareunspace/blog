@@ -148,7 +148,7 @@
   if (actionRow && !form.querySelector('.aii-ux-start-note')) {
     const note = document.createElement('p');
     note.className = 'aii-ux-start-note';
-    note.textContent = '2문항까지 무료이며, 3번째 질문부터는 바른자리 예약코드가 필요합니다. 카메라와 마이크는 켜지 않아도 됩니다.';
+    note.textContent = '누구나 2문항까지 무료입니다. 3번째 질문부터는 바른자리 공간을 예약한 분께 안내하는 예약코드가 필요합니다. 카메라와 마이크는 켜지 않아도 됩니다.';
     actionRow.insertAdjacentElement('afterend', note);
   }
 
