@@ -83,7 +83,7 @@
       .aii-ux-v2:not(.aii-started) .aii-more,.aii-ux-v2:not(.aii-started) .aii-repeat-practice{display:none}
       .aii-ux-v2 .aii-device-card.is-idle .aii-video,.aii-ux-v2 .aii-device-card.is-idle .aii-meter-wrap{display:none}
       .aii-ux-v2.aii-focus-reviewing:not(.aii-retrying) .aii-card>:not(.aii-result):not(.aii-repeat-practice):not(.aii-booking-conversion){display:none!important}
-      .aii-ux-v2.aii-focus-reviewing.aii-retrying .aii-answer-row,.aii-ux-v2.aii-focus-reviewing.aii-retrying .aii-nav-row,.aii-ux-v2.aii-focus-reviewing.aii-retrying .aii-more{display:none!important}
+      .aii-ux-v2.aii-focus-reviewing.aii-retrying .aii-card>.aii-actions.aii-actions.aii-answer-row,.aii-ux-v2.aii-focus-reviewing.aii-retrying .aii-card>.aii-actions.aii-actions.aii-nav-row,.aii-ux-v2.aii-retrying .mobile-sticky-cta,.aii-ux-v2.aii-focus-reviewing.aii-retrying .aii-more{display:none!important}
       .aii-ux-v2.aii-focus-reviewing .aii-result{margin-top:0!important;padding:0!important;border-top:0!important}
       .aii-ux-v2.aii-focus-reviewing:not(.aii-retrying):not(.aii-device-in-use) .aii-device-card{display:none!important}
       .aii-ux-v2.aii-focus-reviewing:not(.aii-retrying):not(.aii-device-in-use) .aii-live-layout{grid-template-columns:minmax(0,820px)!important;justify-content:center}
