@@ -25,7 +25,7 @@ script_version: 20260711-4
 ---
 
 <main class="about-page">
-  <section id="home"><div class="section-inner"><p class="section-label">Private Date Guide</p><h1 class="section-title">부천 실내데이트 추천｜카페 말고<br />둘만의 시간을 예약하는 방법</h1><p class="section-desc">사람이 많은 카페와 반복되는 데이트 코스가 부담스러운 날, 부천 신중동에서 주변 시선을 덜 의식하고 둘만의 방식으로 편하게 시간을 보내는 방법을 소개합니다.</p><div class="hero-btns"><a href="#why-good-dates-dont-have-to-be-busy" class="btn-primary">좋은 데이트의 기준 보기</a><a href="https://m.place.naver.com/place/2041312316/ticket" target="_blank" rel="noopener noreferrer" class="btn-outline">둘만의 시간 예약하기</a></div></div></section>
+  <section id="home"><div class="section-inner"><p class="section-label">Private Date Guide</p><h1 class="section-title">부천 실내데이트 추천｜카페 말고<br />둘만의 시간을 예약하는 방법</h1><p class="section-desc">사람이 많은 카페와 반복되는 데이트 코스가 부담스러운 날, 부천에서 둘만 있을 수 있는 곳을 찾는다면, 신중동역 도보 1분 거리에서 주변 시선을 덜 의식하고 편하게 시간을 보내는 방법을 소개합니다.</p><div class="hero-btns"><a href="#why-good-dates-dont-have-to-be-busy" class="btn-primary">좋은 데이트의 기준 보기</a><a href="https://m.place.naver.com/place/2041312316/ticket" target="_blank" rel="noopener noreferrer" class="btn-outline">둘만의 시간 예약하기</a></div></div></section>
 
   {% include breadcrumb.html %}
 

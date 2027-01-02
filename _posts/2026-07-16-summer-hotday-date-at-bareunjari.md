@@ -96,6 +96,7 @@ script_version: 20260711-4
       <h2 class="section-title">더위가 아니라 비 때문에 실내를 찾고 있다면</h2>
       <p class="section-desc">비 오는 날에는 여러 장소를 옮겨 다니기보다 한곳에서 오래 머무는 방식이 더 편할 수 있습니다.</p>
       <p><a href="/posts/bucheon-rainy-day/"><strong>부천 비 오는 날 갈만한 곳｜밖을 돌아다니지 않고 보내는 실내 하루</strong></a>에서 연인, 친구, 혼자 보내는 방법을 함께 확인해 보세요.</p>
+      <p>계절과 상관없이 둘만 조용히 있을 곳을 찾는다면 <a href="/posts/date-your-own-time/"><strong>카페 말고 둘만의 시간을 예약하는 방법</strong></a>을 확인해 보세요.</p>
     </div>
   </section>
 

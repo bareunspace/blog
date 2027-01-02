@@ -195,7 +195,7 @@ script_version: 20260711-4
         </article>
         <article class="about-highlight-card">
           <h3>팀으로 2~3시간 공부한다면</h3>
-          <p>문제풀이, 토론, 발표, 팀 프로젝트처럼 함께 진행하는 흐름은 <a href="/posts/group-study-3-hours/">그룹 스터디 3시간 활용법</a>에서 확인하세요.</p>
+          <p>문제풀이, 토론, 발표, 팀 프로젝트처럼 함께 진행하는 흐름은 <a href="/posts/group-study-3-hours/">그룹 스터디 3시간 활용법</a>에서, 카페와 비교하고 싶다면 <a href="/posts/private-space-for-study-groups/">2인 이상 스터디·소모임 공간 기준</a>에서 확인하세요.</p>
         </article>
         <article class="about-highlight-card">
           <h3>매주 반복해서 만난다면</h3>
