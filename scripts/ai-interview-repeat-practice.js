@@ -25,7 +25,8 @@
   };
 
   const getQuestionKey = () => {
-    const progress = String(progressNode.textContent || '').trim();
+    // 총 문항 수만 바뀔 때(무료 문항에서 마치기) 같은 질문의 녹화를 지우지 않도록 현재 번호만 쓴다.
+    const progress = (String(progressNode.textContent || '').match(/(\d+)\s*\/\s*\d+/) || [])[1] || '0';
     const question = String(questionNode.textContent || '').trim();
     return `${progress}|${question.slice(0, 80)}`;
   };
